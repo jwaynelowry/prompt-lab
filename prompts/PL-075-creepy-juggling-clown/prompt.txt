@@ -1,0 +1,30 @@
+PL-075 "Creepy Juggling Clown": build a 3D spooky circus scene with a creepy juggling clown in a single HTML file using Three.js (CDN). Original cartoon-horror style, spooky but NOT gory: no blood, no weapons. It must run on its own with no clicks and look good in a screen recording.
+
+- Setting: a dim empty circus tent at night, background and fog #0a0710, a round wooden stage, a single warm spotlight cone from above (#ffcf8a) on the clown, red and white striped tent walls fading into darkness, a few dim string lights flickering.
+- Clown built from shapes and original design: a tall thin body about 2.2 units, baggy purple #5b2a86 suit with yellow #ffd23f polka dots, an oversized ruffled white collar, a white face, a wide painted red #d11a2a smile that stretches too far, glowing yellow eyes with tiny dark pupils, a messy green #3aa63a hair tuft, long thin white-gloved hands, and big floppy red shoes.
+- It juggles 5 balls in a smooth cascade pattern, each ball a different bright color (#ff4d6d #ffd166 #06d6a0 #118ab2 #c77dff). Balls follow believable arcs under gravity, hands move to catch each one, and the rhythm never breaks for 60 seconds.
+- Creep factor: the clown's head slowly tilts and turns to stare at the camera, it blinks rarely, the spotlight flickers once every 6 seconds for 0.3 seconds, and every 10 seconds one ball glows white for a moment.
+- The camera slowly pushes in toward the clown over 30 seconds, then slowly pulls back out, and repeats. Drag to orbit.
+- Optional soft low music box tone using Web Audio, but only after the first tap or click, and it must be quiet. No sound on load.
+- Fixed seed 75 for any random choice.
+
+PASS/FAIL CRITERIA
+1. In a screenshot at 3 s the spotlight, stage and clown are visible, and the clown reads as creepy (long smile, glowing eyes) but not gory.
+2. 5 balls are visible in the air or hands, all different colors.
+3. Juggling is a steady cascade for 60 s: balls never fall, never overlap each other's path badly, hands visibly catch and throw.
+4. The head turns toward the camera and the spotlight flickers on schedule.
+5. The camera push-in and pull-out loops without jumps.
+6. Smooth, about 60 fps, and zero console errors.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

@@ -1,0 +1,75 @@
+BUILD REQUEST - PL-196 LICHTENBERG GROVE - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-196-lichtenberg-grove.html.
+
+===== BEGIN SPEC =====
+LICHTENBERG GROVE: Electric Trees Grow Across Dark Wood
+HOOK OBJECT: window.__lich
+
+Build "LICHTENBERG GROVE": a slab of dark walnut on a lab bench where high-voltage discharges grow real Lichtenberg figures — branching electric trees that crawl outward from an electrode point, fork into dendrite branches, glow hot white-blue at the tips, and slowly cool to ember and fade. Each strike at a different voltage carves a different tree: low voltage makes sparse straight bolts, high voltage makes dense bushes.
+
+LOOK
+- Style: macro electrography on a dark bench, palette near-black walnut #14100C, wood grain #241C14, branch core #EAF6FF, branch glow #7FB4FF, strike flash #FFFFFF, residual ember #FF8A3C, bench felt #1C1712.
+- Subject: a horizontal dark wood slab (fills the lower 75% of frame) with a brass electrode needle entering from the left edge; branching tree structures growing across the grain.
+- FIRST FRAME (t = 0, no input): the wood slab fills at least 70% of screen height under a dim warm bench lamp, the electrode needle visible at left, and faint residual glow branches from a previous strike still cooling — never a blank black frame.
+
+MOTION / PLAY
+- Controls: click or tap anywhere on the slab fires a strike at that point (tree grows from the electrode to the point, or from the point outward); drag while holding draws a continuous strike that follows the pointer; V cycles voltage LOW / MED / HIGH (changes branch angle spread, density and length); S wipes the slab clean with a soft eraser hiss; A triggers the attract demo.
+- Growth that must be visible: each strike grows in real time over 0.4–1.2 s — a main channel plus side branches forking at 15–35°, thickness tapering toward tips, branch count and total length scaling with voltage (HIGH at least 2.5x the total branch pixels of LOW). Branches stop at the slab edge or at an existing branch (no crossing). Glow peaks white at the growth front, then decays through blue to ember over ~6 s.
+- ATTRACT MODE: with no input, a hands-free demo runs on load: strikes fire at 3 points at LOW, MED and HIGH voltage in turn so every voltage's tree shape is shown, then the oldest fades and the cycle repeats every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Strike -> a sharp crackling zap (filtered noise burst + high sine ping) at the moment of contact.
+- Growth front -> a faint sizzling hiss that follows the growing tips and stops when growth ends.
+- Branch fork -> a tiny tick each time a side branch splits, panned slightly by position.
+- Voltage cycle / wipe -> a rising zap chirp for V, a soft sweeping hush for S.
+- Cool-down -> a very low ember crackle that fades with the glow.
+
+COUNTERS
+stats() returns { fps, strikes, branches, longestBranchPx, voltage, activeGlow }.
+- strikes: +1 each time a new strike is fired (click, drag start, V demo strike, or attract strike). Never on a timer.
+- branches: +1 each time a real side branch forks off a channel during growth.
+- longestBranchPx: live length in pixels of the currently longest branch on the slab.
+- activeGlow: count of branch segments still above the visible-glow threshold right now (real measurement, decays to 0).
+- On screen: top-left pill "STRIKES N · BRANCHES N · LONGEST NNN px · V-HIGH", readable in a paused frame and never over the tree.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: the wood slab fills at least 65% of screen height, the electrode is visible, residual glow or a first strike is already present, average brightness >= 12%, and zero console errors occur.
+2. Real growth: a simulated strike at center produces >= 15 branches and a longest branch of 200–900 px, with branches forking at angles between 10° and 50° from their parent (sampled, not assumed).
+3. Voltage scaling: a HIGH-voltage strike produces at least 2x the total glowing branch pixels of a LOW-voltage strike at the same point.
+4. Honest counters: `strikes` and `branches` increment only during real strike/growth events, and `activeGlow` decays toward 0 as simulated time passes without new strikes.
+5. Attract demo: advancing 30 s hands-free records `strikes >= 3` spanning at least two voltages, `branches > 0`, and zero NaN positions or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Trees drawn as smooth bezier curves with no visible branching — real Lichtenberg figures are jagged walks with sharp forks.
+- The whole slab repainted every frame so old branches vanish instantly instead of cooling and fading in place.
+- Branches crossing each other or running off the slab edge.
+- Voltage setting that changes nothing visible.
+- Counters that tick on a timer or on load rather than on real strikes and forks.
+- Pitch-black frame, HUD over the tree, or a script error that kills the canvas.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

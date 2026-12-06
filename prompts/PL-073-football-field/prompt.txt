@@ -1,0 +1,30 @@
+PL-073 "Football Field": build a 3D American football field with players in a single HTML file using Three.js (CDN, import map or script tag). It must run on its own with no clicks and look good in a screen recording.
+
+- Sky-blue background #87ceeb, daytime sun with soft shadows. Grass field #2e8b3a with alternating mowing stripes (every 5 yards, two greens: #2e8b3a and #35a045), white yard lines every 5 yards, white hash marks, numbers 10 to 50 painted on the grass, and two end zones in #1d4ed8 and #dc2626 with plain text "HOME" and "AWAY" (no logos).
+- Two goalposts (yellow #ffd60a, tall U shape), one at each end.
+- 22 players built from simple shapes (capsule body, sphere helmet, box shoulders). Team A jerseys #1d4ed8, team B jerseys #dc2626, white pants, jersey numbers optional. Players are at least 1.8 units tall relative to a 100-unit field.
+- The players line up in two facing lines at the 50-yard line. When the page loads, run a looping 8-second play: the ball is snapped, the quarterback drops back and throws a spinning ball in an arc, a receiver runs a route and catches it, defenders chase. Then everyone resets and the play repeats. Legs and arms swing while running.
+- The camera slowly orbits the field for the first 10 seconds, then follows the ball. Mouse drag and touch drag orbit the camera.
+- Small white text top-left: "Play: N" counting each completed loop. 16px, monospace.
+- Fixed seed 73 for any random choice.
+
+PASS/FAIL CRITERIA
+1. Field has stripes, yard lines, numbers, two end zones and two goalposts, all visible in a screenshot at 3 s.
+2. 22 players are visible, 11 in blue and 11 in red, and they look like people, not blobs.
+3. The play runs by itself: the ball visibly arcs through the air and is caught, then the play resets.
+4. Arms and legs animate while players run.
+5. "Play: N" goes up by 1 each time the play resets.
+6. Smooth, about 60 fps, and zero console errors.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

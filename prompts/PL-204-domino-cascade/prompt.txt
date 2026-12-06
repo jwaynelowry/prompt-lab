@@ -1,0 +1,67 @@
+DOMINO CASCADE: 240 Pieces, One Falling Chain
+HOOK OBJECT: window.__domino
+
+Build "DOMINO CASCADE": a tabletop diorama in Three.js — 240 dominoes standing in an elaborate course on dark felt: long straight runs, tight S-curves, a split-merge junction where the wave crosses itself, a rising ramp section, and a finale where the last domino trips a lever that swings a brass gong and drops a ball into a cup. Click to start the cascade; watch the wave travel; then watch every piece stand itself back up.
+
+LOOK
+- Style: premium tabletop diorama on green felt, palette felt #1E4D3B, board edge walnut #6B4A2E, dominoes ivory #F2EAD8 with #2B2B2B center line and section accent colors (#C0392B red run, #2471A3 blue curve, #1E8449 green split, #8E44AD purple ramp), gong brass #D2A149, ball #B03A2E, soft key light #FFF4DC.
+- Subject: the whole course visible in a fixed warm isometric view — dominoes fill at least 55% of screen height, the gong and cup at the far end, felt border around the board.
+- FIRST FRAME (t = 0, no input): all 240 dominoes standing in the arranged course, isometric view readable end to end, ivory dominoes crisp against green felt, and a compact top-left readout showing READY state.
+
+MOTION / PLAY
+- Controls: click anywhere on the board or press SPACE to start the cascade (only when all are standing); R resets instantly to all-standing; drag orbits azimuth ±20° and zooms 0.8x–1.3x (clamped so the whole course stays readable); during the wave the camera does a very slow drift along the course direction, returning at the end.
+- Behavior that must be visible: dominoes fall one after another in course order — each rotates ~80° around its bottom edge over ~0.18 s when its predecessor's top edge crosses its face; wave speed must look like real dominoes (a run of 20 falls in roughly 1.5–2.5 s). The four sections must be visually distinct: straight run, S-curve, split-merge (two parallel branches that rejoin), and ramp (dominoes stepping up). The finale domino hits a lever -> gong swings and sounds -> ball drops into cup -> confetti puff optional.
+- After the finale, an automatic reset wave stands the dominoes back up in reverse course order over ~4 s (satisfying mechanical undo), then READY returns.
+- ATTRACT MODE: with no input, a hands-free loop runs on load: cascade -> finale gong -> reset -> brief pause -> cascade again, every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Each domino fall -> a short wooden click, pitch and pan varying by section color.
+- Ramp section -> slightly deeper knocks as dominoes step up.
+- Split-merge -> two clicks close together as branches cross.
+- Finale lever -> a clunk, then the gong -> a long resonant bronze boom with shimmer.
+- Ball into cup -> a hollow wooden tok; confetti -> soft paper rustle.
+- Reset wave -> rising soft ticks in reverse order.
+
+COUNTERS
+stats() returns { fps, dominoesFallen, cascades, finales, resets, waveSpeed }.
+- dominoesFallen: +1 each time a domino reaches its fallen state (real rotation event). Resets to 0 during reset wave.
+- cascades: +1 each time a cascade starts from all-standing.
+- finales: +1 each time the finale gong actually sounds.
+- resets: +1 each time the reverse stand-up wave completes.
+- waveSpeed: live measured dominoes-per-second of the current wave front.
+- On screen: top-left pill "FALLEN N/240 · CASCADES N · FINALS N · RESETS N", readable in a paused frame and never over the course.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: >= 230 dominoes are visibly standing, the course fills at least 55% of screen height, felt and accents are readable, and zero console errors occur.
+2. Ordered propagation: advancing through a cascade shows domino fall indices increasing monotonically along course order (no out-of-order falls, no simultaneous mass-fall), and `dominoesFallen` reaches 240 exactly once per cascade.
+3. Section integrity: the split-merge section shows both branches falling and the merged section resuming in order; the ramp section's dominoes sit at measurably higher Y than the base run.
+4. Finale honesty: the last domino's fall triggers the lever, `finales` increments exactly once, the gong rotates and the ball drops into the cup (positions verified).
+5. Attract loop: advancing 30 s hands-free records >= 1 full cascade + finale + reset with `resets >= 1` and `dominoesFallen` returning to 0, with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- All dominoes falling simultaneously instead of a traveling wave.
+- Wave skipping the split-merge junction or teleporting past the ramp.
+- Finale gong sounding without the last domino actually hitting the lever.
+- Reset leaving half the course fallen, or dominoes hovering mid-fall.
+- Instanced dominoes invisible or all the same color — sections must read by accent.
+- Camera drift that loses the course, HUD over dominoes, or draw-call explosion.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".

@@ -1,0 +1,69 @@
+BUILD REQUEST - PL-076 Endless Neighborhood Day - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-076-endless-neighborhood-day.html.
+
+===== BEGIN SPEC =====
+PL-076 "Endless Neighborhood Day": build a never-ending, never-looping, old-school screensaver of a bustling neighborhood park in a single self-contained index.html (inline CSS and JS; libraries only from a public CDN). Use Three.js with a fixed isometric-style orthographic or high-angle perspective camera, low-poly look, bright sunny day. Nothing is scripted as a timeline: every character decides what to do for itself, at random, forever.
+
+SCENE (all original, no logos, no real brands, no real people)
+- A green park (#5fb760 grass, paths #d9c9a3, a pond #4aa3df, 8 trees, flower beds, 6 benches, a playground with a swing and slide, a small fountain) in the middle. A two-lane road with sidewalks runs around the park, with a crosswalk, 4 houses and 2 shops with plain-text signs ("BAKERY", "CAFE").
+- Sky blue #87ceeb. Soft sun, soft shadows. Clouds drift slowly. Day stays sunny forever (no day/night cycle, no end).
+
+CHARACTERS (agent-based, each one runs its own small state machine)
+- 30 to 40 people at all times, built from simple shapes with different clothes (use at least 8 shirt colors), heights and skin tones, walking with swinging arms and legs.
+- Every person has a state machine with these random activities: walk along a path, walk to a free bench then sit for 5 to 20 s then stand and walk away, throw a frisbee to a partner (the disc flies in an arc and the partner catches and throws back, 3 to 8 throws, then both walk off), jog, ride a bicycle along the road or path, push a stroller, walk a dog, feed ducks at the pond, play on the swing or slide, stand and chat in a pair or small group, wait at the crosswalk then cross when no car is near.
+- When an activity ends, each person picks the next one by weighted random choice, never the same activity twice in a row. Use Math.random (no fixed seed) so every run is different.
+- People who leave the screen edge are removed and new ones enter from a random edge, so the population stays between 30 and 40. Never more than 45 objects of type person alive at once.
+- Cars (6 to 10 at a time, 5 colors, simple boxy shapes) drive along the road in both lanes at different speeds, stop at the crosswalk when a person is crossing, and never overlap each other or drive through people. Also occasional delivery van, bus, and a bicycle rider.
+- Collision rule: people steer around each other and around benches and trees; two people never stand inside each other for more than 1 second.
+
+SOUND (Web Audio only, generated live, no audio files, no speech)
+- Sound starts only after the first click, tap or key press. Show a small button "Tap for sound" bottom-center until then.
+- Always-on soft ambience: light wind, birds chirping at random intervals, a faint crowd murmur made from filtered noise with moving formants so it sounds like distant voices but has NO clear words.
+- Event sounds tied to real on-screen events: car engine whoosh with a volume that rises as a car gets close to the camera, a short horn honk now and then, a bicycle bell ring when a cyclist passes people, footsteps are quiet, a soft thud when a frisbee is caught, splash when a duck lands, a squeaky creak from the swing.
+- Master volume is gentle. Add a small mute toggle top-right.
+
+UI
+- Tiny top-left text in 14px monospace: "People: N  Cars: N  Time: mm:ss" where Time counts up forever. Press H to hide it.
+- Mouse drag pans the camera a little, wheel or pinch zooms between 0.7x and 1.5x. Double-click toggles fullscreen.
+
+ENDLESS RULES
+- The page must run for hours. No memory leaks: reuse and remove objects properly, cap the number of audio nodes alive, and never let the object count grow over time.
+- If the tab is hidden and shown again, the simulation resumes without a big jump (clamp delta time to 0.05 s).
+
+BUILD IN STAGES (use your agent tools: run the file in a real browser, read the console, take screenshots)
+Stage 1: world, road, park, camera. Test.
+Stage 2: people with walking animation and the state machine. Test every activity at least once.
+Stage 3: cars, cyclists, crosswalk logic. Test.
+Stage 4: sound. Test that every event sound fires from its on-screen event.
+Stage 5: endless soak test. Speed up time x20 (add a hidden ?fast=20 URL option) and run for 10 simulated minutes. Check the people count stays between 30 and 45, no console errors, no objects stuck in place or inside each other, and frame rate stays about 60 fps.
+You may use subagents for separate parts (for example one for sound, one for the people state machine, one for the testing) as long as the final result is ONE index.html.
+
+PASS/FAIL CRITERIA
+1. A screenshot at 3 s shows road, park, houses, pond, benches and at least 20 people doing different things.
+2. Within 2 minutes you can see all of these: a person sitting on a bench then walking off, a frisbee thrown and caught, a cyclist on the road, a car stopping at the crosswalk for a person, a person on the swing or slide.
+3. Two runs of the page behave differently (no fixed script, no loop).
+4. Nobody walks through benches, trees or each other, and cars never hit people.
+5. After 3 s of audio, you can hear wind, birds, faint crowd murmur with no clear words, and car sounds that get louder when a car passes close.
+6. Sound stays off until the first tap, and the mute toggle works.
+7. The ?fast=20 soak test passes: people count stays 30 to 45, memory and object counts stay flat, zero console errors.
+8. Works on desktop Chrome and iPhone Safari, about 60 fps.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file in the stages above.
+2. Open it in a browser, read the console, take screenshots at 3 s and 6 s, and test each criterion.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly or audibly true, not just present in the code.
+4. Fix every FAIL and retest. Repeat until all items pass.
+5. Final answer: save the file as index.html, then give the PASS/FAIL checklist. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

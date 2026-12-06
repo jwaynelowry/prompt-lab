@@ -1,0 +1,65 @@
+PENROSE ASCENT: Figures Climb Forever
+HOOK OBJECT: window.__penrose
+
+Build "PENROSE ASCENT": an Escher-inspired diorama in Three.js — a continuous spiral staircase wrapped around a round stone tower under a warm parchment sky. Four tiny robed figures in distinct colors climb the stair forever, each gaining a floor every lap, never arriving anywhere. From the fixed isometric view the loop reads as an impossible ascent: the stairs keep rising and the tower keeps going.
+
+LOOK
+- Style: Escher lithograph meets modern diorama, palette parchment sky #E8DCC0, tower stone #B8A88E, stair treads #A9744F with #7C4F30 risers, trim #6B4A2E, figure robes in four jewel tones #C0392B / #2471A3 / #1E8449 / #8E44AD, soft shadows #00000022.
+- Subject: a cylindrical tower (radius ~2.2, height ~6) center-frame with a helical open stair wrapping it 1.5 turns per floor; four small robed figures (~0.5 tall) on the stair; a tiny arched doorway at the base.
+- FIRST FRAME (t = 0, no input): fixed warm isometric three-quarter view, tower and full visible stair filling at least 60% of screen height, all four figures clearly readable on the stair, soft directional light, and a compact top-left readout.
+
+MOTION / PLAY
+- Controls: drag orbits azimuth only, clamped to ±18° around the hero view (the endless read depends on a near-fixed camera); wheel zooms 0.8x–1.3x; SPACE toggles figure speed 1x/2x; C cycles camera focus between wide tower view and a close stair cam; P pauses all figures.
+- Behavior that must be visible: each figure walks continuously up the helix — bobbing gait, feet planting on treads, robe swaying slightly; figure speeds differ by ~10–25% so they spread around the loop; every time a figure passes the top landing plane its lap counter +1 and it seamlessly continues (stairs genuinely loop upward forever — no visible end, no teleport pop). Doorway occasionally emits a tiny sprite "walker" that joins the bottom of the stair.
+- ATTRACT MODE: with no input, a hands-free demo runs on load: slow orbit drift within the clamp, figures climbing through at least one lap each, a joining walker, then it loops every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Footsteps -> soft alternating tick-tock per figure, rate tied to gait speed.
+- Stair creak -> a low wooden groan each time a figure crosses a landing.
+- Lap complete -> a small warm chime as a figure crosses the top plane.
+- Walker joins -> a faint door creak + welcome blip.
+- Ambient -> very soft wind and distant bird chirps every ~9 s.
+
+COUNTERS
+stats() returns { fps, stepsClimbed, lapsCompleted, activeFigures, walkersJoined, heightM }.
+- stepsClimbed: +1 each time any figure's foot plants on a new tread (real gait event, alternating feet).
+- lapsCompleted: +1 each time a figure crosses the top landing plane.
+- walkersJoined: +1 each time a doorway sprite becomes a real climbing figure.
+- activeFigures: live count of figures currently on the stair.
+- heightM: the highest figure's current altitude in meters above base.
+- On screen: top-left pill "STEPS N · LAPS N · FIGURES N · +NNN m", readable in a paused frame and never over the tower.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: tower and stair fill at least 60% of screen height, all four figures are visible on the stair, average brightness >= 14%, and zero console errors occur.
+2. Endless climb: advancing 10 s shows every active figure's altitude strictly increasing (modulo lap wrap) with no figure resetting to base except via a counted lap, and `lapsCompleted` increments exactly at top-plane crossings.
+3. Real footsteps: `stepsClimbed` increments only when a figure's planted foot changes tread index — correlate increments with measured foot-tread changes, not a timer.
+4. Figure spread: after 30 s of climbing, figure angular positions around the helix span at least 120° (speeds genuinely differ).
+5. Attract loop: advancing 30 s hands-free records `lapsCompleted >= 1`, `stepsClimbed >= 150`, and `walkersJoined >= 1`, with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Stair that visibly ends, loops flat, or resets figures to the base mid-frame.
+- Figures clipping through treads, floating above stairs, or sliding without a gait.
+- Camera orbit so free it breaks the impossible-ascent read — clamp it hard.
+- Figures too tiny to read or robes all the same color.
+- Counters ticking on timers; footsteps counted without feet moving.
+- Parchment sky rendered as flat beige with no depth, or HUD over the tower.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".

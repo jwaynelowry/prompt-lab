@@ -1,0 +1,76 @@
+BUILD REQUEST - PL-198 GEYSER CYCLE - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-198-geyser-cycle.html.
+
+===== BEGIN SPEC =====
+GEYSER CYCLE: Sixty Seconds to Eruption
+HOOK OBJECT: window.__geyser
+
+Build "GEYSER CYCLE": a geothermal basin at blue hour in Canvas 2D. A cone of geyserite rock with a steaming vent sits beside its mineral-rimmed pool. On a roughly 25-second cycle the vent trembles and bubbles race upward, then a column of water and steam blasts skyward, collapses into drifting mist, and the pool slowly refills — then it all begins again. The rhythm is the show.
+
+LOOK
+- Style: geothermal field painting at blue hour, palette pre-dawn sky #1B2437 to #3D4E6B gradient, warm vent glow #FFB35C, water #7FD4E8, steam #E8F0F2 at low alpha, cone rock #6E5B4C with #E07B39 mineral streaks, pool rim #C98A4B.
+- Subject: a broad geyserite cone mound at center (apex vent ~40% down frame, base pool at bottom), a steaming vent hole at the apex, a scalloped pool at the base, distant fumarole cones on the horizon.
+- FIRST FRAME (t = 0, no input): the cone and pool fill at least 65% of screen height under the gradient sky, gentle steam wisps already curling from the vent and faint bubbles in the pool — a readable calm before the storm, never a black frame.
+
+MOTION / PLAY
+- Controls: click or tap anywhere, or press SPACE, to fast-forward to the next eruption (skip remaining calm/rumble); drag left-right to scrub the camera between a wide basin view and a close vent view; G cycles the geyser period between 20 s / 25 s / 32 s.
+- Cycle that must be visible and timed: CALM ~55% of the period (gentle bubbles, thin steam) -> RUMBLE ~12% (cone visibly shakes, bubble streams race up the vent, steam thickens) -> ERUPPTION ~10% (a coherent water column rises to at least 60% of screen height with ballistic droplets and a steam crown at the base) -> COLLAPSE ~15% (column falls back as mist, droplets splash into the pool, rings spread) -> REFILL ~8% (pool level visibly dips then recovers) -> repeat. Period must stay within ±10% of the G setting.
+- ATTRACT MODE: with no input, the geyser runs its full cycle hands-free on load and loops every period (20–32 s), showing every phase. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Calm -> soft percolating bubble blips and a low geothermal hiss.
+- Rumble -> a rising low-frequency tremor (filtered noise with LFO) plus accelerating bubble chirps.
+- Eruption -> a deep roaring blast (noise burst + sub sine drop) that decays over ~2 s.
+- Collapse -> pattering droplet ticks and a long steam hiss fading out.
+- Refill -> gentle lapping trickle.
+
+COUNTERS
+stats() returns { fps, eruptions, dropletsPeak, phase, secondsToErupt, poolLevelPct }.
+- eruptions: +1 exactly when the eruption column apex first crosses 60% of screen height above the vent. Never on a timer, never on load.
+- dropletsPeak: the maximum number of airborne droplets simultaneously visible during the current/last eruption (real particle count).
+- phase: current cycle phase index (0 calm, 1 rumble, 2 erupt, 3 collapse, 4 refill).
+- secondsToErupt: live countdown to the next eruption apex crossing.
+- poolLevelPct: live pool fill percentage (dips during eruption, recovers during refill).
+- On screen: top-left pill "ERUPTIONS N · DROPS PEAK N · NEXT IN Ns", readable in a paused frame and never over the cone.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: cone, vent and pool fill at least 60% of screen height, sky gradient is visible, average brightness >= 12%, and zero console errors occur.
+2. Cycle timing: advancing the sim through two full cycles measures inter-eruption apex-crossing intervals within ±12% of the configured period.
+3. Eruption physics: during ERUPT phase the column apex reaches >= 60% screen height, `dropletsPeak` >= 400 airborne particles at some instant, and sampled droplets show upward then downward vertical velocity (gravity acts).
+4. Honest counters: `eruptions` increments only at real apex crossings (verify apex height at increment time), `poolLevelPct` measurably dips during eruption and recovers, and `secondsToErupt` counts down to zero at each crossing.
+5. Attract loop: advancing 30 s hands-free records `eruptions >= 1` and observation of all five phases, with zero NaN particle positions or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Eruption drawn as one static sprite column instead of thousands of ballistic droplets and steam.
+- Droplets that fly upward forever or teleport instead of following gravity and splashing into the pool.
+- Cycle that stalls in one phase or erupts on a different period than the G setting.
+- Pool level that never changes, or a countdown that reaches zero at the wrong moment.
+- Sky so dark the cone silhouette disappears, or HUD over the vent.
+- The same variable declared twice, or methods called on objects that don't exist yet.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

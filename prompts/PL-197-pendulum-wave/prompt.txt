@@ -1,0 +1,63 @@
+PENDULUM WAVE: Fifteen Beats Marching Into Chaos
+HOOK OBJECT: window.__wave
+
+Build "PENDULUM WAVE": a physics-lab diorama in Three.js with fifteen brass pendulums hanging in a row from a dark walnut beam. Every pendulum is released together, but each is a fraction of a percent slower than the last — so the row first falls into a perfect traveling wave, then shatters into complex interference, then slowly reorganizes. It is mesmerizing to watch order dissolve and reform.
+
+LOOK
+- Style: precision physics-lab diorama at dusk, palette deep teal backdrop #0E1A1E, walnut beam #4A3220, brass arms #C9963C, bob enamel #8E2F2F with specular highlight, floor shadow #00000055, warm rim light #FFE9C4.
+- Subject: fifteen pendulums evenly spaced along a horizontal beam (spacing ~0.55 units), each a slim brass rod with a red enamel bob; the row fills at least 80% of screen width and the bobs ride at mid-frame.
+- FIRST FRAME (t = 0, no input): straight-on slight-low camera view, all fifteen pendulums hanging at rest or just released at center, the beam and full row filling the frame, bobs clearly readable, and a compact top-left readout.
+
+MOTION / PLAY
+- Controls: drag to orbit slightly (clamped ±25° azimuth, 10–60° elevation — the wave pattern must stay readable); SPACE or click releases all pendulums from the current pull angle (start a new wave); R returns all to center; +/- keys scale time 0.5x–2x.
+- Physics that must be visible: pendulum i (i = 0..14) has period T_i = 1.00 * (1 + 0.012 * i) seconds, so the slowest is 16.8% longer than the fastest — measure it, don't fake it. All start at the same angle. Over ~12 s the row must visibly form a traveling-wave pattern (adjacent bobs offset by a smooth phase gradient); by ~40–60 s the pattern must look chaotic with no obvious order; partial realignment must occur at least once per ~100 s.
+- ATTRACT MODE: with no input, a hands-free demo runs on load: release all -> wave forms -> chaos -> auto re-release for a fresh wave, cycling every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Release -> a soft mechanical clack as the beam lock lets go.
+- Each bob passing through center -> a faint tick, quieter with distance (positional-ish by pan).
+- Wave crest arrival -> a gentle whoomp as a group of bobs swings together.
+- Re-release / time-scale -> a small click for R, a rising chirp for time changes.
+
+COUNTERS
+stats() returns { fps, releases, swings, spreadDeg, periodSlowest, periodFastest }.
+- releases: +1 each time all pendulums are released together (SPACE, click, or attract re-release).
+- swings: +1 each time any bob completes a real half-swing through bottom dead center (zero-crossing of angular velocity), summed across all pendulums.
+- spreadDeg: live max angular separation in degrees between any two bobs right now (real measurement).
+- periodSlowest / periodFastest: measured periods of pendulum 14 and pendulum 0 in seconds.
+- On screen: top-left pill "REL N · SWINGS N · SPREAD NN° · T 1.00–1.17 s", readable in a paused frame and never over the bobs.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: all fifteen pendulums and the beam fill the frame width, bobs are clearly visible, average brightness >= 12%, and zero console errors occur.
+2. Period spread: measured period of the slowest pendulum is 14–19% longer than the fastest (spec 16.8%, tolerance band).
+3. Wave formation: after release + 10–14 s, adjacent-pendulum angular positions show a smooth traveling phase gradient (correlation between neighbor index and phase offset is strong), while `spreadDeg` exceeds 40°.
+4. Honest counters: `swings` increments only on real bottom-dead-center crossings (verify by sampling angular velocity sign changes), and `releases` increments only on actual release events.
+5. Attract loop: advancing 30 s hands-free records `releases >= 2`, `swings >= 100`, and `spreadDeg` varying over time (not stuck), with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- All pendulums swinging in perfect unison forever (periods not actually different).
+- Pendulums clipping through the beam or each other, or bobs stretching into rods.
+- Wave pattern that never forms or that looks like random noise from the start.
+- Camera orbit so free that the wave becomes unreadable.
+- Counters ticking on timers or counting loads as swings.
+- Pitch-black backdrop swallowing the bobs, HUD over the row, or script errors.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".

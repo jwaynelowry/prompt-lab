@@ -1,0 +1,46 @@
+BUILD REQUEST - PL-066 Matrix Garden - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-066-matrix-garden.html.
+
+===== BEGIN SPEC =====
+Build "Matrix Garden": a 3D scene in a single HTML file using Three.js (from a CDN) where everything is made of falling green Matrix-style code.
+
+SCENE (use seed 66 for all randomness)
+- A 3-tier pagoda in the center, a garden with at least 8 trees (at least 3 are cherry blossoms), a small village of at least 4 houses, a pond with a bridge, and at least 3 simple animals (for example koi fish, birds, a deer).
+- Background pure black #000000. All objects are dark (#001a00 to #002b00) with glowing green letters streaming DOWN across their outer surfaces, done with a shader (no flat textures that just scroll as a whole).
+- Letters: katakana plus digits, bright head #ccffcc, trail fading to #00ff41, then dark. Each column moves at its own speed. Letters must be readable glyphs, not blurry streaks, in a frozen frame.
+- Cherry blossom trees use pink-tinted letters (#ff9ecf) so they stand out. The pond surface shows a rippling reflection of the falling code.
+- Add a soft bloom glow (UnrealBloomPass or similar), but objects must still be clearly recognizable by shape.
+
+CAMERA TOUR
+- An automatic 40-second looping camera path with at least 5 stops: wide shot, pagoda close-up, cherry trees, pond and bridge, village. Smooth easing, no sudden jumps, never passes through objects.
+- Drag or touch pauses the tour and lets you orbit freely. A "Resume tour" button continues it.
+
+OVERLAY AND RECORDING
+- For the first 5 seconds, show the text "MODEL NAME HERE" in the top right in 20px green monospace font, then fade it out.
+- A "Record 10s" button uses canvas.captureStream + MediaRecorder to download a 10-second WebM of the tour. If the browser doesn't support it, show the message "Recording not supported" instead of crashing.
+
+FAILURE MODES TO AVOID
+- Letters that only appear on a flat background and not on the objects.
+- Objects so bloomed or dark that you can't tell a tree from a house.
+- The camera clipping inside the pagoda or under the ground.
+- Fewer than 30fps on a laptop.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s, 10 s and 25 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

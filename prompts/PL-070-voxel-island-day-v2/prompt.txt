@@ -1,0 +1,34 @@
+PL-070 "Voxel Island Day v2": build a procedural 3D voxel island in a single HTML file using Three.js (from a CDN).
+
+- Seed 70. A 96x96 island with terrain from layered noise. Water level at height 8. Max height 32. Bands: sand (#e9d8a6) up to 10, grass (#55a630) up to 22, rock (#7f7f7f) up to 28, snow (#ffffff) above that.
+- SAND vs SNOW MUST LOOK DIFFERENT IN DAYLIGHT (a common failure): sand is warm yellow-tan #e9d8a6 and snow is bright cool white #ffffff. In a frozen noon frame, sand must clearly read yellow/tan and snow clearly white, side by side. Use MeshLambertMaterial or MeshStandardMaterial with roughness 1, keep sun intensity moderate, use no tone mapping (or ACES with exposure 1.0 or lower) and light fog only, so neither color washes out to near-white. Give the snow blocks a slightly lighter top face and sand a slightly darker side face so the blocks read as different materials. Check this on screen in your noon screenshot.
+- At least 40 voxel trees on grass only, never on sand, rock or water.
+- Render with InstancedMesh or merged geometry: there must be no more than 50 draw calls (show this count in the panel from renderer.info.render.calls).
+- A day/night cycle lasting 60 s: the sun moves across the sky, there are real shadow maps, the sky color changes from #87ceeb at noon to #0b1026 at night, and stars appear only at night.
+- Animated transparent water plane with gentle waves.
+- Controls: WASD or arrow keys to fly, drag to look, and on touch screens an on-screen joystick bottom-left to move and drag on the right half to look. Click or tap a block to remove it, and shift+click (or a long-press on touch) to place a dirt block (#8b5a2b) on the face you aimed at.
+- Top-left panel in 16px white text on a dark box: "Blocks: N" (changes by exactly 1 on each add or remove), "Draw calls: N", "Time: HH:MM" (in-game clock), "FPS: N".
+
+PASS/FAIL CRITERIA
+1. The island is the same every load (seed 70), with grass, rock and water clear, and in a noon frame sand clearly reads yellow-tan while snow clearly reads white (they must never look alike).
+2. Every tree stands on grass, with none floating, on sand, or in the water.
+3. "Draw calls" stays at 50 or fewer.
+4. The sun visibly moves, shadows move with it, the sky changes color, and stars show only at night.
+5. Removing and placing blocks works on the exact block or face you aimed at, and "Blocks" changes by exactly 1.
+6. Fly controls work on keyboard and on iPhone touch.
+7. At least 50 fps on a laptop.
+8. Zero console errors.
+
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s, 6 s and at in-game noon, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

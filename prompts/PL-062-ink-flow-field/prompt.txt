@@ -1,0 +1,35 @@
+Build "INK FLOW FIELD": a generative art piece where thousands of particles trace flowing ink lines over a noise field, using p5.js (from a CDN). Use a fixed random seed and noise seed of 62 so the first image is always the same.
+
+LOOK
+- Paper background #F3EFE6. The ink lines use only this 4-color palette: #1B2A49, #C0392B, #D4A017 and #2E7D6B, drawn with low opacity so the lines build up into rich, layered strokes.
+- Title "INK FLOW FIELD" top left, in dark #1B2A49 at least 24px, readable in any frozen frame.
+
+BEHAVIOR (the stress test)
+- 3,000 particles follow a Perlin-noise flow field and leave thin trails. After 10 seconds the canvas shows clear, smooth, swirling streams, not random scribbles or straight lines.
+- Particles that leave the canvas wrap around to the other side, and none ever freeze in place.
+- The mouse or a finger pushes nearby particles away in a radius of about 80px, leaving a visible gap in the ink.
+- Buttons, at least 44px tall: NEW (new random seed and clear the canvas), PAUSE/PLAY, and SAVE (downloads the current image as a PNG).
+- A small readout in the bottom-right corner reads "Seed: N" and "Particles: 3000", and the seed matches the current drawing.
+- Resizing the window restarts the drawing at the new size without stretching.
+
+CHECKLIST
+1. One index.html file, opens with zero console errors.
+2. After 10 seconds there are clear flowing streams using only the 4 palette colors.
+3. Exactly 3,000 particles, all moving, with none stuck.
+4. Pushing particles with the mouse or a finger leaves a visible gap.
+5. NEW, PAUSE/PLAY and SAVE all work, and SAVE downloads a PNG.
+6. Loading the page twice gives the same first image with seed 62.
+7. Runs smoothly, and works on iPhone.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

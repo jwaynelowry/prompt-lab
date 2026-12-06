@@ -1,0 +1,36 @@
+PL-082 "Pelican Rides a Bicycle": use Three.js to build an exquisite, interactive 3D web scene of a pelican riding a bicycle, in a single HTML file (CDN). Model the pelican, bicycle, environment, lighting, animation and camera entirely in code from primitives and extrusions.
+
+PELICAN (original, cartoon-realistic)
+- White-cream body with grey wing tips, a long orange-yellow bill about 40 percent of body length with a stretchy throat pouch (a bag shape under the bill that swings), a small black eye with a highlight, a curved neck, two webbed orange feet gripping the pedals, wings that hold the handlebars, and a small tail.
+- Seated on the saddle with feet on the pedals: the legs bend with the pedals using simple two-bone leg IK (thigh and shin never stretch, feet stay on the pedals).
+BICYCLE
+- Two spoked wheels (at least 24 spokes each) that rotate with the ground speed, a diamond frame, fork, handlebar, saddle, chain ring that turns with the pedals, chain, and 2 pedals. Steering turns the front wheel on curves.
+WORLD
+- The bike rides along a looping curved road through a sunny coastal scene (sky gradient, sea, sand, 12 or more palm or pine trees, 2 buildings, clouds). Road, trees and sea move past (the world scrolls) while the pelican and bike stay near the middle, wheels rotating at the right speed so there is no sliding.
+- Camera director: side view for 8 s, 3/4 front view for 8 s, low wheel-level shot for 6 s, then repeat, with eased 1.5 s glides between them. Drag orbits and the camera returns after 5 s idle.
+- Animation: body bobs with pedalling (2 pedal turns per second at normal speed), pouch swings, head counter-bobs to stay steady, feathers on the head crest flutter, shadow under the bike.
+- Buttons bottom-center: "Faster" and "Slower" (pedal rate 0.5 to 3 turns per second). Readout top-left: "Speed: N km/h" (computed from the real wheel angular speed and wheel size, not a made-up number) and "Laps: N" (real completed laps of the road loop).
+- Fixed seed 82.
+
+CHECKLIST
+1. Screenshot at 3 s from the side: pelican with long orange bill and pouch, riding a bike with two spoked wheels, clearly readable.
+2. Feet stay on the pedals through a full pedal turn (check 4 frames per turn); leg bones keep constant length (within 2 percent).
+3. Wheels roll without sliding: ground speed equals wheel radius times angular speed within 5 percent (print both).
+4. Faster and Slower change the pedal rate within the range, and Speed matches the wheel maths.
+5. Camera glides between the 3 shots with no cut (largest frame-to-frame jump under 10 percent of screen width).
+6. Smooth (about 60 fps desktop, 30 or more iPhone), zero console errors.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, three.js from a public CDN only (for example https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js with an import map, or the r128 script tag), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari with touch, fill the screen, resize cleanly, and show no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2. Clamp the frame time to 0.05 s. Pause when the tab is hidden.
+- Zero console errors or warnings on load and while interacting. Never log in a per-frame loop.
+- Public-safe: no real people, no brand names or logos, no copyrighted characters.
+- Every on-screen counter or readout must change only because of the real event it names (never a timer that fakes it) and must also be available as window.__stats so it can be checked by script.
+- A frozen frame must be readable: every label, counter and button has contrast of at least 4.5:1 against what is behind it and text at least 14 px.
+
+WORK LOOP (do this yourself before answering; take as many turns as you need)
+1. Build the file.
+2. If you can run code: open it in a real browser, read the console, take screenshots at 3 s, 10 s and 20 s, and exercise every interaction. If you cannot run code, trace the code against the checklist line by line and say so.
+3. Mark every checklist item PASS or FAIL with the measured number or what you saw. Mark PASS only when it is visibly true on screen, not just present in code.
+4. Fix every FAIL and recheck. Repeat until all items pass or you run out of turns, then say which still fail.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

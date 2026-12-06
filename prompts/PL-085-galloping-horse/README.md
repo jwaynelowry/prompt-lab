@@ -1,0 +1,15 @@
+# PL-085 · Galloping Horse
+
+**Level:** Hard  
+**Tech:** Three.js  
+**Kind:** creatures  
+**On the website:** [https://wikiwayne.com/prompts/galloping-horse](https://wikiwayne.com/prompts/galloping-horse) (preview, model runs, playable builds)  
+
+## What it tests
+
+A galloping low-poly horse: multi-bone animation, gait timing, foot planting and honest counters.
+
+## Files
+
+- [`prompt.txt`](prompt.txt): the exact prompt. Paste it unchanged into any model.
+- [`any-tool.txt`](any-tool.txt): the same prompt wrapped as a build request. Upload it to an AI tool and it builds instead of summarizing.

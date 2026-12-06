@@ -1,0 +1,36 @@
+BUILD REQUEST - PL-107 Folio Harbor Studio - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-107-folio-harbor-studio.html.
+
+===== BEGIN SPEC =====
+PL-107 — Folio Harbor Studio: Founder Editorial & Runway Scenario Lab — Hard
+WHAT THIS TESTS: Warm magazine typography hierarchy, responsive editorial art direction, and an honest multi-input runway calculator with labeled demo math.
+Build ONE self-contained marketing website for a fictional early-stage venture studio named "Folio Harbor Studio." Audience: founders and operators comparing studio partnership. This is a DESIGN-FIRST editorial brand site with one embedded planning tool—not a SaaS dashboard, not a purple-gradient bento clone, not a generic startup template.
+ART DIRECTION
+Light warm paper field (#F7F1E6) with ink (#1C1917), rust accent (#B45309), and soft sage (#6B7F6A). Pair a distinctive display serif for headlines with a clean humanist sans for body and UI. Establish a real type scale: display ~48–64px, H2 ~28–36px, body 16–18px, captions 13–14px. Generous magazine margins, pull-quotes, and a two-column editorial rhythm on desktop that stacks cleanly on phone. Avoid glassmorphism, neon, and oversized empty hero voids. Hero must feel composed: headline, deck, primary CTA, and a rich self-drawn SVG illustration of a harbor pier, ledger books, and a small schooner—no stock photos, no external fonts/images/audio.
+SECTIONS (5–7, anchored nav + mobile menu)
+Sticky nav with logo wordmark, section links, and "Open runway lab" CTA; hamburger on ≤768px with focus-trapped menu, Escape close, and visible focus rings.
+Hero: studio promise + SVG pier/ledger scene with subtle reduced-motion-safe drift.
+"How we partner" — three distinct studio offers as editorial cards (build, recruit, capitalize) with readable icons drawn in SVG.
+Selected work — four fictional case tiles labeled "Demo portfolio — synthetic brands"; filter chips (Seed / Series A / Ops) that show/hide tiles without layout jump.
+Founder letters — two accordion essays; only one open at a time; keyboard operable (Enter/Space); aria-expanded correct.
+Runway Scenario Lab — interactive tool (below).
+Contact — name/email/message fields; submit shows inline "Demo—nothing sent"; no network, no passwords, no payments.
+RUNWAY SCENARIO LAB (substantive tool)
+Inputs: monthly burn ($10k–$250k, range + number), cash in bank ($50k–$5M), optional monthly revenue ($0–$200k), and a growth toggle Off / +5% MoM / +10% MoM. On every change, recompute months of runway = cash / (burn − revenue) for Off when burn exceeds revenue; otherwise show "Cash-flow positive—no depletion under these assumptions." For growth modes, update cash by revenue minus burn each month, then grow revenue for the next month; stop at depletion or 60 months. At the cap show "60+ months" rather than an invented cash-out date. Display: months remaining, cash-out month label, a simple SVG bar of cash vs burn, and an assumptions panel listing the exact formulas used. Label the whole tool "Modeled demo assumptions — not financial advice." Reset restores defaults. Empty/invalid inputs show an error state, never NaN. Arithmetic must stay consistent if recomputed from the same inputs.
+MOTION & A11Y
+Respect prefers-reduced-motion. Visible :focus-visible rings (≥3:1). Contrast ≥4.5:1 for text. Touch targets ≥44px. Body text ≥16px. Semantic landmarks (header/nav/main/footer). No dead buttons.
+RESPONSIVE
+No horizontal overflow at 1280×800, 768×1024, and 390×844. Collapsed mobile nav must not cover the hero headline after close.
+BUILD CONTRACT
+ONE index.html: inline CSS/JS; CDN libraries allowed only if needed; no build step; data-URI favicon; self-drawn SVG/canvas only; opens in desktop Chrome and iPhone Safari. All business figures labeled demo/synthetic. Invent no real institutional affiliations or testimonials.
+HONEST TESTING
+Build, run, screenshot, keyboard-tab, touch-tap, fix, retest. Independent DOM/geometry/arithmetic checks—not self-logged counters. Zero console errors. Mark unrun checks UNMEASURED. Chat-only fallback: T2 zero-code checklist audit, then T3 one corrected complete file. Same prompt for every model.
+OUTPUT
+ONE complete HTML code block, then PASS/FAIL/UNMEASURED for the scoring checks. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

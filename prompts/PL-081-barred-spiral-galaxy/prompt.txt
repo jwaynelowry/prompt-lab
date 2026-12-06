@@ -1,0 +1,35 @@
+PL-081 "Barred Spiral Galaxy": build a cinematic 3D spiral galaxy in a single HTML file using Three.js (CDN), with a camera that flies through it.
+
+SCENE
+- At least 150000 star points in one THREE.Points object with a custom ShaderMaterial (additive blending, per-star size and colour). Stars follow a barred spiral: a bright central bar about 6 units long, 2 main spiral arms that wind about 1.5 turns out to a radius of 20, a dense golden core (#ffd9a0), blue-white arm stars (#9fc4ff), and a sparse dim halo.
+- Dust lanes: dark soft sprites (at least 40) along the inner edge of each arm that visibly darken the stars behind them.
+- At least 3 coloured nebulae (pink #ff5fa8, teal #2fd6c4, orange #ff8a3c) made from layered additive sprites with slow drift.
+- 3 bright flares (stars with lens-flare streaks) that pulse.
+- The galaxy rotates slowly with differential speed (inner part faster than outer part, visible within 20 s).
+- Camera director, loops every 60 s: 0 to 15 s wide orbit above the disc, 15 to 35 s a smooth dive toward the core along one arm, 35 to 50 s a pass through a nebula, 50 to 60 s a glide back out to the wide shot. All moves eased, no sudden jump, never inside a star. Mouse or touch drag overrides for 5 s then the director resumes.
+- Subtle bloom look made with additive blending only (no post-processing library needed).
+- HUD (bottom-left, 14 px): "Stars: N" (real count drawn) and "Time: m:ss" (real clock of the camera director).
+- Fixed seed 81.
+
+CHECKLIST
+1. Screenshot at 5 s: a clearly barred spiral with 2 arms, a bright core, blue arm stars, dark dust lanes.
+2. At least 150000 stars drawn at 60 fps on desktop (print the number and the measured average fps over 20 s; iPhone must stay at 30 or above, so the star count may drop to 80000 there and the HUD must say so).
+3. Differential rotation visible: a star at radius 5 completes a larger angle than one at radius 15 over 20 s (print both angles).
+4. Camera never jumps: the largest frame-to-frame screen movement of the core is under 10 percent of the screen width.
+5. Three coloured nebulae and 3 pulsing flares are visible in the 35 to 50 s passage.
+6. Zero console errors; Stars and Time readouts are real.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, three.js from a public CDN only (for example https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js with an import map, or the r128 script tag), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari with touch, fill the screen, resize cleanly, and show no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2. Clamp the frame time to 0.05 s. Pause when the tab is hidden.
+- Zero console errors or warnings on load and while interacting. Never log in a per-frame loop.
+- Public-safe: no real people, no brand names or logos, no copyrighted characters.
+- Every on-screen counter or readout must change only because of the real event it names (never a timer that fakes it) and must also be available as window.__stats so it can be checked by script.
+- A frozen frame must be readable: every label, counter and button has contrast of at least 4.5:1 against what is behind it and text at least 14 px.
+
+WORK LOOP (do this yourself before answering; take as many turns as you need)
+1. Build the file.
+2. If you can run code: open it in a real browser, read the console, take screenshots at 3 s, 10 s and 20 s, and exercise every interaction. If you cannot run code, trace the code against the checklist line by line and say so.
+3. Mark every checklist item PASS or FAIL with the measured number or what you saw. Mark PASS only when it is visibly true on screen, not just present in code.
+4. Fix every FAIL and recheck. Repeat until all items pass or you run out of turns, then say which still fail.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

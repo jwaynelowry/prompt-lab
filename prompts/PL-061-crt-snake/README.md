@@ -1,0 +1,15 @@
+# PL-061 · CRT Snake
+
+**Level:** Medium  
+**Tech:** Canvas 2D  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/crt-snake](https://wikiwayne.com/prompts/crt-snake) (preview, model runs, playable builds)  
+
+## What it tests
+
+A Snake game with queued input, correct collision rules, swipe controls, a saved high score and a retro monitor look.
+
+## Files
+
+- [`prompt.txt`](prompt.txt): the exact prompt. Paste it unchanged into any model.
+- [`any-tool.txt`](any-tool.txt): the same prompt wrapped as a build request. Upload it to an AI tool and it builds instead of summarizing.

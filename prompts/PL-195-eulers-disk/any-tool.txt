@@ -1,0 +1,74 @@
+BUILD REQUEST - PL-195 EULER'S DISK - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-195-eulers-disk.html.
+
+===== BEGIN SPEC =====
+EULER'S DISK: The Wobbling Coin That Refuses to Fall
+HOOK OBJECT: window.__euler
+
+Build "EULER'S DISK": a heavy polished-brass Euler's disk spinning on a glass-topped plinth in Three.js. The disk wobbles on its edge, and as it loses energy the wobble visibly accelerates until the disk suddenly slaps flat with a clatter, rests a beat, then springs back into a fresh spin. Watching the precession frequency climb is hypnotic.
+
+LOOK
+- Style: macro physics-lab product cinema on dark slate, palette slate #161A1F, walnut table #4A3220, brass disk #C9963C with polished edge #F0C878, glass plinth #BFE3FF at low opacity, felt ring #8E2F2F, warm key light #FFE9C4.
+- Subject: one thick slightly-dished brass disk (radius 1.0, thickness 0.16, polished bevel edge) spinning upright-ish on a circular glass plinth set into a walnut table; a faint elliptical wobble shadow beneath it.
+- FIRST FRAME (t = 0, no input): tight three-quarter macro view, the disk filling at least 60% of screen height, already mid-spin with a clearly visible tilted wobble ellipse, warm rim light, and a compact top-left readout away from the disk.
+
+MOTION / PLAY
+- Controls: drag to orbit the plinth (`setCameraOrbit(az, el, dist)`); click the disk or press SPACE to launch a fresh spin; W/S adjusts initial spin energy (5 levels); R resets instantly to a fresh spin.
+- Physics that must be visible: the disk's tilt angle grows steadily while its wobble (precession) frequency rises — roughly doubling between early wobble and the final second before the slap. Total airtime from spin-up to flat must land between 8 and 20 s depending on energy setting. On impact the disk rocks once or twice (small secondary wobbles with decaying amplitude), then lies flat.
+- ATTRACT MODE: with no input, a hands-free loop runs on load: fresh spin at medium energy -> wobble accelerates -> slap -> rest -> auto re-spin, repeating every 25-30 s and showing every behavior. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Rolling contact -> a low mechanical hum whose pitch rises in step with the measured wobble frequency.
+- Final slap -> a bright metallic clatter (short noise burst + two detuned ring partials) plus a soft table knock.
+- Secondary rocks -> quieter decaying ticks, one per visible rock.
+- Fresh spin -> a quick rising whoosh as the disk is flicked upright.
+
+COUNTERS
+stats() returns { fps, wobbleHz, tiltDeg, topples, spinups, rocks }.
+- topples: +1 exactly when the disk transitions from tilted to flat on a real impact. Never on a timer, never on load.
+- spinups: +1 each time a new spin is launched (click, SPACE, W/S change, or attract re-spin).
+- rocks: +1 each time the settled disk visibly rocks back up past 2 degrees after a topple.
+- wobbleHz and tiltDeg: live measured values, not setpoints.
+- On screen: top-left pill "WOBBLE NN.N Hz · TILT NN° · TOPPLES N · ROCKS N", readable in a paused frame and never over the disk.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: the disk and plinth fill at least 55% of screen height, the wobble tilt is visibly non-zero, average canvas brightness is >= 14%, and zero console errors occur.
+2. Wobble acceleration: over one spin, measured wobble frequency at tilt ~60-75° is at least 1.8x the frequency at tilt ~15-25°.
+3. Honest topple: advancing the sim until flat increments `topples` by exactly 1 per impact, the disk rests with tilt < 2°, and a re-spin returns it to wobbling (tilt > 10°) with `spinups +1`.
+4. Energy dial: higher W/S energy settings produce measurably longer airtime (ratio within 25% of expected ordering), and `rocks` counts only real post-impact rocks.
+5. Attract loop: advancing 30 s hands-free records `topples >= 1` and `spinups >= 2`, with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Disk rendered as a flat circle that never visibly tilts — the wobble must read as a real 3D lean, not a 2D squash.
+- Wobble frequency constant or slowing down instead of climbing as the disk loses energy.
+- Disk toppling instantly on launch or never toppling at all.
+- Post-impact rocks that never visibly lift the disk, or a disk that keeps jittering forever instead of settling.
+- Counters that tick on a timer or on load rather than on real impacts and launches.
+- Pitch-black frame, HUD over the disk, or the same variable declared twice.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

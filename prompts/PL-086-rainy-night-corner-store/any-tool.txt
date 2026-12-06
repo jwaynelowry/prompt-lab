@@ -1,0 +1,46 @@
+BUILD REQUEST - PL-086 Rainy Night Corner Store - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-086-rainy-night-corner-store.html.
+
+===== BEGIN SPEC =====
+PL-086 "Rainy Night Corner Store": build an ultra-detailed 3D miniature of a rainy night convenience store (a tilt-shift diorama), in a single HTML file using Three.js (CDN). Everything built from primitives. No brand names or logos: the shop sign says only "OPEN 24H" and "CORNER MART" in plain letters.
+
+SCENE
+- A small diorama block about 12 x 12 units on a dark base: the shop (flat roof, large front windows, glass door, glowing neon-pink and cyan sign, a roof vent), a sidewalk with a kerb, a wet asphalt road with painted lane lines, a street lamp with a warm cone of light, a vending machine, a bike rack with 2 bikes, a bin, a phone booth, and a bus-stop shelter.
+- Inside: 3 shelves with colourful boxes and cans, a counter with a glowing register, a fridge case with a cool blue-white glow, a clerk (simple low-poly figure) who moves and sometimes looks up, and 2 customers who walk in, browse and walk out (a loop of 90 s).
+- RAIN: at least 1500 rain streaks falling (stretched, additive, slanted by a little wind), splash rings on the road and sidewalk, drips from the awning, and puddles that mirror neon colours (the road is glossy: a reflection or fake reflection of the sign, window and lamp must be visible).
+- Night look: dark blue ambient, neon glow with a soft bloom made from additive sprites, fog, lit windows in two buildings behind, a bus that passes every 40 s with headlights sweeping across the wet road.
+- Tilt-shift: a blur or fake blur at the top and bottom of the screen made with simple vignette bands is enough.
+- Camera: slow orbit and a push-in to the window every 30 s, eased, no jump. Drag orbits and it resumes after 5 s.
+- Sound (after first tap, Web Audio): rain noise, a soft door chime when a customer enters or leaves (only on the real event), a distant bus rumble when the bus passes.
+- HUD: "Customers: N" (real enters), "Bus passes: N" (real) and a "Rain" slider 0 to 100 percent that really changes the streak count and the puddle splash rate.
+- Fixed seed 86.
+
+CHECKLIST
+1. Screenshot at 5 s: a glowing neon shop on a wet street with rain streaks and reflections, clearly readable and not too dark (average brightness above 15 on a 0 to 255 scale, brightest region at least 200).
+2. At least 1500 rain streaks at 100 percent rain; the Rain slider at 0 shows none and no splash rings.
+3. The road reflects the neon sign and lamp (visible coloured reflections).
+4. A customer enters through the door with a chime, browses, and leaves; Customers goes up by exactly 1 per enter. The bus passes with headlights; Bus passes matches.
+5. Camera moves glide with no cut (largest frame-to-frame jump under 10 percent of screen width).
+6. Smooth (about 60 fps desktop, 30 or more iPhone), zero console errors.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, three.js from a public CDN only (for example https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js with an import map, or the r128 script tag), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari with touch, fill the screen, resize cleanly, and show no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2. Clamp the frame time to 0.05 s. Pause when the tab is hidden.
+- Zero console errors or warnings on load and while interacting. Never log in a per-frame loop.
+- Public-safe: no real people, no brand names or logos, no copyrighted characters.
+- Every on-screen counter or readout must change only because of the real event it names (never a timer that fakes it) and must also be available as window.__stats so it can be checked by script.
+- A frozen frame must be readable: every label, counter and button has contrast of at least 4.5:1 against what is behind it and text at least 14 px.
+
+WORK LOOP (do this yourself before answering; take as many turns as you need)
+1. Build the file.
+2. If you can run code: open it in a real browser, read the console, take screenshots at 3 s, 10 s and 20 s, and exercise every interaction. If you cannot run code, trace the code against the checklist line by line and say so.
+3. Mark every checklist item PASS or FAIL with the measured number or what you saw. Mark PASS only when it is visibly true on screen, not just present in code.
+4. Fix every FAIL and recheck. Repeat until all items pass or you run out of turns, then say which still fail.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

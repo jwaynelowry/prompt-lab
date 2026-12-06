@@ -1,0 +1,75 @@
+BUILD REQUEST - PL-199 SOAP FILM SPECTRUM - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-199-soap-film-spectrum.html.
+
+===== BEGIN SPEC =====
+SOAP FILM SPECTRUM: Colors You Can Almost Touch
+HOOK OBJECT: window.__film
+
+Build "SOAP FILM SPECTRUM": a raw WebGL2 fullscreen piece showing a large wire wand loop holding a living soap film against a deep teal-black studio backdrop. Thin-film interference paints the film in flowing bands of magenta, gold, cyan and violet. Poking the film with a finger (drag) pushes the thickness field and the colors slosh and shift like oil on water; a slow air current keeps the spectrum drifting even when idle.
+
+LOOK
+- Style: macro photography of soap films in a dark studio, palette backdrop #071014, film colors computed from thin-film interference (spectral, never flat gradients), wire silver #C8D2D8, wand handle #2A3238, rim highlight #FFFFFF, vignette #000000.
+- Subject: one large oval wire loop (a wand: two prongs joined by a thin wire oval) centered on screen, the film inside it filling at least 55% of screen height; a soft out-of-focus studio softbox reflection in the backdrop.
+- FIRST FRAME (t = 0, no input): the loop and a richly colored film are visible immediately — vivid multi-band interference colors, not a blank or single-hue frame — with a compact top-left readout.
+
+MOTION / PLAY
+- Controls: drag inside the film = poke/deform (local thickness spike that propagates outward as a visible color ripple); drag outside the film = slight parallax shift of backdrop and loop (±15 px); keys 1/2/3/4 set film thickness presets THIN / MED / THICK / DRENCH (colors shift, and at THIN a dark Newton band must appear); R reseeds the thickness field; spacebar toggles a gentle "breath" oscillation of the whole film.
+- Physics that must be visible: maintain a real thickness field on a ping-pong framebuffer — advect it with a slow curl-ish noise drift, diffuse it slightly, and add Gaussian bumps where the user pokes. Render color per pixel by thin-film interference approximation (constructive/destructive interference for R/G/B wavelengths). At THIN preset a contiguous dark (Newton black) band must appear and be measurable; at DRENCH the film goes nearly black with colored edges.
+- ATTRACT MODE: with no input, a hands-free demo runs on load: thickness presets cycle every ~7 s with a visible color morph each time, two automatic pokes deform the film, then it loops every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Poke -> a soft wet 'thwip' (short filtered noise + pitch drop).
+- Thickness preset -> a gentle glassy chime whose pitch rises with preset index.
+- Color band crossing center -> a faint shimmering glissando tied to mean thickness change.
+- Reseed -> a quick watery swish.
+- Breath mode -> a slow airy swell while enabled.
+
+COUNTERS
+stats() returns { fps, strokes, blackBands, meanThicknessNm, presets, breathOn }.
+- strokes: +1 each time a user drag stroke inside the film ends (press-release). Never on a timer.
+- blackBands: +1 each time a contiguous dark band (luminance below threshold) newly appears inside the film; -visible count can be re-measured, so report cumulative detections.
+- meanThicknessNm: live spatial mean of the thickness field converted to nanometers (real texture readback or analytic equivalent).
+- presets: index of the active thickness preset (0–3).
+- On screen: top-left pill "STROKES N · BLACK BANDS N · THICK NN nm · PRESET 2/4", readable in a paused frame and never over the film.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: the film fills at least 55% of screen height, rendered pixels show color variance (not a single flat color), the wire loop is visible, and zero console/GL errors occur.
+2. Interference plausibility: switching presets 0→3 changes the dominant hue distribution measurably, and at preset THIN a contiguous dark band region exists (sampled luminance < 40/255 over a connected region >= 2% of film area).
+3. Deformation: a simulated drag stroke changes the local thickness field — sampled thickness delta > 15% of mean at the poke point — and `strokes` increments by exactly 1 at stroke end.
+4. Honest black-band counter: `blackBands` increments only when a new qualifying dark region is detected in the rendered frame analysis, not on preset change alone.
+5. Attract loop: advancing 30 s hands-free cycles through >= 3 presets with visible color morphs and records >= 1 automatic poke, with zero NaN or GL errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Film rendered as a static rainbow image or CSS gradient with no time evolution.
+- Thickness field stored but never advected — colors frozen except where poked.
+- Drag that does nothing, or pokes that never relax back into the film.
+- Newton black band missing at THIN or appearing at every preset.
+- WebGL context creation failure leaving a black page — always render something.
+- HUD over the film, or the same variable declared twice.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

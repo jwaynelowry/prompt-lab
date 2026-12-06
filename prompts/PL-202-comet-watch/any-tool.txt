@@ -1,0 +1,76 @@
+BUILD REQUEST - PL-202 COMET WATCH - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-202-comet-watch.html.
+
+===== BEGIN SPEC =====
+COMET WATCH: Perihelion Over the Observatory
+HOOK OBJECT: window.__comet
+
+Build "COMET WATCH": a night-sky observatory scene in Three.js on a dark hill. A bright comet on a steep elliptical orbit swings through perihelion — its coma flares and its ion tail stretches anti-sunward as it nears the sun, then relaxes outbound. A small dome telescope tracks it, meteors streak overhead, and a soft milky-way band fills the sky. Perihelion is the payoff moment.
+
+LOOK
+- Style: astronomical illustration at night, palette sky #050914, milky way band #2A3A66 soft glow, stars white #FFFFFF varying, comet coma #BFE3FF, tail gradient #7FB8FF to transparent, nucleus #FFFFFF, observatory dome #C9CDD4, hill #1E2B22, telescope #3A4048.
+- Subject: a small observatory dome on a hill (lower-left foreground) with an open slit showing a telescope; the comet mid-sky with a curved tail; thousands of stars and a milky-way band behind.
+- FIRST FRAME (t = 0, no input): the dome and star field are readable immediately — comet visible mid-frame with tail and coma glow, hill silhouette at bottom, average brightness >= 10% (stars + glow, never pure black), and a compact top-left readout.
+
+MOTION / PLAY
+- Controls: drag to orbit the sky view (clamped so the dome stays in frame); wheel adjusts time scale 0.5x–3x; Space triggers a meteor-shower burst (12 meteors over ~3 s); T toggles telescope tracking on/off (when on, the slit and scope slowly pan to keep the comet near center); O resets the orbit to start phase.
+- Physics that must be visible: the comet follows a real parametric ellipse (period ~50 s so perihelion lands mid-video) — its angular speed must measurably peak at perihelion and slow at aphelion. Tail direction must point away from the sun position (verify vector), and tail length/brightness must grow as 1/r²-ish near perihelion. Coma particles stream off the nucleus down-tail. Meteors spawn on random great-circle-ish paths lasting 0.4–0.9 s.
+- ATTRACT MODE: with no input, a hands-free 25–30 s demo runs on load: orbit starts ~12 s before perihelion, comet brightens and tail stretches, a meteor burst fires at ~18 s, telescope tracks, then orbit loops. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Comet near perihelion -> a rising ethereal shimmer (slow sine cluster + noise whoosh) tied to tail brightness.
+- Perihelion crossing -> a soft deep bell + airy burst.
+- Meteor -> a quick high streak whistle per meteor, panned by direction.
+- Telescope tracking -> faint servo whir while panning.
+- Ambient -> very low night wind bed.
+
+COUNTERS
+stats() returns { fps, perihelionPasses, meteors, tailLenAU, trackedPct, orbitT }.
+- perihelionPasses: +1 each time the comet crosses perihelion longitude (once per orbit).
+- meteors: +1 each time a meteor becomes visible (spawn -> streak start).
+- tailLenAU: live tail length in scene units (grows near perihelion).
+- trackedPct: percent of recent frames the comet stayed inside the telescope slit when tracking is on.
+- orbitT: live orbital phase 0–1.
+- On screen: top-left pill "PERIHELION N · METEORS N · TAIL NN.N · TRACK NN%", readable in a paused frame and never over the comet.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: dome, comet, tail and stars are all visible, average brightness >= 10%, the comet occupies a readable size (>= 3% of screen height including coma), and zero console errors occur.
+2. Orbital honesty: sample comet angular velocity at perihelion vs aphelion — perihelion speed must be at least 3x aphelion speed, and `perihelionPasses` increments exactly once per orbit crossing.
+3. Tail honesty: tail direction vector points within 15° of directly anti-sunward, and measured tail length at perihelion is at least 1.5x its length at aphelion.
+4. Meteor burst: Space (or simulated burst) spawns >= 8 visible meteors within 3 s, `meteors` matches real spawns, and meteors fade within their lifetime (no stuck streaks).
+5. Attract loop: advancing 30 s hands-free records `perihelionPasses >= 1`, `meteors >= 3`, and with tracking on `trackedPct >= 70`, with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Comet moving at constant speed or on a circular path — perihelion must visibly speed up.
+- Tail pointing toward the sun, or a static billboard sprite that doesn't rotate with the orbit.
+- Pure black sky where stars and the dome vanish — keep minimum readable luminance.
+- Meteors spawning inside the dome or stuck on screen after their streak ends.
+- Telescope that never pans, or tracking that loses the comet immediately.
+- Counters ticking on timers, HUD over the comet, or the same variable declared twice.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

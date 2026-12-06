@@ -1,0 +1,50 @@
+BUILD REQUEST - PL-059 Neon Beat Grid - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-059-neon-beat-grid.html.
+
+===== BEGIN SPEC =====
+Build "NEON BEAT GRID": a playable synthwave step sequencer with live visuals, using plain JavaScript, Canvas 2D or DOM, and the Web Audio API. No audio files: synthesize every sound in code.
+
+LAYOUT
+- A 16-step by 4-row grid in the center. Rows from top to bottom: KICK, SNARE, HAT, BASS. Each row's label sits on its left.
+- Cells are rounded squares at least 36px wide on desktop and still tappable on an iPhone in portrait (the grid may shrink, but cells stay at least 18px with a gap of at least 3px).
+- Colors: background #0A0414. Off cells are #2A1840 with a thin #5B2D8E border. On cells glow: KICK #FF2E88, SNARE #00E5FF, HAT #FFE600, BASS #7CFF4F.
+- Behind the grid is a retro synthwave horizon: a sun with horizontal stripe cut-outs and a perspective grid floor scrolling toward the viewer.
+- Title "NEON BEAT GRID", top center, at least 28px, readable in any frozen frame.
+
+BEHAVIOR (the stress test)
+- Click or tap a cell to toggle it on or off.
+- A PLAY/STOP button, and a tempo slider from 60 to 180 BPM showing its number. Default 110 BPM.
+- Audio must start only after the first user tap (iPhone rule). Schedule notes ahead with the audio clock (AudioContext.currentTime), not setInterval timing, so the beat stays tight.
+- A playhead column highlight moves across the 16 steps exactly in time with the sound.
+- Every time a cell plays, it flashes brighter, and the sun pulses on each kick.
+- Starts with a preset pattern so it sounds good on the first PLAY: kick on steps 1, 5, 9 and 13, snare on 5 and 13, hats on every odd step, and a short bass line.
+- A CLEAR button empties the grid. A "Steps played: N" counter goes up by 1 per step only while playing.
+
+CHECKLIST
+1. One index.html file, opens with zero console errors.
+2. PLAY makes sound on desktop and iPhone after one tap.
+3. The playhead and the sound stay in sync, with no drift after 60 seconds.
+4. Toggling a cell while it plays changes the sound on the next loop.
+5. The tempo slider changes speed live, from 60 to 180 BPM.
+6. Each row uses its exact locked color, and the sun pulses on kicks.
+7. "Steps played" only counts while playing.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

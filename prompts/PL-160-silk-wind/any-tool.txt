@@ -1,0 +1,76 @@
+BUILD REQUEST - PL-160 Silk Wind - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-160-silk-wind.html.
+
+===== BEGIN SPEC =====
+SILK WIND: Three Parachute Landings
+HOOK OBJECT: window.__parachute
+
+Build "SILK WIND": a side-view 3D wind-tunnel in Three.js where three ivory silk parachutes inflate over a sunset landing field, swing under real aerodynamic forces, spill air through red panels, and set down softly on three targets. The canopy fabric, cords and payload all move as one connected cloth-and-tether system; the payoff is seeing a torn canopy deflate and land hard.
+
+LOOK
+- Style: warm outdoor aeronautics editorial, palette sky #8FB6D5, cloud #F5E6D1, silk ivory #FFF4DE, silk red #D94836, sage grass #647B4C, brass #BE9B52, graphite #27323C.
+- Subject: one large 56 x 32 vertex parachute canopy (gored radial cloth with sewn alternating ivory/red sectors), 12 suspension lines, a suspended 2 kg brass payload, three fabric targets across the field, wind streamers and an anemometer mast.
+- FIRST FRAME (t = 0, no input): a wide three-quarter view of the inflated main parachute with canopy, lines, payload and two targets filling at least 55% of the screen height, golden-hour side light, with a compact top-left instrument panel off the canopy.
+
+MOTION / PLAY
+- Controls: drag left/right or use A/D to bias the wind vector; W/S or vertical drag changes payload descent; click/tap a canopy vent or press R to toggle red-panel spill; Space toggles slow motion. Drag outside the canopy to orbit and use setCameraOrbit(azimuthDeg, elevationDeg, distance).
+- Hand-written cloth + aerodynamics: sub-stepped Verlet spring mesh (structural, shear and bend springs) and a gravity/tether payload; wind pressure normal to each cloth cell, damping and drag; suspension lines enforce finite length. The payload may not pass through the ground; touchdown triggers a dust ring and settles the fabric.
+- Canopy damage: opening a vent releases one of the six red gore sectors. Area and drag must actually decrease, descent speed must increase, and the loose gore must flutter independently instead of disappearing instantly.
+- Landing accuracy: measure payload horizontal error to the current target and vertical speed at ground contact. Soft landings below 2.0 m/s count; touchdowns above 4.5 m/s are hard.
+- ATTRACT MODE: no input starts a 28–30 s showcase: a controlled soft landing on target, a second vented descent with visible flutter and a hard landing, then a repaired third soft landing. Any input takes over; after 8 s idle the demo restarts.
+
+SOUND
+- Wind noise follows relative airspeed and cloth pressure.
+- Canopy inflation and gore spill produce short fabric flaps and a sharper silk snap.
+- Line tension creaks rise with load; soft touchdown gives a muted grass thump and target chime, hard touchdown gives a heavy low thud.
+
+COUNTERS
+stats() returns { fps, landings, softLandings, hardLandings, ventEvents, peakLineTensionN, touchdownMs }.
+- landings: +1 when the payload first contacts the ground during a run.
+- softLandings/hardLandings: classified from the measured touchdown vertical speed thresholds above.
+- ventEvents: +1 only when a red gore is actually released.
+- peakLineTensionN: maximum measured suspension-line tension in newtons.
+- touchdownMs: last measured touchdown vertical speed in m/s, or 0 before first touchdown.
+- On screen: top-left pill with landing counts, vent count and current airspeed; never over the canopy.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: canopy, payload and targets span at least 50% of screen height; canopy has at least 1,000 vertices and all 12 suspension lines have finite positive lengths.
+2. Cloth/tether integrity: after 20 s of windy descent, no cloth vertex becomes NaN, every suspension line stays within 8% of its rest length, and the payload never crosses below the ground plane.
+3. Vent effect: releasing a red gore decreases effective canopy area by at least 12%, increases average descent speed by at least 15% over the next 3 s, and increments ventEvents exactly once.
+4. Landing classification: controlled descent produces a soft landing below 2.0 m/s; a fully vented descent produces a hard landing above 4.5 m/s, and both counters increment exactly once.
+5. Attract showcase: advancing 30 s hands-free completes at least two landings, includes at least one vent event, and finishes with a repaired canopy and no console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- A rigid animated umbrella instead of a deforming cloth canopy with independently fluttering damaged sectors.
+- Suspension lines stretching to infinity, NaN vertices or payloads falling through the field.
+- Vent button changing only a label without reducing area, drag or descent performance.
+- Landing counters assigned before the payload visibly touches down.
+- Camera framing that crops the canopy or hides the payload and landing target.
+- The same variable declared twice, or methods called on objects that don't exist yet.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

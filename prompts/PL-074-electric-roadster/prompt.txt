@@ -1,0 +1,30 @@
+PL-074 "Electric Roadster": build a 3D showroom shot of a sleek red two-door electric roadster (original design inspired by a low, wide 2-seat sports car) in a single HTML file using Three.js (CDN). Do NOT put any brand name or logo on the car. It must run on its own with no clicks and look good in a screen recording.
+
+- Dark studio: background #0b0b12, a glossy dark floor #111118 that shows a soft reflection or shiny sheen of the car, a soft spotlight from above, and a rim light.
+- The car is built from shapes and extrusions, not a single box. Required parts: a low curved body in glossy red #d11a2a (clearcoat look, MeshPhysicalMaterial), a dark glass cabin #1a2230 with slightly see-through glass, four wheels with dark tires #151515 and silver rims #c9ccd1 with at least 5 spokes, headlights (white glow), taillights (red glow), a front splitter, side mirrors, and a tiny license plate with plain text "EV-2026".
+- The car is about 4.2 units long, 1.9 wide and 1.1 tall, wheels about 0.7 diameter, and the wheels touch the floor.
+- Wheels visibly rotate slowly and the camera orbits the car in a smooth 20-second loop, with a gentle up-and-down height change.
+- Headlights turn on after 2 seconds. Taillights pulse softly like brake lights once every 4 seconds.
+- Mouse drag or touch drag orbits the camera; a small button bottom-center "Color" cycles the body between red #d11a2a, white #f2f2f2, blue #1d4ed8 and black #1a1a1a.
+- Fixed seed 74 for any random choice.
+
+PASS/FAIL CRITERIA
+1. In a screenshot at 3 s the car reads as a low sports car from the side, with body, cabin glass, 4 wheels and lights all visible.
+2. The paint is glossy: a visible highlight or reflection on the body that moves as the camera orbits.
+3. Wheels sit on the floor and the rims have visible spokes.
+4. Camera orbits smoothly by itself and the floor shows a reflection or sheen.
+5. Headlights turn on at 2 s, taillights pulse, and the "Color" button changes the paint.
+6. Smooth, about 60 fps, and zero console errors.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.

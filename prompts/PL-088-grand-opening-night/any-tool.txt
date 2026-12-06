@@ -1,0 +1,51 @@
+BUILD REQUEST - PL-088 Grand Opening Night - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-088-grand-opening-night.html.
+
+===== BEGIN SPEC =====
+PL-088 "Grand Opening Night": build a 100-second stadium opening ceremony show in a single HTML file using Three.js (CDN) and Web Audio (all sound made in code, started only after the first tap). Inspired by the huge synchronized drum, scroll, moving-block and footprint-firework ceremonies of a major sports games opening night. It is a FICTIONAL event called "THE LANTERN GAMES": no real event names, no rings, flags, mascots, logos or real people. Everything is original, built from code.
+
+SCENE: night. An oval stadium bowl seen from inside, 6,000 tiny crowd lights twinkling in the stands (one InstancedMesh), a flat glowing LED floor in the middle (about 60 x 40 units), a dark city skyline outside the bowl with a few lit towers, a starry sky.
+
+THE SHOW (fixed timeline, starts when the viewer taps Start, runs exactly 100 s, then holds the last frame; a Restart button replays it):
+SCENE 1, 0 to 20 s, THE DRUMS: exactly 2008 round drums in a tight grid on the floor (45 columns, the last row partial, total exactly 2008, one InstancedMesh). Each drum has a glowing top. From 0 to 5 s the tops light up in a slow wave across the grid. From 5 to 15 s a big glowing countdown numeral 10, 9, 8 ... 1 appears above the floor, one number per second; on each number ALL drum tops flash white and a shockwave ring spreads over the floor and a deep drum boom plays. From 15 to 20 s the drums play fast patterns: the glow runs in expanding rings, then spells the word LANTERN in glowing drums (the drum tops that fall inside the letters turn gold, the rest dim to dark red).
+SCENE 2, 20 to 40 s, THE SCROLL: a giant scroll unrolls across the floor from the centre in both directions over 6 s. On it an ink-wash landscape is painted live by moving brush strokes: mist, three mountains, a river and a small bridge, then a rising red sun, drawn into a canvas texture with visible stroke order (draw the strokes progressively, never fade in a finished image). Drum tops are hidden under it (the drums sink into the floor 20 to 22 s).
+SCENE 3, 40 to 60 s, THE MOVING BLOCKS: exactly 1,000 wooden blocks (25 columns by 40 rows, one InstancedMesh) rise out of the floor in a smooth wave, rolling from one end to the other, then the heights settle so that the blocks spell the word HARMONY in raised letters (letters raised by 2 units, the rest low). Blocks ripple again at 55 s and sink back at 58 s.
+SCENE 4, 60 to 78 s, THE FOOTPRINTS: exactly 29 giant glowing footprints step one after another across the night sky above the skyline, walking toward the stadium along a gentle curve, one every 0.6 s starting at 60 s. Each footprint, when it lands, bursts into a firework (particles, additive glow, a crack sound) and leaves a faint glow for 2 s. After the 29th, a big finale burst fills the sky.
+SCENE 5, 78 to 100 s, THE FLAME: a luminous globe (about 8 units across, glowing latitude and longitude lines) rises from the floor centre. 12 small runner figures (simple capsules with swinging limbs) run around the globe in a ring. At 90 s a golden flame appears, travels up a spiral ramp that winds around a tall tower beside the stadium (6 s) and lights a big bowl whose petals open; flame, sparks and a warm light pool appear. From 96 s fireworks of many colours fill the sky and the crowd lights flash in waves until 100 s.
+
+CAMERA: an automatic director with 8 shots (wide stadium, floor top-down for the drums, close on the countdown, floor oblique for the scroll, low angle on the blocks, skyline view for the footprints, globe orbit, tower and sky), every move eased and at least 2 s long. The viewer can drag to orbit and pinch or scroll to zoom at any time; after 6 s without input the director resumes. A small caption bottom-left names the current scene.
+
+UI: a Start button (centred) before the show; once running: Pause/Play, Restart, Skip to next scene, Mute. A thin progress bar and the clock show elapsed seconds. Buttons are at least 44 px. The first frame before Start already looks finished (lit stadium, drums glowing softly).
+
+SOUND (procedural, after first tap): deep drum hits on each countdown number, fast drum rhythm in scene 1, a soft pentatonic plucked melody under scenes 2 and 3, a wind and wave whoosh as blocks rise, firework crack and thump with a short lag, a warm pad for the flame. Master volume limited so the total output never clips.
+
+SCORING CHECKS (visible):
+1. The drums: exactly 2008 are visible, the 10-to-1 countdown flashes all drum tops on each number, and LANTERN is readable in gold drums.
+2. The scroll painting is drawn stroke by stroke (not faded in) and reads as mountains, river and sun in a frozen frame.
+3. Exactly 1,000 blocks form a wave and the word HARMONY is readable from the oblique camera.
+4. Exactly 29 footprints land one by one, each with its own firework, and the finale follows the last.
+5. The whole 100 s runs smoothly (no frame over 80 ms on a normal laptop), works on an iPhone, and the timeline and the counters match what is on screen.
+
+REQUIRED window.__stats (each must change only because of the real event): drums (2008), blocks (1000), footprints (0 to 29 as they land), countdown (the current number or 0), scene (1 to 5), time (seconds of show), fireworks (bursts so far), strikes (countdown flashes so far), crowdLights (6000), started (true after Start), finished (true at 100 s).
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, three.js from a public CDN only (for example https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js with an import map, or the r128 script tag), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari with touch, fill the screen, resize cleanly, and show no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2. Clamp the frame time to 0.05 s. Pause when the tab is hidden.
+- Zero console errors or warnings on load and while interacting. Never log in a per-frame loop.
+- Public-safe: no real people, no brand names or logos, no copyrighted characters.
+- Every on-screen counter or readout must change only because of the real event it names (never a timer that fakes it) and must also be available as window.__stats so it can be checked by script.
+- A frozen frame must be readable: every label, counter and button has contrast of at least 4.5:1 against what is behind it and text at least 14 px.
+
+WORK LOOP (do this yourself before answering; take as many turns as you need)
+1. Build the file.
+2. If you can run code: open it in a real browser, read the console, take screenshots at 3 s, 10 s and 20 s, and exercise every interaction. If you cannot run code, trace the code against the checklist line by line and say so.
+3. Mark every checklist item PASS or FAIL with the measured number or what you saw. Mark PASS only when it is visibly true on screen, not just present in code.
+4. Fix every FAIL and recheck. Repeat until all items pass or you run out of turns, then say which still fail.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

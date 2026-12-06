@@ -1,0 +1,75 @@
+BUILD REQUEST - PL-201 STORM MILL - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-201-storm-mill.html.
+
+===== BEGIN SPEC =====
+STORM MILL: Sails That Reef Themselves
+HOOK OBJECT: window.__mill
+
+Build "STORM MILL": a working Dutch-style windmill on a coastal dike in Three.js. Four canvas sails turn with the wind and drive a pump rod that lifts water from a sump to a high trough. When a gust pushes wind past 10 m/s the sails visibly reef — canvas partially furled by lines — and when the wind drops they sail free again. Sea, spray and a rain squall sell the storm.
+
+LOOK
+- Style: golden-hour maritime realism, palette sunset sky #F2B880 to sea haze #7FA8C9, mill body #8A5A33 wood, stone base #7A7268, sails #E8DCC4 canvas with #6B4A2E spars, sea #3E6E8E, trough water #5FB8D9, rain streaks #CFE0EE.
+- Subject: a tapered wooden mill tower on a stone dike (center-left hero) with four lattice sails upper-right, a pump rod running down the tower's side to a sump at the base, and a raised water trough on the right with an arc of pumped water droplets.
+- FIRST FRAME (t = 0, no input): elevated three-quarter view, mill, sails and trough filling at least 60% of screen height, sails mid-rotation with light sea haze, warm rim light, and a compact top-left readout.
+
+MOTION / PLAY
+- Controls: drag to orbit (`setCameraOrbit(az, el, dist)`); W/S or a slider sets wind speed 0–12 m/s; Space triggers an immediate storm gust; R toggles rain squall on/off; L toggles a close cam on the sail hub vs wide coastal view.
+- Behavior that must be visible: sail angular velocity tracks wind speed with real inertia (spin-up ~4 s, spin-down ~6 s) — measure rpm at wind 6 vs wind 10, it must differ measurably. At wind > 10 m/s the sails reef to ~60% canvas area with visible furl lines, once per upward crossing; below 8 m/s they unfurl. The pump rod reciprocates at a fixed ratio to sail rpm; each up-stroke visibly lifts a slug of water that arcs from the spout to the trough (particles only while the pump moves). Below 2 m/s sails feather to idle.
+- ATTRACT MODE: with no input, a hands-free 25–30 s demo runs on load: sails turning in a moderate breeze, a Space-like gust hits at ~10 s (reefing visibly), rain squall on, pump strokes lifting water, then it eases back and loops. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Wind -> filtered noise whose gain and low-pass frequency track wind speed.
+- Sail creak -> slow wooden groans synced to sail rotation.
+- Pump -> a rhythmic clunk-hiss each reciprocation, rate tied to pump strokes.
+- Reefing -> canvas flap snaps as lines cinch; unfurl -> soft sail billow.
+- Storm gust -> rising whoosh + rain hiss burst; trough splash -> soft plips.
+
+COUNTERS
+stats() returns { fps, windMs, sailRpm, pumpStrokes, reefings, gusts }.
+- pumpStrokes: +1 each time the pump rod completes a real up-stroke (top dead center crossing). Never on a timer.
+- reefings: +1 each time the sails transition from full to reefed canvas (once per gust crossing).
+- gusts: +1 each time a storm gust event begins (Space or attract gust).
+- windMs and sailRpm: live measured values.
+- On screen: top-left pill "WIND NN m/s · SAILS NN rpm · STROKES N · REEFED", readable in a paused frame and never over the sails.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: mill, sails and trough fill at least 60% of screen height, sea horizon is visible, average brightness >= 14%, and zero console errors occur.
+2. Wind coupling: sail rpm at wind 10 m/s is measurably higher than at wind 4 m/s (ratio within 20% of expected), and spin-up after a wind increase takes ~3–6 s (inertia is real, not instant).
+3. Reefing honesty: pushing wind past 10 m/s visibly reduces sail canvas area and increments `reefings` exactly once per crossing; dropping below 8 m/s unfurls.
+4. Pump honesty: `pumpStrokes` increments only at real rod top-dead-center crossings, and water particles spawn only while the rod is moving (sample particle count vs rod velocity).
+5. Attract loop: advancing 30 s hands-free records `gusts >= 1`, `reefings >= 1`, `pumpStrokes > 0`, and `sailRpm > 0` at some point, with zero NaN transforms or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Sails rotating at one constant speed regardless of the wind setting.
+- Reefing counter ticking without the canvas visibly furling.
+- Water particles spawning while the pump rod is still — they must be slugs lifted by the stroke.
+- Sails or spars clipping through the tower, or the pump rod detached from the mechanism.
+- Storm that never arrives in attract mode, or rain that renders as a static texture.
+- Black sky, HUD over the sails, or the same variable declared twice.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

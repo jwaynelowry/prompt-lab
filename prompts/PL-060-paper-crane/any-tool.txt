@@ -1,0 +1,48 @@
+BUILD REQUEST - PL-060 Paper Crane - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-060-paper-crane.html.
+
+===== BEGIN SPEC =====
+Build "PAPER CRANE": an animated SVG scene, in a paper-cutout style, of a single sheet of paper folding itself into an origami crane, which then flies off. Use inline SVG plus plain JavaScript or CSS animation. No canvas and no 3D library.
+
+LOOK
+- Background: a warm paper texture made with SVG filters (feTurbulence) on cream #F4EAD5.
+- The sheet is coral #E8604C on the front and light peach #F6C3A8 on the back. The two sides must show correctly as the paper flips.
+- Every shape has a soft drop shadow, so it looks like layered paper cutouts.
+- Title "PAPER CRANE" in a dark brown serif (#3B2A1A), top center, at least 28px, readable in any frozen frame.
+
+ANIMATION (the stress test)
+- Exactly 6 clearly different fold stages: square, triangle, kite, diamond base, narrow body with the neck and tail raised, then the finished crane with its wings spread.
+- Each fold visibly bends along a fold line (no instant snapping between stages) and takes 0.8 to 1.2 seconds, with easing.
+- A step label under the scene reads "Fold 1 of 6" through "Fold 6 of 6" and updates exactly when each fold starts.
+- After fold 6 the crane flaps its wings at least 3 times and flies across the screen on a curved path, then the scene resets to a flat sheet and loops.
+- Controls: PLAY/PAUSE, STEP (advance one fold while paused), and a speed toggle between 1x and 2x. All controls are buttons at least 44px tall for touch.
+- Paper scraps (exactly 8 small cutout leaves in olive #7A8B3C) drift slowly in the background the whole time.
+
+CHECKLIST
+1. One index.html file using SVG only, opens with zero console errors.
+2. All 6 fold stages are clearly recognizable, and the last one reads as a crane.
+3. Folds bend smoothly and never snap.
+4. The front and back colors show correctly on every flip.
+5. The "Fold N of 6" label matches the fold on screen.
+6. PLAY/PAUSE, STEP and the 1x/2x speed toggle all work, including on iPhone.
+7. The crane flaps at least 3 times, flies off, and the scene loops cleanly.
+
+RULES FOR EVERY BUILD
+- Output ONE self-contained file named index.html: inline CSS and JS, any library only from a public CDN, no other files, no build step. Add <link rel="icon" href="data:,"> so there is no favicon 404.
+- It must open straight from disk in desktop Chrome and on an iPhone in Safari, fill the screen, and resize cleanly with no scrollbars.
+- Zero console errors or warnings on load and while interacting.
+- Animation runs on requestAnimationFrame and stays smooth (about 60fps on a laptop).
+
+WORK LOOP (do this yourself before answering)
+1. Build the file.
+2. If you can run code, open it in a browser, read the console, take screenshots at 3 s and 6 s, and test the interactions. If you can't run code, mentally trace the code against the checklist line by line.
+3. Mark every checklist item PASS or FAIL. Mark PASS only when it is visibly true on screen, not just present in the code.
+4. Fix every FAIL and recheck. Repeat until all items pass.
+5. Final answer: the complete index.html in ONE code block, output once, then the checklist with PASS/FAIL. Nothing else.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

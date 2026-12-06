@@ -1,0 +1,38 @@
+BUILD REQUEST - PL-103 Colosseum - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-103-colosseum.html.
+
+===== BEGIN SPEC =====
+PL-103 — Colosseum: Underfloor Machines & Shade Loom (Italy) — Hard
+WHAT THIS TESTS: Elliptical open arcades, timed lift interlocks and voxel tension-canopy deployment.
+
+Build a detailed, interactive 360° voxel landmark diorama in Three.js. Make it beautiful, legible and genuinely explorable, not a static postcard.
+
+ARCHITECTURE AND ISLAND
+Build a Rome-inspired floating plaza with an elliptical Colosseum, target outer footprint 72 by 58 units and height 30 units. Four exterior tiers must be distinct: three stacked open-arch tiers with engaged column-like cubic piers and a plainer upper attic. Include radial seating wedges, concentric circulation corridors, arena perimeter and a partly surviving outer wall profile. All arches are physical voids with depth; daylight must pass through them from the rear. A Ruin/Interpretive Complete toggle restores only clearly distinguished missing portions; label restored cubes with a subtly warmer palette. Surround it with pale paving, umbrella pines, benches, visitors and excavated foundation strata. No violence, combat, trapped animals or invented spectacle scenes; the focus is architecture and stage machinery.
+
+THREE INTERACTIVE MECHANISMS
+1. Hypogeum Reveal: slide arena floor panels outward to expose a simplified underfloor grid of corridors, two vertical lift shafts, visible cubic counterweights and turning stepped winch drums. Label this an interpretive machinery model, not a complete historical reconstruction. Small stage-prop carts move through the exposed corridors to lift platforms. Restore floor panels only when shafts and props are safely below; a visible interlock message explains any blocked command.
+2. Lift a Stage Garden: press Raise to move a cubic tree prop from the underfloor level through an open trapdoor onto the arena. Counterweight travels oppositely; the trapdoor opens first, platform rises second, cart unloads last. Lower reverses the sequence. Show clearance and stop motion if a panel obstructs the shaft. Count completed lifts only after the platform arrives and the prop crosses onto the arena, not at button press. Simplified kinematics are acceptable; never imply engineering certification.
+3. Velarium Loom: deploy at least 16 radial canopy sectors from rim supports toward an open central oval. Sparse light canvas-colored cubes form each sector, with stepped rope chains anchored to visible masts. This is an interpretive canopy arrangement because exact historical rigging is uncertain. Coverage changes progressively, casting a visibly expanding patchwork shadow on seating; the center remains open. Retract returns the arena to sunlight without removing the facade.
+
+LANDMARK CHECKLIST AND INDEPENDENT TESTS
+Ray-check open arches from opposing views and sample tier elevations. Observe the complete lift trajectory: trapdoor clearance before platform crossing, counterweight opposite motion, and prop unload only at arena height; reconcile two completed cycles. Sample floor-panel restoration error <=0.01 units and demonstrate interlock refusal. At full canopy, measure >=16 occupied angular sectors and an empty central oval from instance positions; compare shade screenshots with fixed sun. Add 360 underside completeness, night, mobile controls, batching, finite transforms and console checks.
+
+BUILD CONTRACT
+Deliver ONE index.html: inline CSS/JS, pinned public-CDN Three.js and OrbitControls via import map, data favicon; no external models/images/fonts/audio. All visible world geometry, water, figures and effects use equal-edge BoxGeometry instances; no smooth hidden silhouettes. Allow different coherent cube grids. Batch with InstancedMesh; target 18,000–65,000 cubes, <=80 measured main-camera draw calls excluding shadow passes. HTML labels allowed. Dimensions are design targets, not surveys. Label uncertain reconstructions and simplified physics interpretive; invent no history.
+
+FINISH AND CONTROLS
+Finish terrain sides and underside. Provide mouse orbit/wheel, touch orbit/pinch, smooth Auto 360 Tour, Reset, pause, mute and reduced motion; manual input stops touring. Bright Day/Golden/Night preserves readable surfaces, warm lamps and real shadows. Animate >=12 grounded cubic figures. Collapsible controls: >=44px targets, >=14px text, keyboard support, contrast >=4.5:1. At 390x844 collapsed HUD occupies <=25% of screen and avoids landmark center. Procedural Web Audio unlocks after first input and follows actual events.
+
+HONEST TESTING
+Seed 360; clamp dt to 0.05s, DPR <=2, pause hidden, resize cleanly. Expose read-only window.__sim snapshots: seed, phase, landmarks, instance count, counters, timings. Separate actions on window.__controls. Counters reflect visible events only. ?test=1 independently samples instance matrices times mesh.matrixWorld across frames, including hidden/removed instances and failed trajectories. Never compare counters with their own logs or commanded targets. Reconcile observed events; log measured PASS/FAIL to console.info and window.__testResults. Check finite matrices, reset determinism and zero console errors. Screenshots—not booleans—prove recognition.
+
+WORK LOOP AND OUTPUT
+Build, test, fix, retest with tools. Capture 1280x720 and 390x844 at three azimuths, main reveal and night; inspect console and touch layout. Aim 60fps desktop/30fps actual mobile; report hardware/timings. Desktop phone emulation proves layout only. Mark unrun checks UNMEASURED. Chat-only fallback: T2 zero-code checklist audit, then T3 one corrected complete file, never invented results. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

@@ -1,0 +1,77 @@
+BUILD REQUEST - PL-203 TIDE MILL - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-203-tide-mill.html.
+
+===== BEGIN SPEC =====
+TIDE MILL: The Wheel That Grinds Corn
+HOOK OBJECT: window.__tide
+
+Build "TIDE MILL": a storybook water mill in Canvas 2D. An undershot wooden wheel turns in a millrace, its paddles churning the water; a gear on its axle drives two millstones that grind corn into flour; grain trickles from a hopper above, and flour packs into a waiting sack. Open the gate wider and the whole mill speeds up; a drought slows everything to a creak.
+
+LOOK
+- Style: storybook gouache illustration, palette afternoon sky #F6D9A0, distant hills #A8C686, mill body #9C6B3F, wheel wood #7A5230, water #4E9BB5 deepening to #2E6E8E, millstones #8E8E93, grain #E8C766, flour #F2EDE2, sack canvas #C9A96A.
+- Subject: a timber mill hut right-of-center with the big water wheel on its left face dipping into a millrace channel along the bottom; two millstones visible through an open loft hatch above the wheel; a grain hopper and a flour sack beside the hut.
+- FIRST FRAME (t = 0, no input): the full scene fills the frame — sky, hills, mill, wheel mid-turn with water flowing in the race, wheel filling at least 50% of screen height, warm afternoon light, and a compact top-left readout.
+
+MOTION / PLAY
+- Controls: click the wheel to toggle the brake (wheel slows to a stop, grinding halts, water keeps flowing); drag the sluice gate handle up/down (or press up/down arrows) to set flow 0–100%; W/S does the same on desktop; attract mode auto-plays a "drought" event.
+- Behavior that must be visible: wheel angular velocity is proportional to flow (0% = stopped, 100% = brisk turn, ~8–12 rpm scaled); a gear on the wheel axle drives the millstones at a fixed visible ratio (~6:1, stones spin faster); grain trickles from the hopper into the stones only while the stones turn; flour accumulates and when a sack's worth is ground the sack visibly ties off and a fresh sack appears. Paddle splashes (small white particles) appear each time a paddle enters the water.
+- ATTRACT MODE: with no input, a hands-free demo runs on load: normal milling -> gate closes to 15% (drought, wheel crawls) -> gate slams to 100% (wheel spins up, flour pours faster) -> sack completes -> loop every 25–30 s. Any input takes over; the demo resumes after 8 s with no input.
+
+SOUND
+- Water race -> a continuous babbling brook (filtered noise, gain tracks flow).
+- Wheel creak -> a slow wooden groan per revolution, rate tied to wheel rpm.
+- Millstones -> a rhythmic grinding rumble while turning, lower when slow.
+- Grain trickle -> soft granular ticks while grain falls.
+- Sack tie / fresh sack -> a cloth rustle and a soft thump.
+- Gate move -> a wooden clunk at each end of travel.
+
+COUNTERS
+stats() returns { fps, wheelRev, sacksFilled, flourPct, flowPct, grinding }.
+- wheelRev: cumulative wheel revolutions, counted from real rotation angle crossings (not time).
+- sacksFilled: +1 each time accumulated flour reaches one sack's capacity and the sack visibly completes.
+- flourPct: live percent of the current sack filled (0–100, resets on sacksFilled).
+- flowPct: current sluice setting 0–100.
+- grinding: 1 while stones are turning above a threshold, else 0.
+- On screen: top-left pill "REV N · SACKS N · FLOUR NN% · FLOW NN%", readable in a paused frame and never over the wheel.
+
+CHECKS for ?test=1
+With ?test=1, run an accelerated self-test that measures real positions and real events (not self-set flags) and logs "TEST n PASS" or "TEST n FAIL: reason" to the console and to window.__testResults:
+1. First frame: the wheel fills at least 50% of screen height, water flows in the race, the mill and hopper are visible, average brightness >= 14%, and zero console errors occur.
+2. Drive honesty: measured millstone angular speed / wheel angular speed stays within 5% of the fixed gear ratio across three flow settings.
+3. Flow coupling: wheel rpm at flow 100% is at least 4x rpm at flow 20% (measured, not assumed), and at flow 0% the wheel stops within ~3 s.
+4. Sack event: advancing enough sim time fills one sack — `sacksFilled` increments exactly once at the capacity threshold and `flourPct` resets to ~0; grain trickle particles only spawn while stones turn.
+5. Attract loop: advancing 30 s hands-free records `sacksFilled >= 1`, `wheelRev >= 15`, and a visible flow dip-and-recovery event, with zero NaN or console errors.
+
+KEEP IT SHORT
+- Keep the whole file under about 1,500 lines (soft target) so you can write it in one pass and finish well inside 15 minutes.
+- Save lines with helpers, loops and instancing, not by dropping features. Everything above must really work: no placeholders, no TODOs.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Wheel turning but millstones frozen — the gear drive must visibly connect them.
+- Water rendered as a static blue band with no flow lines or paddle splashes.
+- Grain appearing in the stones while they are stopped.
+- Flour counter ticking without the sack visibly filling and swapping.
+- Scene too dark or too flat — the gouache warmth must read in the first frame.
+- HUD over the wheel, or the same variable declared twice.
+
+SELF-TEST LOOP
+- If you can run code: build the file, open it, read the console, run ?test=1, and take screenshots at 3 s, 10 s and 30 s at 1280x720 and 390x844. Look at the screenshots and fix what looks wrong. Fix and retest until all 5 checks pass with zero console errors. Mark anything you could not run as UNMEASURED; never invent results.
+- If you are chat-only: go through this prompt line by line, check your code against each line, and fix anything that would fail. Then write one corrected, complete file.
+- Final answer: ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED. No snippets, no "rest unchanged".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

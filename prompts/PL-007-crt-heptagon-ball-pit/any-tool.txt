@@ -1,0 +1,12 @@
+BUILD REQUEST - PL-007 CRT Heptagon Ball Pit - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-007-crt-heptagon-ball-pit.html.
+
+===== BEGIN SPEC =====
+Build a single self-contained HTML file (all CSS and JavaScript inline; any library only from a CDN) that opens directly in a browser and works on an iPhone in Safari with touch. Write a 2D physics simulation on a canvas: 20 balls numbered 1 to 20 start at the center of a heptagon that spins continuously at one revolution every 6 seconds. Balls fall under gravity, bounce off the rotating walls (use the wall's velocity at the contact point, so the spin flings them), collide with each other realistically with no overlapping or tunneling, and lose a little energy on every bounce. Each ball also spins, shown by its number rotating, and friction affects that spin. Balls must never escape the heptagon. Write the collision code yourself, with no physics library. Style it as a retro green-phosphor CRT monitor with scanlines, slight screen curvature and vignette, glow, and a faint flicker. Controls: a spin-speed slider that includes reverse, a button that re-drops the balls, and a tap or click inside the heptagon that kicks nearby balls. Show an FPS counter.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block.

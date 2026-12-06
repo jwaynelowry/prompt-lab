@@ -1,0 +1,1836 @@
+[
+  {
+    "id": "PL-007",
+    "slug": "crt-heptagon-ball-pit",
+    "title": "CRT Heptagon Ball Pit",
+    "level": "medium",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Twenty numbered balls bouncing inside a spinning heptagon with hand-written collisions, spin and friction, under a green-phosphor monitor look.",
+    "checks": [],
+    "path": "prompts/PL-007-crt-heptagon-ball-pit",
+    "sha256": "3a256881aafd9011ea2433b2b07458acb6ae2ec4153c929e5c0037e95835d6c4",
+    "website": "https://wikiwayne.com/prompts/crt-heptagon-ball-pit"
+  },
+  {
+    "id": "PL-058",
+    "slug": "snow-globe-village",
+    "title": "Snow Globe Village",
+    "level": "hard",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A snow globe with a village inside: 2,000 snow particles kept inside a sphere, shake physics, an orbit camera and shadows.",
+    "checks": [],
+    "path": "prompts/PL-058-snow-globe-village",
+    "sha256": "93b77f297753b1e6d77953f038524c098d2ad6d6e2248985834a2b69c5c0884d",
+    "website": "https://wikiwayne.com/prompts/snow-globe-village"
+  },
+  {
+    "id": "PL-059",
+    "slug": "neon-beat-grid",
+    "title": "Neon Beat Grid",
+    "level": "medium",
+    "kind": "games",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A 16x4 step sequencer: audio-clock timing, playhead in sync with the sound, audio that starts on a phone tap, and fixed neon colors.",
+    "checks": [],
+    "path": "prompts/PL-059-neon-beat-grid",
+    "sha256": "2cb1f00034e1a0a6cad9b028dffe51699fcfa2b58ebee2a8a6bbdf4fca078aa0",
+    "website": "https://wikiwayne.com/prompts/neon-beat-grid"
+  },
+  {
+    "id": "PL-060",
+    "slug": "paper-crane",
+    "title": "Paper Crane",
+    "level": "medium",
+    "kind": "creatures",
+    "tech": [
+      "svg"
+    ],
+    "tests": "An SVG sheet of paper that folds itself into a crane: six-stage morph timing, two-sided paper, SVG filters and playback controls.",
+    "checks": [],
+    "path": "prompts/PL-060-paper-crane",
+    "sha256": "7ec85c381479543a0aab0316d029b3ed3df044b2e149d69bba3829e7ce2131fd",
+    "website": "https://wikiwayne.com/prompts/paper-crane"
+  },
+  {
+    "id": "PL-061",
+    "slug": "crt-snake",
+    "title": "CRT Snake",
+    "level": "medium",
+    "kind": "games",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A Snake game with queued input, correct collision rules, swipe controls, a saved high score and a retro monitor look.",
+    "checks": [],
+    "path": "prompts/PL-061-crt-snake",
+    "sha256": "b68b057b8cdab40b50ea534ddb22f098d42b92c06f85297b6ce737426485ff5c",
+    "website": "https://wikiwayne.com/prompts/crt-snake"
+  },
+  {
+    "id": "PL-062",
+    "slug": "ink-flow-field",
+    "title": "Ink Flow Field",
+    "level": "medium",
+    "kind": "generative",
+    "tech": [
+      "p5"
+    ],
+    "tests": "A generative flow field: 3,000 particles tracing a noise field, seeded output, mouse interaction and PNG export.",
+    "checks": [],
+    "path": "prompts/PL-062-ink-flow-field",
+    "sha256": "f6cb39f5be425625be9f6f6fa4509a26df384498797afabe96310de1774a19ea",
+    "website": "https://wikiwayne.com/prompts/ink-flow-field"
+  },
+  {
+    "id": "PL-063",
+    "slug": "glass-weather",
+    "title": "Glass Weather",
+    "level": "easy",
+    "kind": "ui",
+    "tech": [
+      "htmlcss",
+      "svg"
+    ],
+    "tests": "A frosted-glass weather dashboard: hand-drawn animated SVG icons, exact data, a unit toggle and a responsive layout.",
+    "checks": [],
+    "path": "prompts/PL-063-glass-weather",
+    "sha256": "392fc34ecced36314beb127d0f7baa6f9153d70f87c86963251296c916e8a167",
+    "website": "https://wikiwayne.com/prompts/glass-weather"
+  },
+  {
+    "id": "PL-064",
+    "slug": "bouncing-bubbles",
+    "title": "Bouncing Bubbles",
+    "level": "easy",
+    "kind": "fluids",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Bubbles colliding with the edges and each other, tap to add more, and a live counter that matches what is on screen.",
+    "checks": [
+      "No bubble leaves the screen",
+      "Bubbles bounce off each other",
+      "Tapping adds a bubble",
+      "The counter matches the bubbles shown",
+      "Smooth motion with zero console errors"
+    ],
+    "path": "prompts/PL-064-bouncing-bubbles",
+    "sha256": "9cf7155b7698d5bbce2ac9a781a84c38126fb79eb03fb99e1837e9d0548a3bce",
+    "website": "https://wikiwayne.com/prompts/bouncing-bubbles"
+  },
+  {
+    "id": "PL-065",
+    "slug": "marble-run-machine",
+    "title": "Marble Run Machine",
+    "level": "hard",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A 3D marble run with real physics: 20 to 40 colliding marbles, a looping elevator, shadows, orbit and touch controls, and exact counters.",
+    "checks": [
+      "No marble falls through or clips into the track",
+      "The elevator loops",
+      "The funnel swirls the marbles and counters stay honest",
+      "Smooth frame rate with shadows, and touch orbit works on a phone"
+    ],
+    "path": "prompts/PL-065-marble-run-machine",
+    "sha256": "16362f169f991e6b53e92258075188430c68961a6ea1db2125786af20937d2e1",
+    "website": "https://wikiwayne.com/prompts/marble-run-machine"
+  },
+  {
+    "id": "PL-066",
+    "slug": "matrix-garden",
+    "title": "Matrix Garden",
+    "level": "hard",
+    "kind": "generative",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A garden made of falling green code: a code shader on every surface, glow versus readability, a scripted camera tour and in-page screen recording.",
+    "checks": [
+      "Code falls on the objects themselves",
+      "Shapes stay recognizable",
+      "Cherry trees are pink",
+      "A smooth 40-second tour with no clipping and a name overlay for the first 5 seconds",
+      "The 10-second Record button works or fails gracefully, with zero console errors"
+    ],
+    "path": "prompts/PL-066-matrix-garden",
+    "sha256": "8a0cd0289eb06ff805b132b79a0411c09eccdf4f35a9dd76dbe996516957f9a9",
+    "website": "https://wikiwayne.com/prompts/matrix-garden"
+  },
+  {
+    "id": "PL-069",
+    "slug": "synth-cockpit",
+    "title": "Synth Cockpit",
+    "level": "hard",
+    "kind": "ui",
+    "tech": [
+      "canvas2d",
+      "threejs"
+    ],
+    "tests": "A playable four-track step-sequencer synth: a look-ahead audio scheduler, swing, pitched bass steps and a visual driven by the sound.",
+    "checks": [],
+    "path": "prompts/PL-069-synth-cockpit",
+    "sha256": "ed6f586bc976bab1288a60630abd0a1f11e59702daf6d9f120255b47ec404286",
+    "website": "https://wikiwayne.com/prompts/synth-cockpit"
+  },
+  {
+    "id": "PL-070",
+    "slug": "voxel-island-day-v2",
+    "title": "Voxel Island Day v2",
+    "level": "hard",
+    "kind": "landscapes",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "The voxel island again, with a stricter rule that sand and snow must look clearly different in daylight, plus the draw-call budget and day cycle.",
+    "checks": [],
+    "path": "prompts/PL-070-voxel-island-day-v2",
+    "sha256": "4b560ed58a17b531733100201be9aea4cddfa4d1b5f466a31f0a9b234653bd57",
+    "website": "https://wikiwayne.com/prompts/voxel-island-day-v2"
+  },
+  {
+    "id": "PL-071",
+    "slug": "neon-beat-lab",
+    "title": "Neon Beat Lab",
+    "level": "hard",
+    "kind": "games",
+    "tech": [
+      "canvas2d",
+      "threejs"
+    ],
+    "tests": "A drum-and-bass step sequencer: a look-ahead scheduler, swing, pitched bass steps and a visual that reads the app's own sound output.",
+    "checks": [],
+    "path": "prompts/PL-071-neon-beat-lab",
+    "sha256": "daa90e0280262ecc1fa066a49eb1b361c2c72f03c4bdd8f336a148ec04f41229",
+    "website": "https://wikiwayne.com/prompts/neon-beat-lab"
+  },
+  {
+    "id": "PL-072",
+    "slug": "hexagon-pinball-storm-v2",
+    "title": "Hexagon Pinball Storm v2",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "The hexagon pinball toy again, with a shorter plan-first prompt and a stated collision method: fifty balls, no tunneling, and zero escapes.",
+    "checks": [],
+    "path": "prompts/PL-072-hexagon-pinball-storm-v2",
+    "sha256": "ab1a9dd41200b9130873a16a4dea086f99a448e9cddb5223fde0afa2b401de57",
+    "website": "https://wikiwayne.com/prompts/hexagon-pinball-storm-v2"
+  },
+  {
+    "id": "PL-073",
+    "slug": "football-field",
+    "title": "Football Field",
+    "level": "medium",
+    "kind": "creatures",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A 3D football field with 22 players built from simple shapes and a looping 8-second play: snap, throw, catch and tackle, with no clicks needed.",
+    "checks": [],
+    "path": "prompts/PL-073-football-field",
+    "sha256": "70506479435f5f07dce054fb36de3a115e846bfb165ac0978842340392798df1",
+    "website": "https://wikiwayne.com/prompts/football-field"
+  },
+  {
+    "id": "PL-074",
+    "slug": "electric-roadster",
+    "title": "Electric Roadster",
+    "level": "medium",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A showroom shot of an original red electric roadster: glossy paint, glass, spoked wheels, lights, floor reflection and an orbiting camera.",
+    "checks": [],
+    "path": "prompts/PL-074-electric-roadster",
+    "sha256": "6592927fce83cf9379198fc741b5d2ccd8e58d6c8f0d225a738dd1065e73f4a0",
+    "website": "https://wikiwayne.com/prompts/electric-roadster"
+  },
+  {
+    "id": "PL-075",
+    "slug": "creepy-juggling-clown",
+    "title": "Creepy Juggling Clown",
+    "level": "hard",
+    "kind": "creatures",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A spooky cartoon circus tent with a clown juggling five balls in a smooth cascade, using spotlight, fog and flickering string lights.",
+    "checks": [],
+    "path": "prompts/PL-075-creepy-juggling-clown",
+    "sha256": "8e686bebe75dc904ace30e6c7b610b2079e4ec5515c053b400c540cf682bf3f1",
+    "website": "https://wikiwayne.com/prompts/creepy-juggling-clown"
+  },
+  {
+    "id": "PL-076",
+    "slug": "endless-neighborhood-day",
+    "title": "Endless Neighborhood Day",
+    "level": "very-hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A never-ending park and street screensaver: 30 to 40 agents that each decide for themselves, with no timeline and no looping.",
+    "checks": [],
+    "path": "prompts/PL-076-endless-neighborhood-day",
+    "sha256": "ba913fa9e4d4bb99b5ec4db55aac2ebc8ba2e53410b3d2d19a34a19df5275e63",
+    "website": "https://wikiwayne.com/prompts/endless-neighborhood-day"
+  },
+  {
+    "id": "PL-078",
+    "slug": "bioluminescent-jelly",
+    "title": "Bioluminescent Jelly",
+    "level": "hard",
+    "kind": "creatures",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "An interactive glowing jellyfish: soft-body vertex springs, translucent shading, many animated tentacles and touch poking.",
+    "checks": [],
+    "path": "prompts/PL-078-bioluminescent-jelly",
+    "sha256": "34cb66d26b568cbed585881f85486aaa4476ec7ee6ebd74612eed19e6d6578d7",
+    "website": "https://wikiwayne.com/prompts/bioluminescent-jelly"
+  },
+  {
+    "id": "PL-079",
+    "slug": "brick-island-eruption",
+    "title": "Brick Island Eruption",
+    "level": "hard",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A toy-brick island that erupts: instancing, a scripted multi-phase animation, particle-like physics and lava turning into land.",
+    "checks": [],
+    "path": "prompts/PL-079-brick-island-eruption",
+    "sha256": "dd7bb0a9df6ea1d4b0c3fb4d267de48deed24c1f6996ef4608719d09b49a39d6",
+    "website": "https://wikiwayne.com/prompts/brick-island-eruption"
+  },
+  {
+    "id": "PL-080",
+    "slug": "skeleton-watch-exploded",
+    "title": "Skeleton Watch Exploded",
+    "level": "hard",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "An interactive mechanical skeleton watch: gear meshing math, an exploded-view layout, labels, picking and precise timing.",
+    "checks": [],
+    "path": "prompts/PL-080-skeleton-watch-exploded",
+    "sha256": "3417355d88f4e8323878e1830160fa14a00cc6a0b3e2418f518af1f9e6bdb010",
+    "website": "https://wikiwayne.com/prompts/skeleton-watch-exploded"
+  },
+  {
+    "id": "PL-081",
+    "slug": "barred-spiral-galaxy",
+    "title": "Barred Spiral Galaxy",
+    "level": "hard",
+    "kind": "space",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A cinematic spiral galaxy: shader performance with over 100,000 points, spiral math, additive blending and a scripted camera flight.",
+    "checks": [],
+    "path": "prompts/PL-081-barred-spiral-galaxy",
+    "sha256": "b50d67645d5a5382f9a4b587031fb7ffd76a3031d98e3db8839ec61f8bf9ce32",
+    "website": "https://wikiwayne.com/prompts/barred-spiral-galaxy"
+  },
+  {
+    "id": "PL-082",
+    "slug": "pelican-rides-a-bicycle",
+    "title": "Pelican Rides a Bicycle",
+    "level": "hard",
+    "kind": "creatures",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A pelican riding a bicycle: a character built from primitives, leg IK on the pedals, wheel and ground-speed math, and a camera director.",
+    "checks": [],
+    "path": "prompts/PL-082-pelican-rides-a-bicycle",
+    "sha256": "642a1fccfbc69b1fa1cad84f024fe6ec687f117a45d8ecb37ec679076d63d896",
+    "website": "https://wikiwayne.com/prompts/pelican-rides-a-bicycle"
+  },
+  {
+    "id": "PL-083",
+    "slug": "wizards-chess",
+    "title": "Wizard's Chess",
+    "level": "very-hard",
+    "kind": "games",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A playable gothic chess game: correct rules, move generation, a simple computer opponent and a shattering effect on captures.",
+    "checks": [],
+    "path": "prompts/PL-083-wizards-chess",
+    "sha256": "430bf6ea1a911bc4fa04cd6f6410b9aa1ff827558371de67489196da56e8fda7",
+    "website": "https://wikiwayne.com/prompts/wizards-chess"
+  },
+  {
+    "id": "PL-084",
+    "slug": "floating-islands-biplane",
+    "title": "Floating Islands Biplane",
+    "level": "medium",
+    "kind": "landscapes",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A charming flight over floating islands and waterfalls: path planning with clearance, many small animated parts and camera switching.",
+    "checks": [],
+    "path": "prompts/PL-084-floating-islands-biplane",
+    "sha256": "d24824f4a074fe873485de340ceab2fffb96e7d9d383b0e5e590b37651227ada",
+    "website": "https://wikiwayne.com/prompts/floating-islands-biplane"
+  },
+  {
+    "id": "PL-085",
+    "slug": "galloping-horse",
+    "title": "Galloping Horse",
+    "level": "hard",
+    "kind": "creatures",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A galloping low-poly horse: multi-bone animation, gait timing, foot planting and honest counters.",
+    "checks": [],
+    "path": "prompts/PL-085-galloping-horse",
+    "sha256": "d499a895dd9c5b1894c0c220aa504d502c1914105f8293946086d90076ebb968",
+    "website": "https://wikiwayne.com/prompts/galloping-horse"
+  },
+  {
+    "id": "PL-086",
+    "slug": "rainy-night-corner-store",
+    "title": "Rainy Night Corner Store",
+    "level": "hard",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A tilt-shift miniature of a rainy night store: wet-surface lighting, rain particles, many small animated props and sound tied to events.",
+    "checks": [],
+    "path": "prompts/PL-086-rainy-night-corner-store",
+    "sha256": "e72ef01b65796dcd295f884606e3132b34cc2435426ce7bd99a886096bc631c1",
+    "website": "https://wikiwayne.com/prompts/rainy-night-corner-store"
+  },
+  {
+    "id": "PL-087",
+    "slug": "tether-swing-city",
+    "title": "Tether Swing City",
+    "level": "hard",
+    "kind": "games",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A web-swinging game in a night city: pendulum physics, building collisions, endless streaming, a chase camera and touch controls.",
+    "checks": [],
+    "path": "prompts/PL-087-tether-swing-city",
+    "sha256": "511929adaaf066cf96db108b2137fe9c7e4b07d7aeb29c1a31cf36a0e651ace5",
+    "website": "https://wikiwayne.com/prompts/tether-swing-city"
+  },
+  {
+    "id": "PL-088",
+    "slug": "grand-opening-night",
+    "title": "Grand Opening Night",
+    "level": "very-hard",
+    "kind": "fluids",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A 100-second stadium show: thousands of instanced objects, timed multi-scene choreography, live canvas painting, code-made audio and an automatic camera.",
+    "checks": [],
+    "path": "prompts/PL-088-grand-opening-night",
+    "sha256": "0efae0c719b1964efc28e29d1f1f354829aab76186083f26ed19caa66508663f",
+    "website": "https://wikiwayne.com/prompts/grand-opening-night"
+  },
+  {
+    "id": "PL-098",
+    "slug": "eiffel-tower",
+    "title": "Eiffel Tower",
+    "level": "hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "An iron-lattice tower diorama made of cubes: open arches, moving lifts, reversible assembly and a wind response that depends on height.",
+    "checks": [
+      "The open iron lattice and all four arches hold up from the rear",
+      "Lift cars follow their tracks, stop and board visibly",
+      "Explode and reassemble restores sampled cubes within 0.01 units",
+      "Wind response is height-weighted, decays and is labeled as an interpretation"
+    ],
+    "path": "prompts/PL-098-eiffel-tower",
+    "sha256": "969c0ed0d1f3f20daf34561a76b3da62db18b564ea2dd9a6313146b846ceaaa9",
+    "website": "https://wikiwayne.com/prompts/eiffel-tower"
+  },
+  {
+    "id": "PL-099",
+    "slug": "giza",
+    "title": "Giza",
+    "level": "hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A desert plateau diorama made of cubes: a solid pyramid with real inner voids, a sphinx, stone hauling forces and reversible excavation.",
+    "checks": [
+      "The pyramid is stepped solid masonry with real connected inner voids",
+      "The sphinx has recognizable paws, body, head and headdress in profile",
+      "Hauling succeeds or stalls from the displayed simplified force model",
+      "Section restoration and delivery counters reconcile independently"
+    ],
+    "path": "prompts/PL-099-giza",
+    "sha256": "91767780a4ec8774049efb2d8cac8800f15ac6a679450a5ef2256ad6b5bc81a5",
+    "website": "https://wikiwayne.com/prompts/giza"
+  },
+  {
+    "id": "PL-100",
+    "slug": "taj-mahal",
+    "title": "Taj Mahal",
+    "level": "hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A marble garden diorama made of cubes: symmetry, canal reflections made of cubes, dome courses and geometry that stays consistent.",
+    "checks": [
+      "The onion dome, four minarets and rear side stay recognizable",
+      "The cube canal reflection follows the changing dome, not a texture",
+      "Eighteen dome courses separate and restore without losing cubes",
+      "Water markers branch to two basins with honest arrival counts"
+    ],
+    "path": "prompts/PL-100-taj-mahal",
+    "sha256": "abca5a6ca89afabc64f2c40245bf1487b20e3a72f9a05a37011da500041cc6da",
+    "website": "https://wikiwayne.com/prompts/taj-mahal"
+  },
+  {
+    "id": "PL-101",
+    "slug": "great-wall",
+    "title": "Great Wall",
+    "level": "hard",
+    "kind": "landscapes",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A mountain wall diorama made of cubes: masonry that follows the terrain, agents walking real stairs, and signals blocked by line of sight.",
+    "checks": [
+      "The wall and its foundations follow the ridges instead of hovering",
+      "The walker climbs real stairs and waits at a closed gate",
+      "The relay stops at a blocked sightline and resumes in order",
+      "The mountain peel exposes foundations and restores without regenerating"
+    ],
+    "path": "prompts/PL-101-great-wall",
+    "sha256": "8103c74b40cc9f80abcd4b2909de26aff4f2c42948a82c56dc7f7510bb93e1db",
+    "website": "https://wikiwayne.com/prompts/great-wall"
+  },
+  {
+    "id": "PL-102",
+    "slug": "machu-picchu",
+    "title": "Machu Picchu",
+    "level": "hard",
+    "kind": "landscapes",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A mountain-ridge diorama made of cubes: stepped terraces, visible gravity-fed water routing and reversible overlays.",
+    "checks": [
+      "Fourteen terraces and roofless stone enclosures read from all sides",
+      "Water visibly descends four fountains and switches drainage branch",
+      "A terrace section shows stone, drainage and soil, then restores",
+      "Hypothetical roofs are labeled and the ruin geometry stays unchanged"
+    ],
+    "path": "prompts/PL-102-machu-picchu",
+    "sha256": "4f346577a613a787e2d795e541b4a0297d5a8cedef35a3b9902226175fe9059c",
+    "website": "https://wikiwayne.com/prompts/machu-picchu"
+  },
+  {
+    "id": "PL-103",
+    "slug": "colosseum",
+    "title": "Colosseum",
+    "level": "hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "An oval arena diorama made of cubes: open arcades, timed lift interlocks and a cube-built canopy that deploys over the seats.",
+    "checks": [
+      "Three open arcade tiers and an attic surround the elliptical seating",
+      "The underfloor reveal shows corridors, shafts and moving counterweights",
+      "The lift respects its trapdoors and counts visible prop transfers",
+      "Sixteen canopy sectors deploy, shade the seating and leave an open oval"
+    ],
+    "path": "prompts/PL-103-colosseum",
+    "sha256": "0220f25c318ae7d1c914275eac3f185e95dd0215a9025fc1bf2b690e42210b3f",
+    "website": "https://wikiwayne.com/prompts/colosseum"
+  },
+  {
+    "id": "PL-104",
+    "slug": "sydney-opera-house",
+    "title": "Sydney Opera House",
+    "level": "hard",
+    "kind": "cities",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A harbor diorama made of cubes: overlapping hollow sail roofs, reversible rib construction and music triggered by where boats are.",
+    "checks": [
+      "The asymmetric hollow cube roofs read from the harbor and the rear",
+      "Shell groups reveal their ribs and reassemble with exact cube identity",
+      "Boat gate crossings, not a timer, trigger the original notes and lamps",
+      "The tide moves boats but not foundations, and stopped boats stop wakes"
+    ],
+    "path": "prompts/PL-104-sydney-opera-house",
+    "sha256": "3d5fbe1998af43a16336e3ce80360c268d8a3fa4e967b44dafaa20c7943f3daa",
+    "website": "https://wikiwayne.com/prompts/sydney-opera-house"
+  },
+  {
+    "id": "PL-107",
+    "slug": "folio-harbor-studio",
+    "title": "Folio Harbor Studio",
+    "level": "hard",
+    "kind": "ui",
+    "tech": [
+      "htmlcss",
+      "svg"
+    ],
+    "tests": "An editorial studio website with a runway calculator: type hierarchy, responsive art direction, an accessible accordion and consistent arithmetic.",
+    "checks": [
+      "A magazine look, not a software-company look, with rich SVG art",
+      "Navigation works on mobile and the accordion works by keyboard",
+      "The runway math is consistent, with a reset and no NaN values",
+      "A demo contact form, clean at three screen widths, with zero console errors"
+    ],
+    "path": "prompts/PL-107-folio-harbor-studio",
+    "sha256": "f0096d8a6223148985e88cda4a9ea788287c97b4e1f86b8d9fd7b77644c11ac5",
+    "website": "https://wikiwayne.com/prompts/folio-harbor-studio"
+  },
+  {
+    "id": "PL-112",
+    "slug": "ember-isle-rescue",
+    "title": "Ember Isle Rescue",
+    "level": "hard",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A floating-island fire brigade: trucks path-find on roads, fires spread and go out, water arcs, smoke, many lights and an orbit camera.",
+    "checks": [
+      "Trucks stay on the roads and never collide",
+      "Water arcs hit fires and the fires go out",
+      "The refill loop and counters match real events",
+      "Orbit and follow cameras stay smooth on a phone"
+    ],
+    "path": "prompts/PL-112-ember-isle-rescue",
+    "sha256": "1655d82056e3a0a6c34c954f4f55db196bf03e19b2891caeb71e3871ae04d6ed",
+    "website": "https://wikiwayne.com/prompts/ember-isle-rescue"
+  },
+  {
+    "id": "PL-113",
+    "slug": "brushwork",
+    "title": "Brushwork",
+    "level": "hard",
+    "kind": "generative",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Upload any photo and watch it repainted coarse to fine: layered curved strokes that follow edges, thousands of animated strokes and a measured match score.",
+    "checks": [
+      "Upload works on a phone and the photo is not sideways",
+      "Curved strokes follow the shapes instead of forming a tile mosaic",
+      "The result clearly looks like the photo, with a match of at least 90%",
+      "The photo is never copied onto the canvas"
+    ],
+    "path": "prompts/PL-113-brushwork",
+    "sha256": "103fe97cb8592d08983b902b4d828d3fc526ddfc77f4bc9a81f16747c5ed08b9",
+    "website": "https://wikiwayne.com/prompts/brushwork"
+  },
+  {
+    "id": "PL-114",
+    "slug": "endless-nightmares",
+    "title": "Endless Nightmares",
+    "level": "very-hard",
+    "kind": "games",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "An endless forest-town screensaver: a day and night cycle, named residents with backstories, event-tied counters and a self-balancing population.",
+    "checks": [
+      "The census math always adds up",
+      "Days since the last death resets on a real death",
+      "The memorial list keeps every name with its backstory",
+      "Night is scary but readable",
+      "Runs smoothly for 10 minutes or more on a phone"
+    ],
+    "path": "prompts/PL-114-endless-nightmares",
+    "sha256": "3f051586227ccf3b0b4b56b5b5991081737059eb9f821baea7aa2d8ef801a3e3",
+    "website": "https://wikiwayne.com/prompts/endless-nightmares"
+  },
+  {
+    "id": "PL-115",
+    "slug": "wrecking-yard",
+    "title": "Wrecking Yard",
+    "level": "very-hard",
+    "kind": "physics",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A demolition sandbox on a hand-built physics engine: 1,500 bodies at 60 fps, live fracture, a deterministic replay and headless physics tests.",
+    "checks": [
+      "No physics library is used",
+      "Stacks and the arch stand still until hit",
+      "Bricks never pass through each other",
+      "The collapse looks real and the debris settles",
+      "60 fps on a laptop and playable on a phone"
+    ],
+    "path": "prompts/PL-115-wrecking-yard",
+    "sha256": "1feee145cb79891bee45932d81ac7024ff5f2a51624fb94c6e55d7db5dcd6013",
+    "website": "https://wikiwayne.com/prompts/wrecking-yard"
+  },
+  {
+    "id": "PL-151",
+    "slug": "darkroom",
+    "title": "Darkroom",
+    "level": "hard",
+    "kind": "games",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A first-person escape room under red safelight: low-light materials, first-person controls and collision, a staged puzzle, and an image that develops in a tray.",
+    "checks": [
+      "First frame: the bench, enlarger and trays together span at least 50% of the screen height (projected bounding box), and the average brightness of the rendered canvas is at least 18%.",
+      "Walls are solid: walking for 10 s straight into each wall, the bench and the closed door never brings the camera closer than 0.25 m to them.",
+      "The photo really develops: in the DEV tray the print's average brightness drops from above 90% to below 60% over 5–7 s, in at least 4 steadily darker samples, and it does not change before the sheet enters DEV.",
+      "Honest counters: a scripted solve ends with cluesFound = 3, printsDeveloped = 1 and escapes = 1; one scripted wrong code adds exactly 1 to wrongCodes; switching the white light on mid-development adds exactly 1 to printsRuined and turns that sheet black.",
+      "The door opens only for the code drawn in the photo (the test reads it from the scene data and tries a wrong code first), and the run has zero console errors."
+    ],
+    "path": "prompts/PL-151-darkroom",
+    "sha256": "137e6185ee6b23b98bfe18cd35810a2f428029cefd8246f4957654a0a7389abb",
+    "website": "https://wikiwayne.com/prompts/darkroom"
+  },
+  {
+    "id": "PL-152",
+    "slug": "descent-64k",
+    "title": "Descent 64K",
+    "level": "hard",
+    "kind": "generative",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "A 32-second dive in raw WebGL2 under a 64 KB file budget: shader craft, seawater light physics, a timed camera path and beat-synced visuals.",
+    "checks": [
+      "Size and self-contained: bytes is under 65,536 and the page requested no files at all (performance.getEntriesByType(\"resource\") is empty).",
+      "Seawater light: measured from the rendered canvas, the ratio of average red to average blue at 150 m is under one third of that ratio at 5 m, and the average brightness at 600 m is under half of that at 5 m.",
+      "Timeline: advance() to 8.5 s, 16.5 s and 22.5 s gives zone 2, 3 and 4; one full dive plus the fade takes 33 s ± 0.2 s, and loops goes up by exactly 1.",
+      "Beat sync: light pulses start every 0.5 s ± 20 ms through SUNLIT and TWILIGHT (at least 20 pulses checked), on the same clock the audio is scheduled with.",
+      "Fish: at least 200 fish exist in SUNLIT, no two fish centers stay closer than one body length for more than 3 frames in a row, fish within 2 m of the camera move away from it, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-152-descent-64k",
+    "sha256": "1959b54ad9eb6abfd6649ea8dc81e9930f88a8d7be0c374c8ab0bac77bdedbeb",
+    "website": "https://wikiwayne.com/prompts/descent-64k"
+  },
+  {
+    "id": "PL-153",
+    "slug": "pop-10000-fps",
+    "title": "Pop! 10,000 FPS",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A water balloon popped in slow motion: soft-body tearing, water that holds its shape then splashes, true time scaling and refractive water.",
+    "checks": [
+      "Before the pop, the balloon fills at least 50% of the screen height, and no water vertex or particle sits outside the skin.",
+      "Tear: after a scripted pop, the tear front reaches the far side 1.5–3 ms (simulated) after the prick, with 2–4 cracks and at least 6 shreds.",
+      "Floating shape: 4 ms after the prick, skin covers less than 30% of the water surface, while the water's height and width are still within 10% of the balloon's size.",
+      "Fall and splash: the water reaches the tray within 15% of the free-fall time from its height, splashes goes up by exactly 1 per pop, and no water ever ends up below the tray surface.",
+      "Real slow motion: stepping the same pop at 1x and at 1/1,000x gives the same physical state at the same simulated time (positions within 1 mm), proving slow motion is real time-scaling and not a separate canned animation; the run has zero console errors."
+    ],
+    "path": "prompts/PL-153-pop-10000-fps",
+    "sha256": "69e1a6ca39f3897bcb218894b665ad94b473bfdee89ae4bb708c302136911d7c",
+    "website": "https://wikiwayne.com/prompts/pop-10000-fps"
+  },
+  {
+    "id": "PL-154",
+    "slug": "gumdrop-gauntlet",
+    "title": "Gumdrop Gauntlet",
+    "level": "medium",
+    "kind": "games",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A 30-racer obstacle race: many-body 2D physics, spinning sweepers, a torque seesaw, varied AI racers and honest race counters.",
+    "checks": [
+      "All 30 racers exist, and over 20 s of simulated racing no two racers overlap by more than 3 px for more than 2 frames in a row.",
+      "Every sweeper hit pushes the racer in the sweeper's direction of motion and adds exactly 1 to knockdowns; no racer ever passes through a sweeper, a platform or the ground.",
+      "With racers placed on only one side of the seesaw, its angle tips toward that side within 1 s, three times in a row, switching sides.",
+      "qualified stops at exactly 10 and matches the number of racers whose bodies crossed the finish line; slimeFalls matches the number of slime respawns.",
+      "A full AI race run with advance() ends in 25–30 s of game time, races goes up by exactly 1, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-154-gumdrop-gauntlet",
+    "sha256": "caeeb2a4c1667d6e601aa2b082ae6495d352e08bfdee93b1c3e7a0842a0f7db4",
+    "website": "https://wikiwayne.com/prompts/gumdrop-gauntlet"
+  },
+  {
+    "id": "PL-155",
+    "slug": "ferrofluid-symphony",
+    "title": "Ferrofluid Symphony",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A pool of magnetic liquid that grows spikes: a displaced shiny surface with volume conservation, 3D magnet tracking and ripple collapses.",
+    "checks": [
+      "First frame: the brass dish and ferrofluid pool span at least 50% of the screen height, and at least 12 distinct surface maxima rise >= 6 mm above the resting plane with zero console errors.",
+      "Volume conservation: across low, medium and maximum field strength, average pool surface height stays within 2 mm of the resting plane while peakHeightMm exceeds 22 mm at full field.",
+      "Wand tracking: moving the magnet wand to 3 different quadrants shifts the highest spike centroid into that same quadrant within 0.5 s each time.",
+      "Bridge & polarity drop: lowering the wand under 4.5 cm pulls peakHeightMm above 28 mm and increments bridges by 1; triggering a polarity drop increments polarityDrops by 1 and decays activeSpikes to 0 within 0.9 s.",
+      "Attract showcase: 28 s of hands-free advance() visits at least 3 presets, records >= 1 bridge and >= 1 polarity drop, and keeps all fluid vertices inside the brass dish radius."
+    ],
+    "path": "prompts/PL-155-ferrofluid-symphony",
+    "sha256": "7e025d8a7267b770a6c4b55d21a33e9a59a32674f9ed02a46ffdf9cdebcf395b",
+    "website": "https://wikiwayne.com/prompts/ferrofluid-symphony"
+  },
+  {
+    "id": "PL-156",
+    "slug": "glassblowers-kiln",
+    "title": "Glassblower's Kiln",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Shaping hot glass at a workbench: real-time lathe sculpting with volume conservation, heat stiffening, glow-to-glass shading and a shelf of finished vessels.",
+    "checks": [
+      "First frame: the blowpipe parison and workbench span at least 50% of the screen height, tempC starts above 950°C, and the parison spins continuously.",
+      "Thermal stiffening: puffing for 1.5 s at >950°C expands maximum vessel radius by at least 35%, whereas puffing for 1.5 s when cooled below 550°C changes radius by less than 3%.",
+      "Jack sculpting: pressing the jacks at the mid-section narrows that ring by at least 18%, nudges neighboring rings outward, and increments neckings by exactly 1.",
+      "Cooling & color transition: as tempC drops from 1,050°C to 250°C, emissive orange intensity falls by over 85% while jewel-glass transmission color remains clearly visible on the annealer shelf.",
+      "Attract cycle: advancing 28 s hands-free completes at least 1 sculpted vessel with neckings >= 1 and vesselsAnnealed >= 1, places the cooled vessel on the shelf, starts a new gather in a different jewel color, and logs zero console errors."
+    ],
+    "path": "prompts/PL-156-glassblowers-kiln",
+    "sha256": "0a2e9c25b1ed4ee5505287aea94de1c9f2082b6148495dcd04dd9192898387b1",
+    "website": "https://wikiwayne.com/prompts/glassblowers-kiln"
+  },
+  {
+    "id": "PL-157",
+    "slug": "canyon-truss-lab",
+    "title": "Canyon Truss Lab",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A 2D bridge engineering sandbox: real strain and yield in truss beams, beams that snap, sprung multi-axle trucks and honest crossing counters.",
+    "checks": [
+      "First frame: canyon cliffs, truss bridge and river span at least 55% of the screen height, activeBeams >= 15, and static equilibrium settles with abutment pins fixed within 0.5 px.",
+      "Honest axial stress: parking the 16 t Crane Rig at mid-span raises peakStressPct at least 3x above unloaded self-weight, with top-chord compression and bottom-chord tension showing opposite strain signs.",
+      "Overload collapse: sending the 16 t Crane Rig onto the UNDERBRACED preset pushes peakStressPct >= 100, increments snappedBeams >= 1, and drops the vehicle into the river (plunges +1).",
+      "Reinforced arch success: switching to ARCH TRUSS carries the 28 t Twin Freight Hauler all the way to the right cliff with snappedBeams === 0 for that run and increments crossings by 1.",
+      "Attract showcase: running 30 s of hands-free advance() produces >= 2 crossings (light + reinforced heavy) and >= 1 mid-canyon plunge, with zero console errors."
+    ],
+    "path": "prompts/PL-157-canyon-truss-lab",
+    "sha256": "d90ef8163e57fe89b367f3e4f208ccf573c229e46a25e62b88736637d36e403e",
+    "website": "https://wikiwayne.com/prompts/canyon-truss-lab"
+  },
+  {
+    "id": "PL-158",
+    "slug": "primordial-matrix",
+    "title": "Primordial Matrix",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "A microscope view of 4,000 particle-life organisms in raw WebGL2: spatial-grid physics, a force matrix, chase versus crystal behavior and zoom.",
+    "checks": [
+      "Scale & framing: agents === 4000, the microscope slide fills at least 70% of the screen height, and zero external network files are requested (`performance.getEntriesByType(\"resource\").length === 0`).",
+      "Steric repulsion (no point collapse): after 5 s of simulation under maximum +1.0 self-attraction, fewer than 2% of sampled neighbor pairs sit closer than `0.35 * r_min`, and all 4,000 agents remain inside the slide radius.",
+      "Asymmetric chase vs symmetric crystal: under an antisymmetric predator matrix (`M[0][1] = +0.9, M[1][0] = -0.9`), meanSpeed after 4 s is at least 2.2x higher than under a symmetric crystal matrix (`M[a][b] = M[b][a]`).",
+      "Live genome & pipette response: switching presets increments mutations by 1 and measurably changes `clusters` by >= 20% within 3 s; dropping a nutrient pulse increments nutrientDrops by 1 and draws nearby organisms inward.",
+      "Smooth 4,000-agent runtime: 28 s of hands-free advance() visits >= 3 genomes with mutations >= 2, nutrientDrops >= 1, and zero console errors."
+    ],
+    "path": "prompts/PL-158-primordial-matrix",
+    "sha256": "8b74aa83fd53e7600264eb82ab37acb3238510af608d51f546e69159f834bedb",
+    "website": "https://wikiwayne.com/prompts/primordial-matrix"
+  },
+  {
+    "id": "PL-159",
+    "slug": "coin-dozer-royale",
+    "title": "Coin Dozer Royale",
+    "level": "hard",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A coin-pusher arcade cabinet: a reciprocating shelf with friction, 160 non-overlapping coins, exact coin conservation and prize-triggered jackpots.",
+    "checks": [
+      "First frame: cabinet playfield and coins fill at least 55% of the screen height, coinsOnDeck >= 140, and no two coins on the same tier overlap by more than 20% of a coin diameter.",
+      "Pusher transport & scrape-off: coins placed on the upper pusher shelf move forward with its extension stroke and are pushed onto the lower bed when the back wall scrapes them on retraction (zero coins pass through the back wall).",
+      "Conservation of coins: across 15 s of rapid coin drops (`dropped` total), `initialDeck + dropped + jackpotSpawned === coinsOnDeck + coinsWon + sideLost` holds exact to 0 discrepancy, and no coin falls through the solid bed floor.",
+      "Overhang cascade & prize jackpot: pushing a prize gem past the front lip increments prizesWon by 1, jackpots by 1, and spawns 24 falling bonus coins over ~2.5 s.",
+      "Attract showcase: 28 s of hands-free advance() scores coinsWon >= 12, prizesWon >= 1 and jackpots >= 1 at smooth frame rate with zero console errors."
+    ],
+    "path": "prompts/PL-159-coin-dozer-royale",
+    "sha256": "7957f8621e648fa6497ac617e6b3bba40eb15ea2abde11156e587086cb69acf8",
+    "website": "https://wikiwayne.com/prompts/coin-dozer-royale"
+  },
+  {
+    "id": "PL-160",
+    "slug": "silk-wind",
+    "title": "Silk Wind",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Three parachute landings in a wind tunnel: cloth pressure, tether constraints, damage response, ground collision and measured landing classes.",
+    "checks": [
+      "First frame: canopy, payload and targets span at least 50% of screen height; canopy has at least 1,000 vertices and all 12 suspension lines have finite positive lengths.",
+      "Cloth/tether integrity: after 20 s of windy descent, no cloth vertex becomes NaN, every suspension line stays within 8% of its rest length, and the payload never crosses below the ground plane.",
+      "Vent effect: releasing a red gore decreases effective canopy area by at least 12%, increases average descent speed by at least 15% over the next 3 s, and increments ventEvents exactly once.",
+      "Landing classification: controlled descent produces a soft landing below 2.0 m/s; a fully vented descent produces a hard landing above 4.5 m/s, and both counters increment exactly once.",
+      "Attract showcase: advancing 30 s hands-free completes at least two landings, includes at least one vent event, and finishes with a repaired canopy and no console errors."
+    ],
+    "path": "prompts/PL-160-silk-wind",
+    "sha256": "dcbcc7bad1e5ab2f8badb58efe30c25fa2e0ca2d67b12f5d5590a6578674a12d",
+    "website": "https://wikiwayne.com/prompts/silk-wind"
+  },
+  {
+    "id": "PL-161",
+    "slug": "ebru-engine",
+    "title": "Ebru Engine",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "A marbling bath in raw WebGL2: real pigment advection and pressure projection, comb-driven ridges and a faithful print transfer.",
+    "checks": [
+      "First frame: bath spans at least 70% of the screen height, pigment occupies at least 8% of bath pixels, and no external resource files are requested.",
+      "Advection is real: a directional stroke displaces the pigment center of mass by at least 0.08 bath units in the stroke direction while keeping pigment mass within 5% after 20 s.",
+      "Comb feathering: one edge-to-edge comb sweep creates at least 12 alternating high-curvature ridges and increments combSweeps exactly once.",
+      "Print fidelity: after 3 s of paper contact, the lifted print matches the bath pigment in at least 90% of sampled colored cells and increments prints exactly once.",
+      "Attract routine: advancing 30 s produces at least 8 drops, 1 stylus stroke, 1 comb sweep and 1 lifted print, then starts a new bath with zero console errors."
+    ],
+    "path": "prompts/PL-161-ebru-engine",
+    "sha256": "c6ad467b001c406352eb3b1b61970e4449d7c9fd12809a2bd3cc4591ec6157dc",
+    "website": "https://wikiwayne.com/prompts/ebru-engine"
+  },
+  {
+    "id": "PL-162",
+    "slug": "angle-of-repose",
+    "title": "Angle of Repose",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A sandpile observatory with 3,000 colliding grains: material-specific repose angles, avalanche detection and exact grain conservation.",
+    "checks": [
+      "First frame: cell and heap span at least 55% of screen height, grains >= 3000, and at least three grain size classes are visible.",
+      "Containment and separation: after 15 s at 0° tilt, no grain is outside the glass cell or below the floor and fewer than 2% of same-size neighbors overlap by more than 20% of a grain diameter.",
+      "Repose threshold: dry sand remains stable below 32° but produces a measured avalanche after crossing 34°, with avalanches +1; damp sand remains stable at 40° and avalanches after crossing 46°.",
+      "Feed conservation: 120 added grains increase grains by exactly 120; grains lost through the open outlet appear in the catch tray, so cell + catch + outlet = initial + fed.",
+      "Attract experiment: advancing 30 s visits all three materials, records at least two avalanches, and leaves no NaN grain positions or console errors."
+    ],
+    "path": "prompts/PL-162-angle-of-repose",
+    "sha256": "84433128c446a7a98929bd1e8a7059348b7587a975c503d6c7c950d1cec0071a",
+    "website": "https://wikiwayne.com/prompts/angle-of-repose"
+  },
+  {
+    "id": "PL-163",
+    "slug": "precession-lab",
+    "title": "Precession Lab",
+    "level": "hard",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A museum gyroscope on a brass gimbal: gravity-torque precession, bearing friction, gimbal constraints and a release with a bump stop.",
+    "checks": [
+      "First frame: gyroscope and stand span at least 50% of the screen height, spinRpm starts above 600, and the three gimbal axes are mutually orthogonal within 1 degree.",
+      "Precession physics: with positive counterweight displacement, precessionDeg accumulates in the correct direction and increases by at least 20 degrees over 5 s; reversing the counterweight reverses precession direction.",
+      "Friction effect: increasing bearing friction measurably reduces spinRpm and precession rate over 3 s without changing rotor orientation constraints.",
+      "Release safety: releasing the outer lock increments releases once, produces visible tilt/wobble and one bumpStops event, and never lets the assembly pass through the plinth.",
+      "Attract demonstration: advancing 30 s visits at least three counterweight positions, records one release and one bump-stop, and resets to a stable centered gyroscope with zero console errors."
+    ],
+    "path": "prompts/PL-163-precession-lab",
+    "sha256": "0f20d4f0b16970cc92911519ba82794e3cdc12a1cbcaaf02061dadeab62fef66",
+    "website": "https://wikiwayne.com/prompts/precession-lab"
+  },
+  {
+    "id": "PL-164",
+    "slug": "trebuchet-yard",
+    "title": "Trebuchet Yard",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A miniature trebuchet: linked lever motion, sling release, ballistic range response and fracture of a breakable wall.",
+    "checks": [
+      "First frame: trebuchet, sling and wall span at least 50% of screen height; beam and sling are connected and the counterweight is above the axle.",
+      "Linked motion: during the first 1.5 s after firing, beam angle, counterweight height and sling endpoint change continuously without a position jump greater than 0.5 m per 1/120 s step.",
+      "Range response: increasing counterweight mass by 50% increases measured first-shot range by at least 20% for the same release angle.",
+      "Real impact: a projectile hitting a wall block above 8 m/s increments wallHits once and blocksBroken once; a low-speed rebound does not increment blocksBroken.",
+      "Attract range test: advancing 30 s produces at least 3 shots, 1 wall hit and 1 broken block, then reloads with zero console errors and no NaN projectile state."
+    ],
+    "path": "prompts/PL-164-trebuchet-yard",
+    "sha256": "4308cad2536d9762d6e10f282e2bb253fa1992aba0dab12168fba3b66718d646",
+    "website": "https://wikiwayne.com/prompts/trebuchet-yard"
+  },
+  {
+    "id": "PL-165",
+    "slug": "rope-snap-lab",
+    "title": "Rope Snap Lab",
+    "level": "hard",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "A stiff mass-spring rope wrapped around posts: wrap constraints, elastic snap-back recoil and honest cut versus overload counters.",
+    "checks": [
+      "First frame: test deck, winch, bollards and S-wrapped rope fill at least 55% of screen height, 72 rope nodes exist, and zero nodes sit inside any bollard radius.",
+      "Elastic storage & recoil: winding to >= 80% strain then cutting mid-span increments cuts by 1, accelerates the severed ends past 18 m/s (peakWhipMs >= 18), and produces zero NaN coordinates over 3 s.",
+      "Bollard wrap integrity: during high-tension winding and recoil, no intact rope node penetrates deeper than 5% into any bollard cylinder.",
+      "Overload auto-snap: winding past 100% yield without calling cut breaks the highest-strain link automatically, increments autoSnaps by 1, and drops peak tension below 20% of yield within 1.5 s.",
+      "Attract showcase: advancing 30 s hands-free visits all 3 wrap presets, records cuts >= 1 and autoSnaps >= 1, and logs zero console errors."
+    ],
+    "path": "prompts/PL-165-rope-snap-lab",
+    "sha256": "75703209e856dc63d20e7ac505206b0e630f47c0be86ca5cc0630235f73e1a98",
+    "website": "https://wikiwayne.com/prompts/rope-snap-lab"
+  },
+  {
+    "id": "PL-166",
+    "slug": "chladni-plate",
+    "title": "Chladni Plate",
+    "level": "hard",
+    "kind": "fluids",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "16,000 sand grains on a vibrating plate in raw WebGL2: real standing-wave patterns, grains settling on still lines and pitch-matched sound.",
+    "checks": [
+      "Scale & zero network: grains === 16000, brass plate fills at least 70% of screen height, and `performance.getEntriesByType(\"resource\").length === 0`.",
+      "Nodal self-assembly: starting from a uniform random grain distribution under mode (3, 5), advancing 4 s raises `nodalRatio` from < 0.25 to >= 0.75 while all 16,000 grains stay within the plate bounds.",
+      "Mode switching physics: switching from locked mode (3, 5) to mode (2, 7) immediately drops `nodalRatio` below 0.35 (proving grains really sat on the old nodes), then advancing 4 s re-locks `nodalRatio >= 0.72` and increments `modesLocked` by 1.",
+      "Bow-off quiescence: disabling excitation (`drive = 0`) halts stochastic bouncing so mean grain displacement per frame drops below 0.0005 plate units within 0.5 s.",
+      "Attract showcase: advancing 28 s hands-free visits >= 4 distinct (n, m) modes, records `modesLocked >= 3`, and logs zero console errors."
+    ],
+    "path": "prompts/PL-166-chladni-plate",
+    "sha256": "d87bae07d6ff69b537575cc9cb57ab596f63f285df3e9105cb1f007899606af0",
+    "website": "https://wikiwayne.com/prompts/chladni-plate"
+  },
+  {
+    "id": "PL-167",
+    "slug": "turing-reef",
+    "title": "Turing Reef",
+    "level": "hard",
+    "kind": "generative",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "A glass dish of living coral patterns in raw WebGL2: a real GPU reaction-diffusion solver, relief shading, live seeding and regime changes.",
+    "checks": [
+      "First frame & self-contained: petri dish spans at least 70% of screen height, initial `coveragePct` sits between 5% and 65% (visible pattern, not blank or solid), and `performance.getEntriesByType(\"resource\").length === 0`.",
+      "Genuine PDE growth: advancing 3 s in CORAL regime executes >= 1,200 PDE steps and increases `coveragePct` by at least +12 percentage points with zero NaN pixels.",
+      "Pipette seeding: dropping a chemical B bloom at an empty dish location increases local B concentration there above 0.40 and increments `bloomsSeeded` by 1.",
+      "Regime reorganization: switching from CORAL to MITOSIS increments `regimeSwitches` by 1 and produces a measurable spatial variance / coverage shift over 4 s without wiping the dish flat to 0%.",
+      "Attract showcase: advancing 28 s hands-free visits >= 3 regimes (`regimeSwitches >= 2`), seeds >= 1 bloom, keeps `coveragePct` healthy (8%–85%), and logs zero console errors."
+    ],
+    "path": "prompts/PL-167-turing-reef",
+    "sha256": "e959dd27637340723807d6a381ab8c68c27e73f129cdf1c274aca9e91705cb8d",
+    "website": "https://wikiwayne.com/prompts/turing-reef"
+  },
+  {
+    "id": "PL-168",
+    "slug": "fresnel-beacon",
+    "title": "Fresnel Beacon",
+    "level": "hard",
+    "kind": "machines",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A stormy lighthouse lantern room: low-light brass and glass, volumetric fog beams, an exact gear ratio and beams that detect passing ships.",
+    "checks": [
+      "First frame: lantern room, Fresnel lens and volumetric beams fill at least 55% of screen height, average canvas brightness is >= 14% (readable stormy twilight, not black), and zero console errors occur.",
+      "Clockwork gear ratio: advancing 6 s rotates the main lens carriage continuously and keeps pinion-to-main-gear angular ratio within 1% of 3.0:1.",
+      "Honest beam-crossing detection: sweeping a beam across a ship's exact bearing triggers its signal flash and increments `shipsGuided` by 1, whereas freezing the lens aimed away from all ships adds 0 over 5 s.",
+      "Speed & foghorn controls: doubling `lensRpm` halves the time per full revolution (`beamSweeps +1`) within 5%, and triggering the foghorn increments `foghorns` by 1.",
+      "Attract night watch: advancing 30 s hands-free records `beamSweeps >= 2`, `shipsGuided >= 3`, and `foghorns >= 1`, with zero NaN transforms or console errors."
+    ],
+    "path": "prompts/PL-168-fresnel-beacon",
+    "sha256": "30afa584c553e795639fc7bb6eb54b05b79df87e3d42b348f6ae3c1772fa443d",
+    "website": "https://wikiwayne.com/prompts/fresnel-beacon"
+  },
+  {
+    "id": "PL-169",
+    "slug": "fourier-scribe",
+    "title": "Fourier Scribe",
+    "level": "hard",
+    "kind": "charts",
+    "tech": [
+      "svg"
+    ],
+    "tests": "Spinning circles that draw a curve: an exact Fourier transform, pure SVG and CSS animation, measurable error and freehand sketch decomposition.",
+    "checks": [
+      "Pure SVG & framing: the scene uses `<svg>` with zero `<canvas>` elements and zero external network requests (`performance.getEntriesByType(\"resource\").length === 0`), and the drawing + epicycles span at least 65% of screen height.",
+      "Exact DFT convergence: on the Compass Rose, raising `harmonics` from `4` to `40` strictly reduces measured `rmsErrorPx` by at least 75% (ending under 4.0 px).",
+      "Tip continuity & closure: stepping one full cycle (`t: 0 -> 2*pi`) keeps the SVG pen nib within 0.5 px of the analytic Fourier sum at every sampled frame and increments `loopsCompleted` by exactly 1.",
+      "Custom sketch DFT: submitting a synthetic square/star stroke computes new Fourier coefficients, increments `customSketches` by 1, and reconstructs the submitted vertices within 6 px RMS at 36 harmonics.",
+      "Attract showcase: advancing 28 s hands-free visits >= 3 distinct shapes, completes >= 2 full loops, and logs zero console errors."
+    ],
+    "path": "prompts/PL-169-fourier-scribe",
+    "sha256": "17229825b9a4fd6a239a82124b612e1486cbdf8a8a4944cd82ec17b29ed05942",
+    "website": "https://wikiwayne.com/prompts/fourier-scribe"
+  },
+  {
+    "id": "PL-170",
+    "slug": "dune-sunset",
+    "title": "Dune Sunset",
+    "level": "easy",
+    "kind": "landscapes",
+    "tech": [
+      "svg"
+    ],
+    "tests": "Five desert dune layers that slide at exact parallax ratios under a smooth sky blend, drawn only in SVG.",
+    "checks": [
+      "At t = 0 the page has no canvas element, exactly 5 dune layers with 5 different fill colors, and the dunes cover at least 55% of the screen height.",
+      "After setCamera(0) then setCamera(600), the measured horizontal shift of the five layers is 60, 150, 270, 420 and 600 px (each within 2%), and the sun has not moved sideways.",
+      "advance(25.2) brings the sun's disc completely below the horizon, the sunsets counter goes from 0 to exactly 1, and the sky's top color gets at least 40% darker.",
+      "Over advance(25.2), birdsCrossed ends at exactly 3, and every bird's x position only ever increases.",
+      "starsLit is 0 at t = 0 and at least 50 after advance(25.2), every lit star has opacity above 0.5, and the whole run has zero console errors."
+    ],
+    "path": "prompts/PL-170-dune-sunset",
+    "sha256": "def5deb71ae78707da0106008d4eeec2104c27f2d23672da752336d73f9af8a7",
+    "website": "https://wikiwayne.com/prompts/dune-sunset"
+  },
+  {
+    "id": "PL-171",
+    "slug": "pocket-orrery",
+    "title": "Pocket Orrery",
+    "level": "easy",
+    "kind": "space",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Six planets circling at constant speeds taken from real orbit ratios, with counters tied to line-ups.",
+    "checks": [
+      "At t = 0 there are exactly 6 planets and 6 rings, all planets at angle 0, and the outermost ring is at least 80% of the shorter screen side across.",
+      "After advance(47.6) (11.9 Earth years at 1x), laps is exactly [49, 19, 11, 6, 1, 0] and earthYears is 11.",
+      "Over advance(8) at 1x, the measured angular speed of Mercury divided by that of Earth is 4.153 within 1%, and Jupiter's angle is 360 x t / 47.448 degrees within 0.5.",
+      "Detect meetings with a swept test (compare the angle gap on the previous and the current step, so a fast planet cannot skip past the 2 degree window between two steps). At 1x, every time lineups goes up, the angle gap between Earth and the lined-up planet is under 5 degrees (one step can move about 4.7 degrees), and lineups never changes without a gold line on screen.",
+      "Switching to 16x makes each planet's angle advance 16 times faster per second within 2%, and a full 28 s attract loop has laps[2] of at least 6 with zero console errors."
+    ],
+    "path": "prompts/PL-171-pocket-orrery",
+    "sha256": "73045bfdbe5eadc103cab2a9aa5544db4febd9a68980c73d6ffe283279ee5749",
+    "website": "https://wikiwayne.com/prompts/pocket-orrery"
+  },
+  {
+    "id": "PL-172",
+    "slug": "night-windows",
+    "title": "Night Windows",
+    "level": "easy",
+    "kind": "cities",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "City windows that switch off one at a time, with counters that match every visible change.",
+    "checks": [
+      "At t = 0 there are exactly 14 buildings and 240 windows, at least 210 of them lit, the clock reads 9:00 PM, and the skyline is at least 60% of the screen height.",
+      "Over advance(24), the number of lit windows only ever goes down (no taps), no frame has more than 2 switch-offs, and exactly 8 windows are lit when the clock reads 12:00 AM.",
+      "windowsOff equals the real drop in lit windows, and windowsOn stays 0 until the wake-up begins.",
+      "chimes goes from 0 to exactly 12 at midnight, spaced 0.2 s apart (within 0.05 s), and never changes at any other time.",
+      "After advance(29.5) from the start the city has woken: at least 230 windows are lit again, windowsOn equals the number of windows switched back on, the clock reads 9:00 PM, and there are zero console errors."
+    ],
+    "path": "prompts/PL-172-night-windows",
+    "sha256": "062322b393d8818bdb2ecff8251be1d51cdf7d5d337a2259bacb196b5866ac64",
+    "website": "https://wikiwayne.com/prompts/night-windows"
+  },
+  {
+    "id": "PL-173",
+    "slug": "rainy-study-nook",
+    "title": "Rainy Study Nook",
+    "level": "easy",
+    "kind": "rooms",
+    "tech": [
+      "svg",
+      "htmlcss"
+    ],
+    "tests": "A cozy mood built from layered SVG, plus a deterministic time loop that matches real time.",
+    "checks": [
+      "The page has no canvas element and no external image, has exactly 14 rain drops on the glass, and the nook fills at least 70% of the screen height at t = 0.",
+      "Over advance(20), every drop's y position never decreases except when it is placed back at the top after landing, and dropsLanded equals the number of drops that reached the sill.",
+      "Exactly 1 lightning flash starts every 9 s (within 0.1 s): after advance(27.2), flashes is 3, and the window's brightness peaks during each flash.",
+      "Toggling the lamp changes the lamp glow opacity from at least 0.8 to at most 0.1 within 0.5 s and back, and lampToggles goes up by exactly 1 each time.",
+      "advance(28) of attract mode shows at least 10 drops landed, 3 flashes, 2 lamp toggles, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-173-rainy-study-nook",
+    "sha256": "6fb45606cf592ba269a27c0232679b51f2359e83eb3f1d8ebc3d7d2813d4f8f2",
+    "website": "https://wikiwayne.com/prompts/rainy-study-nook"
+  },
+  {
+    "id": "PL-174",
+    "slug": "steel-cradle",
+    "title": "Steel Cradle",
+    "level": "easy",
+    "kind": "physics",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Clean, steady click timing in a five-ball cradle, with the resting balls staying perfectly still.",
+    "checks": [
+      "With five balls at rest (use a setup call or a quick release from 0 degrees), the gap between neighbors is 0 within 1 px, and the whole cradle is at least 65% of the screen height.",
+      "Lift 1 ball to 35 degrees and release: the first strike happens at T / 4 = 0.3875 s after release (within 3%), exactly 1 ball leaves the other end reaching 34.6 degrees or more, and the middle three balls never move more than 0.5 px.",
+      "Lift 3 balls and release: exactly 3 balls leave the other end, and the 2 that were not lifted never move more than 0.5 px.",
+      "Over 6 strikes in a row, consecutive strikes are T / 2 = 0.775 s apart (within 3%), and the amplitude never gets bigger than the starting amplitude.",
+      "In a 28 s attract loop: strikes is at least 12, lifts is at least 4, strikes equals the number of click sounds triggered, and there are zero console errors."
+    ],
+    "path": "prompts/PL-174-steel-cradle",
+    "sha256": "f9a72a5b6dbb77f1d858a31c522bc809b3f0e1400d68db2f6d57a018422ff134",
+    "website": "https://wikiwayne.com/prompts/steel-cradle"
+  },
+  {
+    "id": "PL-175",
+    "slug": "gear-train",
+    "title": "Gear Train",
+    "level": "easy",
+    "kind": "machines",
+    "tech": [
+      "svg"
+    ],
+    "tests": "Gear geometry worked out from tooth counts (spacing and mesh phase) and exact speed ratios.",
+    "checks": [
+      "There are exactly 7 gears with 12, 24, 16, 32, 20, 40 and 14 teeth, each neighboring pair has its centers apart by the sum of its pitch radii within 0.5 px, and the train is at least 60% of the screen height.",
+      "After advance(10) at 30 rpm, the measured rotation of every gear matches 30 x teeth(1) / teeth(n) rpm within 0.5%, and the directions alternate clockwise and counter-clockwise.",
+      "At the contact point of every neighboring pair, a tooth of one gear sits in the gap of the other (within 5 degrees), at t = 0 and again after advance(10).",
+      "turns equals floor(rotation / 360 degrees) for every gear (within 1) after advance(20), and reversing the driver makes all seven gears turn the other way within 1 frame and adds exactly 1 to reversals.",
+      "A 28 s attract loop shows at least 1 reversal, driverTurns of at least 10, and zero console errors."
+    ],
+    "path": "prompts/PL-175-gear-train",
+    "sha256": "1dec2cb801f15b8906c39f9eaac00696b414528ae5a23a80ddd2182594c0cf30",
+    "website": "https://wikiwayne.com/prompts/gear-train"
+  },
+  {
+    "id": "PL-176",
+    "slug": "mole-patch",
+    "title": "Mole Patch",
+    "level": "easy",
+    "kind": "games",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Simple game rules done exactly (hit zone, streak multiplier, escapes) and a demo that plays a full round.",
+    "checks": [
+      "There are exactly 9 holes, the grid is at least 60% of the screen height, at least 1 mole is up at t = 0, and over advance(60) there are never more than 3 moles up at the same time.",
+      "A tap on the center of a mole that is fully up adds exactly 1 to hits and 10 x the multiplier to score; a tap on an empty hole changes neither.",
+      "Three hits in a row make the multiplier 2 (the next hit adds 20 to score), and a mole that escapes sets the streak back to 0 and adds exactly 1 to escapes.",
+      "After advance(60) the round ends: rounds goes from 0 to 1, the results card shows the score, and a new round with TIME 60 starts 3 s later.",
+      "In a 28 s attract loop the robot lands at least 20 hits, every mole that is not hit stays up (from the start of its rise to the start of its sinking) at least 0.5 s, and there are zero console errors."
+    ],
+    "path": "prompts/PL-176-mole-patch",
+    "sha256": "4f318a45347a1adb0eea04280730372eb0a7327dac4b6be47aa8b7d47b419042",
+    "website": "https://wikiwayne.com/prompts/mole-patch"
+  },
+  {
+    "id": "PL-177",
+    "slug": "golden-bloom",
+    "title": "Golden Bloom",
+    "level": "easy",
+    "kind": "generative",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Exact sunflower seed placement at the golden angle, with the spiral families clearly visible.",
+    "checks": [
+      "At t = 0 the flower (petals) is at least 70% of the screen height, and 89 seeds are already placed.",
+      "After advance(10), seeds has grown by exactly 600 (within 1), and getSeed(500) has r = c x sqrt(500) and an angle of 500 x 137.508 degrees (mod 360), both within 0.5 px / 0.1 degrees.",
+      "After advance(26) from the start of a bloom (1,597 seeds are reached at about 25.1 s), there are exactly 1,597 seeds on screen, blooms is 1, and no two seed centers are closer than 1.2 x c.",
+      "With the \"21 spirals\" highlight on at 1,597 seeds, exactly 76 seeds (within 1) are highlighted, all of them with n mod 21 = 0, and highlights goes up by 1.",
+      "After a nudge and its easing back, getSeed(500) is back at its exact old position within 0.5 px, nudges goes up by 1, and there are zero console errors."
+    ],
+    "path": "prompts/PL-177-golden-bloom",
+    "sha256": "ced1689636f7a669fabede561cdef37db1b4d31e38e385ecff1c91d87b0a4873",
+    "website": "https://wikiwayne.com/prompts/golden-bloom"
+  },
+  {
+    "id": "PL-178",
+    "slug": "bar-race",
+    "title": "Bar Race",
+    "level": "easy",
+    "kind": "charts",
+    "tech": [
+      "svg"
+    ],
+    "tests": "Data-driven bar animation where the counters match each real rank swap.",
+    "checks": [
+      "The page has no canvas element, has exactly 10 bars, they are sorted longest to shortest at 1975 (Marlowe first, Dunmere last), and they fill at least 70% of the screen height.",
+      "With setView(2025), the bar values equal the formula within 0.5% (Tindra about 4,789 and Dunmere about 4,587 thousand), and every bar's length divided by its value is the same within 1%.",
+      "Over advance(27), overtakes ends at exactly 37, which is the number of city pairs whose order at 1975 is the opposite of their order at 2025, and no pair ever swaps back.",
+      "After advance(27.1), leaderChanges is exactly 2, years is exactly 50, and the bar in first place at the end is Tindra.",
+      "At every frame of a 27 s run in which no slide is active (every bar has settled in its slot), the ten bars' vertical slots do not overlap (a gap of at least 4 px between neighbors); during a slide, two swapping bars may cross. The run has zero console errors."
+    ],
+    "path": "prompts/PL-178-bar-race",
+    "sha256": "bef267c8f67a1346f97318134c926e768b0d205d519b143d4dcbfa15271b50a0",
+    "website": "https://wikiwayne.com/prompts/bar-race"
+  },
+  {
+    "id": "PL-179",
+    "slug": "sleepy-owl",
+    "title": "Sleepy Owl",
+    "level": "easy",
+    "kind": "creatures",
+    "tech": [
+      "svg"
+    ],
+    "tests": "Three small independent motions on one character: the head turns while the body stays still.",
+    "checks": [
+      "The page has no canvas element, the owl has a body group, a head group, two eyes with eyelids, a beak and two feet, and at t = 0 the owl is at least 55% of the screen height with both eyes fully open.",
+      "Over advance(20), blinks is at least 3 and the gap between consecutive blinks is always between 3 and 5 s; each blink closes the lids to at least 95% in 0.12 to 0.2 s and reopens.",
+      "The body's vertical scale peaks at 1.03 (within 0.002) once per 3.6 s (within 0.1 s), and breaths equals the number of finished breaths (floor of the time over 3.6 s).",
+      "The head's rotation reaches +35 then -35 degrees (each within 1 degree) on alternate turns, the body never rotates more than 0.5 degrees, and headTurns goes up by exactly 1 per turn.",
+      "With the pointer at the far left of the screen, each pupil sits 3 to 6 px to the left of its eye center; a 28 s attract loop has at least 4 blinks, 7 breaths, 3 head turns, naps of 1, and zero console errors."
+    ],
+    "path": "prompts/PL-179-sleepy-owl",
+    "sha256": "6003ec6ecaca5b239a809009dd19bf1106093edf97dc17f61305eac93cf838b5",
+    "website": "https://wikiwayne.com/prompts/sleepy-owl"
+  },
+  {
+    "id": "PL-180",
+    "slug": "four-way-signals",
+    "title": "Four-Way Signals",
+    "level": "medium",
+    "kind": "cities",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Cars that follow the rules (no red runs, no overlaps) and a tap that retimes the light without cutting a running green.",
+    "checks": [
+      "At t = 0: the canvas fills the window and layout().scale equals min(width, height) / 720; lightState() is NS_GREEN with age 0; cars() has exactly 10 cars; the 6 east-west cars have speed 0 and fronts within 1 u of 566, 512, 458 (east) and 714, 768, 822 (west); the 4 north-south cars have speed 90 (within 1) and fronts within 1 u of 170, 90 (south) and 550, 630 (north); stats() is all zeros except green = 6.",
+      "After attract(false) and advance(59.5) at the default timing: redRuns is 0; cycles is exactly 5 (green phases begin at 10, 20, 30, 40 and 50 s); and at every frame no two car rectangles overlap (including inside the intersection) and every pair of consecutive cars in one lane has at least 8 u of gap.",
+      "After attract(false), advance(9.5): the leading east-west car on each side is still stopped (speed 0) with its front within 1 u of 566 and 714, every stopped east-west car has a gap of 12 to 20 u to the car ahead, and stops is at least 3. Then advance(1.5) more (t = 11.0): both lead east-west cars have speed above 10 u/s and fronts past their stop lines (past x = 570 eastbound, below x = 710 westbound), and redRuns is 0.",
+      "After attract(false), tap() once at t = 0 (green becomes 9, retimes 1): lightState().phase is EW_GREEN after advance(12), EW_YELLOW after 8 s more (t = 20), ALL_RED after 2 s more (t = 22) and NS_GREEN after 2 s more (t = 24), with cycles equal to 2 at t = 24; then two more tap() calls give green 4 and then green 6, and retimes is 3.",
+      "On a fresh load with the demo running, and watching cars() every frame: at t = 1.9 retimes is 0; at t = 2.4 retimes is 1 and green is 9; at t = 21.9 cycles is 1 and retimes is 1; at t = 22.4 retimes is 2 and green is 4; at t = 24.0 lightState().phase is NS_GREEN and cycles is 2; at t = 28.5 passed is at least 6 and equals the number of cars that left cars() with their rear beyond a screen edge, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-180-four-way-signals",
+    "sha256": "96eaefef87ab660d21d3beceb283f4f22a5816129619c722a89183c6dd857270",
+    "website": "https://wikiwayne.com/prompts/four-way-signals"
+  },
+  {
+    "id": "PL-181",
+    "slug": "dollhouse-cutaway",
+    "title": "Dollhouse Cutaway",
+    "level": "medium",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Picking rooms with taps in 3D, independent lamp states and timed day-to-night fades.",
+    "checks": [
+      "At t = 0 there is exactly one canvas filling the window; lighting() is { sky 0, sun 2.0, ambient 0.9, rooms [0, 0, 0] } (each within 0.05); houseRect() is fully inside the window, its height is at least 70% of the window height and its center is within 5% of the window width of the middle; getCameraOrbit().distance is 21 (within 0.1) at 1280x720; roomScreenPoint(0..2) y values are in descending order of room height (kitchen lowest on screen) and each is at least 0.18 x window height apart; stats() is { lightsOn 0, toggles 0, nights 0, days 0 }.",
+      "After attract(false): a real pointerdown and pointerup (within 100 ms, no movement) at roomScreenPoint(1) gives toggles 1 and lightsOn 1, and after advance(0.5) lighting().rooms is [0, at least 0.99, 0]; then a real drag (pointerdown at roomScreenPoint(2), pointermove 80 px to the right, pointerup) leaves toggles at 1 and changes getCameraOrbit().azimuth by at least 5 degrees.",
+      "After attract(false): tapRoom(0), then advance(0.2) gives rooms[0] between 0.4 and 0.6, and advance(0.3) more gives at least 0.99; tapRoom(0) again, advance(0.2) gives between 0.4 and 0.6 and advance(0.3) more gives at most 0.01; toggles is 2 and lightsOn is 0.",
+      "After attract(false): tapRoom(2), setNight(true), advance(1.0) gives sky between 0.45 and 0.55; advance(1.2) more (t = 2.2) gives sky at least 0.99, sun at most 0.2, ambient at most 0.2, nights 1, days 0, and rooms[2] at least 0.99; then setNight(false), advance(2.2) gives sky at most 0.01, sun at least 1.95, days 1, rooms[2] still at least 0.99 and toggles still 1.",
+      "On a fresh load with the demo running: at t = 6.5 nights is 1 and toggles is 0; at t = 7.6 toggles is 1, lightsOn is 1, rooms[0] is at least 0.99 and rooms[1] is 0; at t = 11.6 toggles is 3 and lightsOn is 3; at t = 20.6 toggles is 4, lightsOn is 2 and rooms[1] is at most 0.01; at t = 26.6 toggles is 6, lightsOn is 0, days is 1 and sky is at most 0.01; the run has zero console errors."
+    ],
+    "path": "prompts/PL-181-dollhouse-cutaway",
+    "sha256": "2769c7b2f11358f419f4e24219a2da2a5fde8009aa94a1e0eab831c34b15545a",
+    "website": "https://wikiwayne.com/prompts/dollhouse-cutaway"
+  },
+  {
+    "id": "PL-182",
+    "slug": "vinyl-deck",
+    "title": "Vinyl Deck",
+    "level": "medium",
+    "kind": "ui",
+    "tech": [
+      "htmlcss"
+    ],
+    "tests": "Timed interface animation that matches the audio state, in a layout that works on a phone.",
+    "checks": [
+      "At t = 0: stats() is all zeros; trackIndex() is 0, position() is 0, armAngle() is 4 (within 0.1) and recordRpm() is 0; layout().deck height is at least 90% of the window height; at 1280x720 the record diameter is at least 55% of the window height (at 390x844, at least 80% of the window width); the three buttons are each at least 56 px wide and tall; document.documentElement.scrollWidth does not exceed window.innerWidth; every button and the scrubber lie inside the window.",
+      "After attract(false) and play(): at advance(0.6) armAngle() is 14 (within 0.5) and recordRpm() is 25 (within 1); at advance(1.2) more (t = 1.8) armAngle() is 24.35 (within 0.3), recordRpm() is 33.3 (within 0.2) and position() is 0.6 (within 0.05); at advance(8.7) more (t = 10.5) turns is exactly 5, recordAngle() / 360 is between 5.59 and 5.63, position() is 9.3 (within 0.1) and armAngle() is 29.4 (within 0.3).",
+      "After attract(false), play() and advance(2.0): a real drag on the scrubber (pointerdown at 20% of its width, pointermove to 51%, pointerup) gives seeks 1 and position() 12.24 (within 0.1), and the thumb center is within 3 px of scrubber.x + 0.51 x scrubber.w; reading notes right after the release, advance(2.0) adds exactly 6 notes (track 1 melody at 12.5, 13.0, 13.5, 14.0 and bass at 13.0, 14.0).",
+      "After attract(false), play() and advance(2.0): reading notes just before next(), next() gives trackIndex() 1, trackChanges 1 and position() within 0.05 of 0; advance(6.25) then adds exactly 17 notes (track 2 melody at 0 to 6.0 s = 11, bass at 0 to 6.0 s = 6) and armAngle() is 27.6 (within 0.4); seek(0.99) then advance(0.4) gives position() of 24.0 (within 0.05), trackIndex() 1 and trackChanges 1; advance(0.5) more gives trackIndex() 2, trackChanges 2 and position() 0.16 (within 0.06).",
+      "On a fresh load with the demo running: at t = 0.9 plays is 0, recordRpm() is 0 and armAngle() is 4 (within 0.1); at t = 1.3 plays is 1 and recordRpm() is between 8 and 17; at t = 10.4 seeks is 1 and position() is 18.4 (within 0.1); at t = 16.3 trackIndex() is 0, position() is 24.0 (within 0.05) and trackChanges is 0; at t = 17.0 trackIndex() is 1, trackChanges is 1 and position() is 0.5 (within 0.06); at t = 22.5 trackIndex() is 2 and trackChanges is 2; at t = 27.7 recordRpm() is 0, armAngle() is 4 (within 0.2), plays is still 1, turns equals floor(recordAngle() / 360), and the run has zero console errors."
+    ],
+    "path": "prompts/PL-182-vinyl-deck",
+    "sha256": "b522f215819a7edb35c7f33bf03c033d345e5f18f1b75488975fa8f458e4875c",
+    "website": "https://wikiwayne.com/prompts/vinyl-deck"
+  },
+  {
+    "id": "PL-183",
+    "slug": "storm-map",
+    "title": "Storm Map",
+    "level": "medium",
+    "kind": "charts",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Data-driven animation where counters match real threshold crossings and the rain field follows a given formula.",
+    "checks": [
+      "At t = 0 at 1280x720: the canvas fills the window; stats() is { warnings 0, active 0, selections 0, scrubs 0, hour 0 }; layout().island.h is between 475 and 490 px (about 481), its center is within 3% of the window center, and layout().towns are within 3 px of (472, 299), (614, 508), (730, 327), (815, 259) and (594, 234); echoCover() is 0.066 (within 0.01); selected() is -1.",
+      "After attract(false): setHour(6) gives rainAt(0) = 0.959 (within 0.03); setHour(12) gives rainAt(2) = 0.708 (within 0.03), echoCover() = 0.224 (within 0.02) and stats().active = 1; setHour(18) gives rainAt(3) = 1.457 (within 0.03); at the end scrubs is 3, warnings is 0 and hour is 18.",
+      "After attract(false) and play(): advance(6.4) gives hour 6.4 (within 0.02) and warnings 1; advance(2.8) more (hour 9.2) gives warnings 3; advance(2.8) more (hour 12.0) gives warnings 4; advance(2.1) more (hour 14.1) gives warnings 5 and active 1; advance(15) more gives hour 24 (playback stopped), warnings exactly 7 and active 0; advance(1) more leaves hour 24 and warnings 7.",
+      "After attract(false): a real pointerdown and pointerup at the slider's horizontal 50% (slider.x + 0.5 x slider.w, vertical center) gives hour 12.0 (within 0.2), scrubs 1 and warnings 0; a real drag (pointerdown at 50%, pointermove to 25%, pointerup) gives hour 6.0 (within 0.2), scrubs 2, and the thumb center within 3 px of slider.x + 0.25 x slider.w; then a real tap at layout().towns[2] gives selected() 2 and selections 1; tapping it again gives selected() -1 and selections 1; tapping layout().towns[4] gives selected() 4 and selections 2; tapping the empty ocean at (40, 360) gives selected() -1 and selections 2.",
+      "On a fresh load with the demo running: at t = 1.2 hour is 12.0 (within 0.05) and scrubs is 1; at t = 1.9 hour is 0 and scrubs is 2; at t = 2.1 hour is 0.1 (within 0.05); at t = 7.5 hour is 5.5 (within 0.05) and warnings is 1; at t = 8.4 selections is 1 and selected() is 0; at t = 18.4 hour is 16.4 (within 0.05), selections is 2 and selected() is 3; at t = 26.5 hour is 24, warnings is 7, active is 0 and selected() is -1; the run has zero console errors."
+    ],
+    "path": "prompts/PL-183-storm-map",
+    "sha256": "bb8c2c72ef4493ece05a08884d477910573d97408adff1e6a166a8aeab50950d",
+    "website": "https://wikiwayne.com/prompts/storm-map"
+  },
+  {
+    "id": "PL-184",
+    "slug": "event-horizon",
+    "title": "Event Horizon",
+    "level": "medium",
+    "kind": "space",
+    "tech": [
+      "threejs",
+      "webgl"
+    ],
+    "tests": "A real-time gravitational lensing shader with an accretion disk, starfield, orbit camera and slider input.",
+    "checks": [
+      "At t = 0 at 1280x720: all stats() counters are zero; starCount() is 1200; camera() is az 0, el 20, dist 9 (each within 0.01); the pixel at (640, 360) has luminance below 0.02 (luminance = (0.2126 R + 0.7152 G + 0.0722 B) / 255); in the 3-row strip y 359..361, x 900..1199, at least 540 of the 900 pixels have luminance above 0.08 (the disk); in the strip y 0..99 (the whole width) at least 15 pixels have luminance above 0.3 (stars); layout().slider is at least 160 px wide and 44 px tall and inside the window, and layout().hud is 48 px tall and sits at the bottom edge.",
+      "After attract(false), setDisk(false), setCameraOrbit(0, 0, 9) and advance(0), at 1280x720: scanning right from the center along the row y = 360, the first pixel with luminance of at least 0.2 is 233 px from the center (within 8 px) and every pixel on that row up to 225 px from the center has luminance below 0.02; in each of the four directions (right, left, up, down) the brightest pixel between 260 and 350 px from the center has luminance of at least 0.9 and lies between 298 and 329 px from the center (the Einstein ring of the beacon).",
+      "After attract(false): a real pointer drag on the canvas (pointerdown at (400, 300), five pointermove steps to (500, 300), pointerup) gives camera() az 30 (within 0.5) and el 20 (within 0.5); a second drag from (500, 300) to (500, 260) gives el 32 (within 0.5) and drags 2; a wheel event with deltaY 100 gives dist 9.947 (within 0.05) and zooms 1; setCameraOrbit(0, 95, 1) gives el 80, dist 4 and az 0 (clamped); a wheel event with deltaY 3000 gives dist 20 and zooms 2; setCameraOrbit(10, -95, 2) gives el -80, dist 4 and az 10; the pixel at (640, 360) still has luminance below 0.02 at dist 4.",
+      "After attract(false): diskAngle() is 0 and pulses 0; in the rectangle (0, 200, 1280, 320) at least 10% of the pixels change by 25 or more in some color channel between advance(0) and advance(2.5) (the disk turns, diskAngle() is 90 within 0.5); advance(2.4) more gives diskAngle() 176.4 (within 0.5) and pulses 0; advance(0.2) more gives 183.6 (within 0.5) and pulses 1; setting the real slider (input#diskSpeed value \"2\", then an \"input\" event) gives speedChanges 1; advance(2.4) gives diskAngle() 356.4 (within 0.5) and pulses 1; advance(0.2) gives 370.8 (within 0.5) and pulses 2; setDiskSpeed(0) gives speedChanges 2 and advance(5.0) leaves diskAngle() at 370.8 (within 0.1) with pulses 2; pulseSounds equals pulses throughout.",
+      "On a fresh load with the demo running: at t = 5.2 pulses is 1 and at t = 10.2 pulses is 2; at t = 11.0 camera() az is 55 (within 0.4) and dist is 7.25 (within 0.05); at t = 14.2 speedChanges is 1 and at t = 14.7 pulses is 3; at t = 17.0 el is 35 (within 0.4); at t = 19.7 pulses is 5; at t = 21.2 speedChanges is 2; at t = 23.0 dist is 7.25 (within 0.05); at t = 27.7 az is 70 (within 0.4), el is 20 (within 0.4), dist is 9 (within 0.05), diskAngle() is 1249.2 (within 1.5), pulses is 6, pulseSounds equals pulses, drags and zooms are 0, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-184-event-horizon",
+    "sha256": "abd8380d397b9e45242908a6d3cb84fba6ecf6588cb0b6305b89bb4c4f73cf9d",
+    "website": "https://wikiwayne.com/prompts/event-horizon"
+  },
+  {
+    "id": "PL-185",
+    "slug": "midnight-koi-pond",
+    "title": "Midnight Koi Pond",
+    "level": "medium",
+    "kind": "fluids",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Smooth chain-bend fish animation that stays in bounds, water shading and taps tied to real event counters.",
+    "checks": [
+      "At t = 0 at 1280x720: all stats() counters are zero; counts() is {koi: 12, lanterns: 5, pads: 7, fireflies: 24}; pond().b x 2 is at least 85% of the window height (the pond is 634 px tall); every body point of every koi lies inside the ellipse scaled to 0.97; every link between neighbouring body points is 14 px long (within 0.2); every lantern center lies inside the ellipse scaled to 0.9; the four corners of layout().hud lie outside the pond ellipse; the mean luminance over the whole canvas is at least 0.07 (luminance = (0.2126 R + 0.7152 G + 0.0722 B) / 255).",
+      "At 1280x720, after attract(false), sampling koi() every 0.5 s for 20 s (40 samples): every body point of all 12 koi stays inside the ellipse scaled to 0.99; every link is 14 px long (within 0.7); the angle between neighbouring links is at most 32 degrees everywhere; each koi's speed is between 70 and 90 px/s while not seeking; and checking every single frame of the 20 s, no koi's heading changes by more than 1.6 degrees in one frame (shortest angular difference, wrapping at 360).",
+      "At 1280x720, after attract(false) and advance(3.0): among the 12 koi pick the one whose point 100 px ahead of its head (along its heading) lies inside the ellipse scaled to 0.55 and is nearest the pond center; a real pointerdown on the canvas at that point gives taps 1, ripples 1, sounds 1 and one pellet; advance(0.5) shows a ripple with age between 0.45 and 0.55 whose radius is 45 (within 3) at the tap point; advance(0.5) more (t = 1.0 after the tap) gives fed 1, taps 1, ripples 2, sounds 2 and no pellets left; a pointerdown at (4, 4) (outside the pond) leaves taps at 1.",
+      "At 1280x720, after attract(false) and setLayer(name, false) for \"koi\", \"pads\", \"lanterns\" and \"fireflies\": in the rectangle 240 x 120 centered on the pond center, the standard deviation of the luminance is at least 0.03 with caustics on and below 0.015 after setLayer(\"caustics\", false); with caustics on again, at least 20% of the rectangle's pixels change by 6 or more in some color channel between advance(0) and advance(1.0); the mean luminance of the rectangle with caustics on is at least 0.12; with all layers back on, the pixel at the center of lantern 0 has red at least 200 and red minus blue at least 40.",
+      "On a fresh load with the demo running: at t = 2.9 taps is 0; at t = 3.2 taps is 1; at t = 8.2 taps is 2; at t = 13.4 taps is 3; at t = 14.0 taps is 4; at t = 19.2 taps is 5; at t = 24.2 taps is 6; at t = 27.7 taps is 6, fed is at least 5, ripples equals taps + fed, sounds equals taps + fed, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-185-midnight-koi-pond",
+    "sha256": "d62e82115646b7c83d59ddba6a60b001fb4f5d2ac3006400e40080e36a227252",
+    "website": "https://wikiwayne.com/prompts/midnight-koi-pond"
+  },
+  {
+    "id": "PL-186",
+    "slug": "claw-crane-carnival",
+    "title": "Claw Crane Carnival",
+    "level": "medium",
+    "kind": "machines",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Circle stacking, pendulum motion, honest grip logic and counters tied to real events.",
+    "checks": [
+      "At t = 0 (before any advance), after attract(false): all stats() counters are zero; prizes().length is 44; every prize speed is at most 6 units per second (or the prize is asleep); no two prizes overlap by more than 2 units (r1 + r2 - distance <= 2); every prize has x - r >= 142 and x + r <= 562 and y + r <= 526; the highest prize top (y - r) is between 300 and 420; clawPos() is (300, 238) (each within 0.5), swing() is 0 and prongs() is 38 (within 0.5); at 1280x720 layout().cabinet is at least 90% of the window height tall (at 390x844 at least 90% of the window width wide); the three buttons are each at least 56 px wide and tall; after advance(5.0) every prize is still at most 6 units per second (or asleep), the overlap rule still holds and plays is 0.",
+      "After attract(false), at 1280x720: a real keydown of ArrowRight on window, advance(1.0), then keyup gives trolleyX() 426 (within 3) at the keyup; recording |swing()| every frame for the next 4.5 s gives a peak P1 in the first 1.2 s of at least 8 degrees, a maximum over 3.0 to 4.5 s of at most 0.25 x P1, and at least 2 sign changes of swing() (ignoring values within 0.05 degrees of zero); at the frame of the largest |swing()| clawPos().x is within 1 of trolleyX() + 140 sin(swing()); after 8.0 s in total from the keyup |swing()| is at most 0.5 and trolleyX() is 440 (within 3; the trolley coasts 14 units while braking).",
+      "After attract(false): grab(92) (over the empty chute opening), then advance until busy() is false (at most 20 s) gives plays 1, misses 1, grabs 0, slips 0, won 0, heldId() null on every frame, and every prize within 0.5 units of where it started; then pick the topmost prize (smallest y - r) with x between 170 and 300 and grab(its x + 12), advance until busy() is false: plays 2, grabs 1, misses 1, slips 1, won 0, prizes().length 44; heldId() was that prize's id during the lift and became null on the same frame slips went to 1; after advance(3.0) more every prize is at most 6 units per second (or asleep) and the overlap rule (at most 2 units) holds again.",
+      "After attract(false), pick the topmost prize (smallest y - r) with x between 170 and 300 and grab(its x): on the frame the prongs finish closing, heldId() is that prize's id and its x is within 16 of clawPos().x; on every frame while it is held its distance from clawPos() is at most 60; advancing until busy() is false (at most 20 s) gives plays 1, grabs 1, misses 0, slips 0, won 1, jingles 1 and prizes().length 43; on the frame won becomes 1 the delivered prize's last recorded y was between 520 and 560 and its x between 48 and 136; at that frame confetti().count is 60, and 2.2 s after that frame it is 0; on every frame of the run every prize has x - r >= 38 and x + r <= 562, no prize center is inside the divider rectangle (x 136 to 144, y 304 to 524), and any prize whose center is below y = 530 has x between 48 and 136.",
+      "On a fresh load with the demo running: at t = 1.3 all stats() counters are zero; at t = 3.5 plays is 1 (the first DROP comes after 1.5 s and the second at least 5 s later); at t = 26.0 plays is at least 3, grabs is at least 3, won is at least 2, plays minus (grabs + misses) is 0 or 1 (1 only while busy() is true and the prongs have not yet closed), prizes().length equals 44 minus won, jingles equals won, and the run has zero console errors."
+    ],
+    "path": "prompts/PL-186-claw-crane-carnival",
+    "sha256": "1130d96424f8ae200dfee795ab723787b0d2429c52543f9135b725197ae61f1a",
+    "website": "https://wikiwayne.com/prompts/claw-crane-carnival"
+  },
+  {
+    "id": "PL-187",
+    "slug": "eroded-worlds",
+    "title": "Eroded Worlds",
+    "level": "very-hard",
+    "kind": "landscapes",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A typed-array erosion simulation with mass conservation, live geometry and color updates, input handling and a scripted camera.",
+    "checks": [
+      "After attract(false) at t = 0: stats().grid is 128 and droplets, eroded, deposited, lost, riverCells and plips are 0; running() is false; heights() has 16384 values with minimum 0 and maximum 40 (each within 0.01); camera() is {az 35, el 28, dist 240} at 1280x720 and {az 35, el 28, dist 560} at 390x844 (each within 0.01); at 1280x720 terrainBox().h is at least 360 and terrainBox().y is at least 40; at 390x844 terrainBox().w is between 331 and 390; colorAt is within 3 per channel of (79,143,60) for every cell with 6.5 <= h <= 19.5, of (244,247,250) for every cell with h >= 32.5, of (27,92,140) for every cell with h <= 3.5, of (217,197,140) for every cell with 4.5 <= h <= 5.5 and of (122,110,99) for every cell with 20.5 <= h <= 31.5; between 3,500 and 8,000 cells have h < 6 (the sea and sand ring); both buttons in layout() are at least 56 x 56.",
+      "After attract(false): read s0 = stats().heightSum, then erode(20000): droplets is 20000, plips is 40, |heightSum - (s0 - lost)| is at most 1.0, |eroded - deposited - lost| is at most 1.0, eroded is between 4,000 and 16,000, lost is between 300 and 3,500, deposited is above 0, and heights() has a minimum of at least -0.001 and a maximum of at most 40.5. Then reset(), erode(5000), read S1 = stats().heightSum, reset(), erode(5000), read S2: |S1 - S2| is at most 1e-6 (the same seed gives the same terrain), and after the last reset() stats() droplets is 0.",
+      "After attract(false), save a copy h0 of heights(), then erode(100000): the 164 cells with the largest (h0 - h) have a mean (h - h0) of at most -3.0 and the 164 cells with the largest (h - h0) have a mean (h - h0) of at least +3.0 (ties broken by lower index); the single largest (h0 - h) and the single largest (h - h0) are each at least 4.0; riverCells is between 400 and 2,500; and for every one of the 16384 cells, (visitsAt >= 600) is true exactly when colorAt is within 3 per channel of (63,167,214).",
+      "After attract(false) and reset(): real input events on the canvas (a PointerEvent sequence pointerdown at (640, 360), pointermove to (740, 410), pointerup; then a WheelEvent with deltaY 100) give camera() az 5.0 and el 43.0 (each within 0.05) and dist 264 (within 0.5); a WheelEvent with deltaY -10000 clamps dist to 120 and one with deltaY 100000 clamps it to 700 (each within 0.01). Then a real keydown of Space on window makes running() true, advance(1.0) makes droplets exactly 2400; a real click (pointerdown and pointerup) at the centre of layout().buttons.run makes running() false and advance(1.0) leaves droplets at 2400; a real keydown of r on window gives droplets 0, riverCells 0 and a heightSum equal to the value read at load (within 1e-6). Then erode(5000): for the 12 cells (5,5) (30,100) (64,64) (90,20) (120,120) (10,60) (64,10) (100,64) (40,40) (70,90) (20,20) (110,110), meshHeightAt equals heightAt within 0.01.",
+      "On a fresh load with the demo running, advancing in 1/60 s ticks to each read time in turn (1.9, 2.5, 7.0, 10.0, 14.0, 26.5, 27.5, 28.5 and 30.5 s): at t = 1.9 droplets is 0, running() is false and camera().az is within 1.0 of 59.4; at t = 2.5 droplets is 1,200 (within 80); at t = 7.0 camera().az is within 1.0 of 125 and el within 1.0 of 38; at t = 10.0 droplets is 19,200 (within 80); at t = 14.0 camera().az is within 1.0 of 215 and el within 1.0 of 28; at t = 26.5 and again at t = 27.5 droplets is 57,600 (within 80), running() is false, riverCells is between 150 and 1,300, eroded is between 9,000 and 32,000, |heightSum - (s0 - lost)| is at most 1.0 (s0 = heightSum at load) and plips equals floor(droplets / 500); at t = 28.5 droplets is 0, riverCells is 0, heightSum equals s0 (within 1e-6) and camera().az is within 1.0 of 41.4; at t = 30.5 droplets is 1,200 (within 80); and the run has zero console errors."
+    ],
+    "path": "prompts/PL-187-eroded-worlds",
+    "sha256": "fc0384dbb7c8bff96707c48310c0119bf61c91f56bc076ce593fdcab3c7f3aa4",
+    "website": "https://wikiwayne.com/prompts/eroded-worlds"
+  },
+  {
+    "id": "PL-188",
+    "slug": "orbit-dock",
+    "title": "Orbit Dock",
+    "level": "very-hard",
+    "kind": "space",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Two-body orbit integration, rotating-frame drift, docking logic and counters tied to real events.",
+    "checks": [
+      "After attract(false) at t = 0: stats() is {dockings 0, crashes 0, rcsOn 0, fuelUsed 0, simTime 0}; fuel() is 20.0 and frameAngle() is 0; orbit() has mu 3.986e14, radius 6,771,000 (within 1), n 0.0011331553 (within 1e-8) and period 5544.86 (within 0.05); rel() is x 10, y -30, vx 0, vy 0 (each within 0.001); docked() is false; at 1280x720 layout().station.h is at least 374 (expected 396), at 390x844 it is between 0.14 and 0.17 of 844; layout().chaser lies fully inside the window at both sizes; layout().station, layout().chaser and layout().hud do not overlap each other; every pad button in layout() is at least 56 x 56.",
+      "After attract(false), advance(924.2) (55,452 ticks, simTime 5545.2 s, no thrust): orbit().energy and orbit().h each differ from their t = 0 values by at most 1e-8 relative; orbit().radius is within 1.0 of 6,771,000; with t = simTime() and n = orbit().n, rel().x is within 0.5 of 10 (4 - 3 cos(n t)) and rel().y is within 2.0 of -30 + 60 (sin(n t) - n t) (about 10.0 and -407.0); frameAngle() is within 0.01 of n t 180 / pi (about 360.022); fuelUsed and crashes are 0.",
+      "(a) After attract(false), reset(), setChaser(0, -300, 0, 0), burn(0, 0.5) and advance(462.07) (27,724 ticks, simTime 2772.4 s): with t = simTime(), rel().x is within 15 of (2 x 0.5 / n)(1 - cos(n t)) (about 1,765) and rel().y is within 45 of -300 + (4 x 0.5 / n) sin(n t) - 3 x 0.5 t (about -4,458.5); fuelUsed is 0.5 (within 1e-6). (b) Then reset() and setChaser(10, -30, 0, 0), a real keydown of ArrowRight on window, advance(2.0), a real keyup: rel().vy is 1.2 (within 0.02), fuelUsed is 1.2 (within 0.01) and rcsOn is 1; after advance(1.0) more, rel().vy is within 0.01 of its value at the keyup and fuelUsed is unchanged.",
+      "After attract(false): (a) reset(), setChaser(0, -9.5, 0, 0.1), advance(3.0): dockings 1, crashes 0, docked() true, rel() within 0.001 of (0, -8, 0, 0), and on the frame dockings became 1 simTime() was between 9.5 and 10.5. (b) reset(), setChaser(0, -9.5, 0, 0.8), step frame by frame (at most 5 s) until crashes is 1: on that frame simTime() is between 1.8 and 2.0, rel().y is within 0.001 of -8.0 and rel().vy is within 0.02 of -0.24; after advance(5.0) more crashes is still 1, dockings 0 and rel().y is below -12. (c) reset(), setChaser(3, -9.5, 0, 0.2), advance(2.0): crashes 1 and dockings 0.",
+      "On a fresh load with the demo running: at t = 1.4 dockings, crashes and rcsOn are 0 and rel() is within 0.05 of (10, -30); at t = 3.0 rcsOn is at least 1 and fuelUsed is above 0; at t = 10.0 the distance from rel() to (0, -8) is between 9 and 16 and the relative speed is between 0.15 and 0.35; at t = 12.0 dockings is 0; at t = 26.5 dockings is 1, crashes 0, docked() true, rel() within 0.01 of (0, -8, 0, 0) and fuelUsed between 0.3 and 1.2; at t = 28.3 dockings is still 1, docked() is false, rel() is within 0.05 of (10, -30) and simTime() is between 1.5 and 2.1; and the run has zero console errors."
+    ],
+    "path": "prompts/PL-188-orbit-dock",
+    "sha256": "43351140f7223b58bef182c9c15a1572339db037de88371e07fc189c2f2f8e59",
+    "website": "https://wikiwayne.com/prompts/orbit-dock"
+  },
+  {
+    "id": "PL-189",
+    "slug": "tabletop-railway",
+    "title": "Tabletop Railway",
+    "level": "very-hard",
+    "kind": "rooms",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Graph-based train control with safe block reservation, cars that follow a path and rules that cannot break safety.",
+    "checks": [
+      "After attract(false) at t = 0: checkpoints, signalStops, switchThrows, refusals and holds are 0 and minGap is between 1.3 and 1.8; segments() gives O1 17.425, O2 13.425, I1 9.027, I2 13.027, C1 2.557 and C2 2.557 (each within 0.01); trains() has 3 trains of 4 cars with speed 0 and heads at Cedar O1 offset 12.0, Birch I2 offset 6.0, Maple O2 offset 7.0 (each within 0.01); switches() reports S1 and S2 straight and not moving; signals() reports all six segments \"G\"; every car center has onTrack at most 0.02; scenery() has one station within 0.1 of (0, 0) and 10 trees, each with onTrack at least 0.9 and |x| <= 6.8, |y| <= 4.3; at 1280x720 layout().table.h is at least 432 (expected about 499), at 390x844 layout().table.w is between 331 and 390; every r in layout() is at least 28.",
+      "After attract(false), advance(8.0) frame by frame: on every frame each train's speed is between 0 and 2.401 (and drops by at most 0.08 per frame while above 0.15), the center distance from the locomotive to car 1 is 0.50 and from each car to the next is 0.45 (each within 0.04), and every car center has onTrack at most 0.02; at some frame a train's speed reaches 2.4 (within 0.01); at t = 8.0 Birch's head is on I2 with an offset between 0.4 and 1.2 and its speed is 2.4 (within 0.01).",
+      "After attract(false): throwSwitch(\"S2\") returns true and after advance(0.5) switches().S2 is \"diverge\" and not moving and switchThrows is 1; at t = 4.0 Cedar's head is on O1 with an offset within 0.1 of 16.125 and speed at most 0.01, signals().O1 is \"R\" and signalStops is 1; at t = 7.0 Maple's head is on C1 with an offset within 0.1 of 1.257 and speed at most 0.01, signalStops is 2, signals().C1 is \"R\"; throwSwitch(\"S1\") then returns false, refusals is 1, switches().S1 is still \"diverge\" and switchThrows is 3.",
+      "After attract(false), run 120 s (7,200 ticks) with this script: every 120 ticks call throwSwitch, alternating \"S1\" and \"S2\" (refusals are fine); at t = 10, 20, ... 110 s call holdTrain, cycling Cedar, Birch, Maple, with 3.0 s. On every tick: minGap is at least 0.6, every speed is between 0 and 2.401, no speed drops by more than 0.08 from one tick to the next while speed is above 0.15, and every car has onTrack at most 0.02. At the end: holds is 11; stats().checkpoints equals the number of times, counted by the test from trains() head.seg frame by frame, that a head entered its own checkpoint segment; stats().signalStops equals the number of events the test counts, frame by frame, where a train's speed went from above 0.01 to at most 0.01 while signals() for its head segment was \"R\" and held was false; signalStops is at least 8, checkpoints is at least 10, every train's distance is at least 100, and each train's distance is within 0.5 of the sum, over all ticks, of its speed / 60.",
+      "On a fresh load with the demo running: at t = 2.5 switchThrows is 1, signalStops 0 and checkpoints 0; at t = 4.3 signalStops is 1, checkpoints is 2 and switchThrows is 1; at t = 26.0 signalStops, checkpoints and switchThrows are each between 4 and 6; minGap is at least 1.0 on every tick of the 28 s; at t = 27.9 note the three counters, at t = 28.4 they are unchanged, switches() reports both straight, Cedar's head is within 0.3 of O1 offset 12.0, Birch's within 0.3 of I2 offset 6.0 and Maple's within 0.3 of O2 offset 7.0; and the run has zero console errors."
+    ],
+    "path": "prompts/PL-189-tabletop-railway",
+    "sha256": "ab17be78eb5570d18d58d4b56c14a1907d9663c9eff7f1dd15e419f0800fe248",
+    "website": "https://wikiwayne.com/prompts/tabletop-railway"
+  },
+  {
+    "id": "PL-190",
+    "slug": "parcel-works",
+    "title": "Parcel Works",
+    "level": "very-hard",
+    "kind": "machines",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Inverse kinematics, timed pick-and-place on a moving belt, parcel conservation and counters tied to real events.",
+    "checks": [
+      "After attract(false) at t = 0: stats() has spawned 3 and picks, sorted, rejected, jams, perMin and soundTriggers all 0; parcels() lists 3 parcels in state \"belt\": G at x 4.38, B at x 2.58, G at x 0.78, each with y 0 (each within 0.01); arms() lists R, G and B in state \"idle\" with bases at (3.0, 2.6), (6.6, 2.6) and (10.2, 2.6) and tools at (3.0, 1.6), (6.6, 1.6) and (10.2, 1.6) (each within 0.02), |elbow - base| equal to 2.0 and |tool - elbow| equal to 1.6 (each within 0.01); at 1280x720 layout().subject.h is at least 612 (0.85 of 720, expected 643) and at 390x844 layout().subject.w is at least 0.9 of 390 and layout().subject.h is between 0.25 and 0.33 of 844; each arm rectangle in layout() is at least 56 x 56.",
+      "After attract(false), advance(12.0) frame by frame: on every frame, for every arm, |elbow - base| is 2.0 and |tool - elbow| is 1.6 (each within 0.01), the elbow moved at most 0.3 since the last frame, and for any held parcel its center is within 0.03 of its arm's tool; every belt parcel's x grows by 0.02 per frame (within 0.001); stats().picks first becomes 1 at a time between 2.00 and 2.10 and binCounts().G is 1 once sorted first becomes 1, which happens at a time between 7.20 and 7.30; arm R is in state \"reach\" at t = 3.1, \"grip\" at 3.45, \"carry\" at 3.9, \"release\" at 4.45, \"return\" at 4.85 and \"idle\" at 5.3; and the first frame on which R's parcel is in state \"lane\" is between t = 4.33 and 4.40 with its center within 0.03 of (1.2, 2.6).",
+      "After attract(false), advance(60.0) frame by frame: on every frame parcels().length + sorted + rejected equals spawned, every \"lane\" parcel has x within 0.02 of its lane (R 1.2, G 4.8, B 8.4) and the matching color, and no parcel moves more than 0.15 between two frames. At t = 60.0: spawned 43, picks 36, sorted 32, rejected 3, perMin 36, binCounts() {R 9, G 12, B 11}, parcels().length 8, soundTriggers 71 and jams 0.",
+      "After attract(false), advance(6.9) (arm G is idle), then a real click (pointerdown and pointerup) at the center of layout().arms.G: jams is 1 and at t = 8.0 arm G is in state \"jammed\"; jam(\"G\") then returns false and jams stays 1; at t = 10.2 arm G is \"idle\"; at t = 14.0 spawned is 12, picks 8, sorted 5, rejected 1, jams 1, perMin 15 and soundTriggers 15 (= 8 + 5 + 1 + 1), and the one rejected parcel was green.",
+      "On a fresh load with the demo running: at t = 1.4 spawned is 4, picks 0 and parcels().length 4; at t = 3.1 picks is 1; at t = 5.3 picks is 3; at t = 26.3 spawned is 20, picks 17, sorted 11, rejected 1, perMin 33 and soundTriggers 29; at t = 28.3 (after the cut-back) spawned is 24, picks 17, sorted 13, rejected 1, parcels().length is 3 and all three arms are \"idle\" with their tools within 0.02 of their rest points; at t = 29.8 spawned is 25 and parcels().length is 4; and the run has zero console errors."
+    ],
+    "path": "prompts/PL-190-parcel-works",
+    "sha256": "54cb62f704a4bb7cef2f8743da3c2070890128c0842db981ff720afa34675007",
+    "website": "https://wikiwayne.com/prompts/parcel-works"
+  },
+  {
+    "id": "PL-191",
+    "slug": "attractor-observatory",
+    "title": "Attractor Observatory",
+    "level": "very-hard",
+    "kind": "generative",
+    "tech": [
+      "webgl"
+    ],
+    "tests": "GPU point rendering at scale, fixed-count shader iteration, an exact seeded generator, live uniforms and real pixel readback.",
+    "checks": [
+      "After attract(false) at t = 0, at 1280x720: stats() has points 1000000, iterations 16, drawCalls 1, preset 1, params [2.7, -2.6, -2.5, -2.3], morphs 0, paramChanges 0, jumps 0 and soundTriggers 0; seedPoint(0), seedPoint(1) and seedPoint(999999) equal (-0.0175713, -0.3419292), (-1.4837999, -1.1187213) and (-0.5285228, 0.7630283) (each within 1e-6); pixel(2, 2) is [5, 6, 10, 255] (each within 2); litBox() is x 298, y 18, w 684, h 684 (each within 3); litPixels() is between 325,000 and 345,000; layout().view is x 298, y 18, w 684, h 684 (each within 2) and no HUD or controls rectangle overlaps it. At 390x844: litBox().w and litBox().h are each between 368 and 374 (about 44% of 844, the accepted exception), litPixels() is between 114,000 and 121,500, and layout().view is about x 9.75, y 236.75, w 370.5, h 370.5 (each within 2) with no HUD or controls rectangle overlapping it.",
+      "After attract(false), with preset 1 active: cpuOrbit(0.1, 0.1, 0) is [0.1, 0.1]; cpuOrbit(0.1, 0.1, 1) is [-0.6996585, -1.2210704]; cpuOrbit(0.1, 0.1, 3) is [-1.3845493, -0.5702187]; cpuOrbit(0.1, 0.1, 16) is [0.5702073, -1.7300960]; cpuOrbit(-0.5, 0.8, 2) is [-0.2428285, -0.0467285]; cpuOrbit(-0.5, 0.8, 16) is [1.5625468, 0.5507996] (each within 1e-6). After setCameraOrbit(60, 0, 4.0): camera() is {az 60, el 0, dist 4} and litBox().w is between 339 and 345 and h between 681 and 687. After setCameraOrbit(0, 60, 4.0): litBox().h is between 339 and 345 and w between 681 and 687. After setCameraOrbit(0, 0, 4.0), a real pointer drag (pointerdown, pointermove, pointerup) of 100 px to the right then 40 px down changes camera() to az 25 and el 10 (each within 0.5); a wheel event with deltaY 400 changes dist to 4 * exp(0.4) = 5.967 (within 0.01); setCameraOrbit(500, -500, 20) gives az 80, el -80, dist 8.",
+      "The GPU image equals a float64 reference computed by the test itself from the same 1,000,000 seeded points, 16 iterations each, with the same pixel mapping (a point lights the pixel floor(px), floor(py); count distinct pixels per cell of the 16 x 16 cells of the view square): litCells(16) must match that reference in every cell within 10% of the reference count plus 30 pixels, and litPixels() within 3% of the reference total. Do this three times at 1280x720: at preset 1 (reference total about 335,125), after the key 3 press (preset 3 selected, reference total about 302,301, litPixels() between 293,000 and 311,500), and after a real slider input event that sets the first slider (a) to 2.0 (params [2.0, -2.6, -2.5, -2.3], preset 0, reference total about 319,138, litPixels() between 309,500 and 328,500).",
+      "After attract(false): setParams(9, -9, 0.5, -0.5) returns [3, -3, 0.5, -0.5] and stats().paramChanges is 1; the same call again returns the same values and paramChanges stays 1; a real keydown of \"4\" gives preset 4, params [2.9, -1.7, -1.8, -2.1] and jumps 1; keydown \"1\" gives preset 1 and jumps 2; keydown \"9\" changes nothing (jumps 2); a real slider input event setting the slider a to 1.25 gives params[0] 1.25, preset 0 and paramChanges 2; stats().morphs is 0 and soundTriggers is 4 (= jumps 2 + morphs 0 + paramChanges 2); then 600 frames later the params are still [1.25, -2.6, -2.5, -2.3] (the demo is off).",
+      "Fresh load with the demo running, advance() frame by frame to the times below (frames = 60 x t): at t = 1.0 params are [2.7, -2.6, -2.5, -2.3], preset 1 and litPixels() between 325,000 and 345,000; at t = 4.25 params are [2.7, -2.7, -2.2, 0.05] (each within 1e-6), preset 0 and morphs 0; at t = 4.5 litPixels() is between 148,000 and 189,000; at t = 7.2 morphs is 1, preset 2 and params [2.7, -2.8, -1.9, 2.4]; at t = 14.2 morphs 2 and preset 3; at t = 18.0 litPixels() is between 131,000 and 167,000; at t = 21.2 morphs 3 and preset 4; litPixels() read every 0.5 s from t = 0 to t = 28 stays between 120,000 and 345,000; at t = 28.2 morphs is 4, preset 1, params [2.7, -2.6, -2.5, -2.3], soundTriggers 4, paramChanges 0, jumps 0; then a real keydown \"2\" gives preset 2, jumps 1; 7.9 s later (no input) the params are still preset 2's values and 0.3 s after that they are preset 1's values again with morphs still 4; and the run has zero console errors."
+    ],
+    "path": "prompts/PL-191-attractor-observatory",
+    "sha256": "5f2f23d424a933fa5c2d4cc6111700d0fc99317cdb00b2c59142c5c125d33bf2",
+    "website": "https://wikiwayne.com/prompts/attractor-observatory"
+  },
+  {
+    "id": "PL-192",
+    "slug": "pocket-sheet",
+    "title": "Pocket Sheet",
+    "level": "very-hard",
+    "kind": "ui",
+    "tech": [
+      "htmlcss"
+    ],
+    "tests": "A tokenizer, parser and evaluator with dependency and cycle handling, capped undo history and exact counters.",
+    "checks": [
+      "After attract(false) at t = 0: stats() has edits, undos, redos, recalcs, undoDepth, redoDepth, errorCells, buzzes, loops and soundTriggers all 0, selected \"B2\" and editing false; the editor's value is \"42\"; cell(ref).display is \"Lemonade\" for A2, \"42\" for B2, \"238\" for G2, \"47.6\" for H2, \"11\" for H4, \"130\" for B7, \"183\" for F7, \"752\" for G7, \"30.08\" for H7 (cell(\"H7\").value within 1e-9 of 30.08), \"42\" for B8, \"238\" for G8, \"12\" for B9, \"8\" for F9, \"55\" for G9, \"2.5\" for B10, \"1880\" for B11 and \"\" for A12 (value null); cell(\"B7\").raw is \"=SUM(B2:B6)\"; at 1280x720 layout() has toolbar h 52, formulaBar y 52 and h 44, grid x 268, y 96, w 744 and h 564 and status y 660 (each within 2), rect(\"B2\") is x 396, y 176, w 88, h 44 (each within 2), and the grid height is at least 0.75 of 720; at 390x844 layout().grid is x 0, y 96, w 744, h 564 (each within 2), its height is between 0.64 and 0.70 of 844, rect(\"B2\") is x 128, y 176, w 88, h 44 (each within 2) and layout().scrollWidth is at most 390; the undo and redo buttons are each at least 44 x 44.",
+      "After attract(false), commit each text below in turn into B12 with edit(\"B12\", text) and compare cell(\"B12\").display (the value is the number, or the text, or null; error is null except for errors); the texts are quoted and separated by semicolons. Numbers and text: \"42\" gives 42; \"-3.5\" gives -3.5; \"hello\" gives hello (text). Formulas: \"=1+2*3\" gives 7; \"=(1+2)*3\" gives 9; \"=10-4-3\" gives 3; \"=100/4/5\" gives 5; \"=-2*-3\" gives 6; \"=2*-(1+2)\" gives -6; \"=B2+C2\" gives 80; \"=b2*c2\" gives 1596; \"=SUM(B2:F2)\" gives 238; \"=sum(b2:f2)/5\" gives 47.6; \"=AVG(B2:C3)\" gives 34; \"=MIN(B2:F6)\" gives 8; \"=MAX(B2:F6)\" gives 60; \"=SUM(B2:B6, 100, C2*2)\" gives 306; \"=SUM(F2:B2)\" gives 238; \"=SUM(A2:A6)\" gives 0; \"=MAX(A2:A6)\" gives 0; \"=SUM(B2)\" gives 42; \"=SUM(A2)\" gives 0; \"=MAX(B2:B6)-MIN(B2:B6)\" gives 30; \"=SUM(1,MAX(B2:B3))\" gives 43; \"=B10*B2\" gives 105; \"=B2/B4*3\" gives 10.5; \"=0-0\" gives 0; \"=-0*5\" gives 0; \"=12345678\" gives 12345678; \"=1/3\" gives 0.33; \"=2/3\" gives 0.67; \"=0.1+0.2\" gives 0.3; \"=1234567.891\" gives 1.23e+6 (its value within 1e-6 of 1234567.891). Errors (display and error both equal the error value): \"=AVG(A2:A6)\", \"=1/0\", \"=SUM(B2:F2)/0\" and \"=1/0+J1\" give #DIV/0!; \"=B13\", \"=J1\", \"=A0\", \"=SUM(A1:J3)\" and \"=J1+1/0\" give #REF!; \"=A2+1\", \"=1+\", \"=SUM()\", \"=SUM(B2:C3\", \"=B2:C3\", \"=FOO(1)\", \"=2 3\" and \"=\" give #ERR!. Also edit(\"B12\", \"= 1 + 2 \") returns true and leaves cell(\"B12\").raw as \"= 1 + 2\" with display 3, and edit(\"B12\", \"= 1 + 2\") then returns false; a text of 37 characters is refused (edit returns false, raw unchanged) while one of exactly 36 characters is accepted.",
+      "After attract(false): edit(\"B2\", \"50\") makes G2 246, H2 49.2, B7 138, G7 760, H7 30.4, B8 50, G8 246, H8 49.2 and B11 1900. Then edit B12 \"=C12+1\", C12 \"=D12+1\", D12 \"=B7\" gives B12 140, C12 139, D12 138; edit(\"B3\", \"30\") makes B7 143, D12 143, C12 144, B12 145, G3 164 and H3 32.8 (each cell shows these displays right after the edit, with no extra frame or event). Then edit C12 \"=B12+1\" makes B12 and C12 \"#CYCLE!\" (errorCells 2, D12 still 143); edit D12 \"=B12*2\" and E12 \"=SUM(B12:D12)\" make D12 and E12 \"#CYCLE!\" (errorCells 4); edit F12 \"=B7+1\" shows 144; edit C12 \"7\" repairs everything: B12 8, C12 7, D12 16, E12 31, errorCells 0. Then edit A12 \"=SUM(A1:A12)\" shows #CYCLE! (errorCells 1) and edit A12 \"=SUM(A1:A11)\" shows 0 (errorCells 0). Then a real click (pointerdown, pointerup) at the center of rect(\"B2\") makes stats().selected \"B2\" and a real keydown \"Delete\" clears it: cell(\"B2\").raw is \"\", display \"\", G2 196, H2 49, B7 93 and B11 1787.5. Then edit G12 \"=B2+1\" shows 1 and edit H12 \"=AVG(B2:B2)\" shows #DIV/0!. At the end stats() has edits 15, recalcs 15, undos 0, redos 0, undoDepth 15, redoDepth 0, errorCells 1, buzzes 5 and soundTriggers 20.",
+      "After attract(false): undo() and redo() both return false. Real click at the center of rect(\"C3\") gives selected \"C3\"; real keydowns ArrowDown, ArrowRight, ArrowUp, ArrowLeft give \"C4\", \"D4\", \"D3\", \"C3\"; five more ArrowUp give \"C1\" and five ArrowLeft give \"A1\" (the edges stop it). Then for each of B12 \"1\", C12 \"2\", D12 \"3\": a real click at the center of that cell's rect(), a real keydown of the single character, then a real keydown \"Enter\" (the editor's value is that character right after the first keydown and stats().editing is true; the cell's raw is still \"\" until Enter; after Enter editing is false and the cell holds the text); stats().edits is 3, undoDepth 3. A real click on A12, keydown \"9\" then keydown \"Escape\": editing false, the editor shows \"\", A12 raw \"\", edits 3; keydown \"Delete\" on that empty cell changes nothing (edits 3); edit(\"D12\", \"3\") returns false. A keydown \"z\" with metaKey true empties D12 (undos 1, undoDepth 2, redoDepth 1, recalcs 4); a keydown \"Z\" with ctrlKey and shiftKey restores D12 \"3\" (redos 1, redoDepth 0, recalcs 5); two keydowns \"z\" with ctrlKey empty D12 and C12 (undos 3, undoDepth 1, redoDepth 2, recalcs 7); a keydown \"y\" with ctrlKey restores C12 \"2\" (redos 2, redoDepth 1, recalcs 8); a real click on A12 then keydown \"4\" and \"Enter\" commits A12 \"4\" (edits 4, redoDepth 0, undoDepth 3, recalcs 9); a real click on the UNDO button (center of layout().undoButton) empties A12 (undos 4, recalcs 10) and one on the REDO button restores it (redos 3, recalcs 11, undoDepth 3). Then edit(\"A12\", String(i)) for i = 1 to 60: undoDepth is 50 and edits 64 (the first 10 of these were pushed off the list). Then call undo() 60 times: exactly the first 50 return true, A12's raw is \"10\", undoDepth 0, redoDepth 50, undos 54; then redo() 60 times: exactly the first 50 return true, A12's raw is \"60\", undoDepth 50, redoDepth 0, redos 53; B12, C12 and D12 hold \"1\", \"2\" and \"\" through the last three steps; at the end recalcs is 171.",
+      "Fresh load with the demo running, advance() frame by frame to each time (frames = 60 x t) and read stats() and cells (the six numbers are edits, undos, redos, undoDepth, redoDepth, errorCells): t = 2.2: 1, 0, 0, 1, 0, 0 and B2 shows 48; t = 3.75: selected \"D4\", editing true, the editor's value \"=B4*2\", cell D4 raw still \"15\", edits 1; t = 4.2: 2, 0, 0, 2, 0, 0, editing false and D4 shows 24; t = 6.2: 3, 0, 0, 3, 0, 0, B11 shows 2301; t = 8.2: 4, 0, 0, 4, 0, 1, B12 shows #CYCLE!; t = 10.2: 5, 0, 0, 5, 0, 2; t = 12.2: 6, 0, 0, 6, 0, 3 and D12 shows #CYCLE!; t = 14.2: 7, 0, 0, 7, 0, 4 and E12 shows #REF!; t = 16.2: 7, 1, 0, 6, 1, 3; t = 17.2: 7, 2, 0, 5, 2, 2; t = 18.2: 8, 2, 0, 6, 0, 0, B12 shows 5 and C12 shows 6; t = 20.2: 8, 3, 0, 5, 1, 2; t = 21.2: 8, 3, 1, 6, 0, 0; t = 22.2: 9, 3, 1, 7, 0, 0 and F2 shows 184; t = 24.2: 9, 4, 1, 6, 1, 0; t = 25.2: 9, 5, 1, 5, 2, 2; t = 26.2: 9, 5, 2, 6, 1, 0 and soundTriggers 22, buzzes 6, recalcs 16, G7 shows 767; at t = 28.2 (after the cut-back): the sheet is the starting sheet (B2 shows 42, B12 shows \"\", G7 shows 752), selected \"B2\", editing false, undoDepth 0, redoDepth 0, errorCells 0, loops 1, edits 9, undos 5, redos 2, buzzes 6, soundTriggers 22, recalcs 16. Then a real click on the center of rect(\"C4\") at t = 29.0 makes selected \"C4\" and stops the ghost; 7.9 s later (no input) selected is still \"C4\" and edits is still 9; 0.3 s after that selected is \"B2\" (cut back), and 2.0 s after that edits is 10 and B2 shows 48. The run has zero console errors."
+    ],
+    "path": "prompts/PL-192-pocket-sheet",
+    "sha256": "c6faaddce8793d2508d4fe7bc27015a3ff3b23bb19aae59f7f77608cd733f730",
+    "website": "https://wikiwayne.com/prompts/pocket-sheet"
+  },
+  {
+    "id": "PL-193",
+    "slug": "sky-lanes",
+    "title": "Sky Lanes",
+    "level": "very-hard",
+    "kind": "charts",
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Great-circle routes and bearings, camera projection, midnight schedule wrap, filters and scrub rules.",
+    "checks": [
+      "After attract(false) and play(false) at t = 0: stats() has flights 300, airports 20, clock 0, airborne 129, drawn 129, departures, landings, scrubs, filterChanges, loops and soundTriggers all 0, playing false, demo false and selected -1; markers().length is 129; camera() is {az 20, el 20, dist 7.5}; airports() has 20 entries, the first {ALD, 58.2, -134.5} and the last {SEL, -17.5, -149.5}; flightInfo(0) is from DUN, to GRY, carrier 0, depMin 0.5, distKm 7945.80 (within 0.5), durMin 529.72 (within 0.05) and not airborne (progress null). At 1280x720: layout().globe is cx 640, cy 360, r 273.7 (each within 1.5) and 2 r is at least 0.75 of 720; project(47.5, 2.0) (GRY) is x 568.65, y 198.32 and front true, project(30.0, 31.5) (HOL) is x 701.40, y 296.14 and front true, project(58.2, -134.5) (ALD) is x 582.56, y 116.59 and front false (each position within 1.5 px); no rectangle in layout().hud or layout().controls comes within r of the disc center; every rectangle in layout().toggles and layout().play is at least 56 x 56. At 390x844: layout().globe is cx 195, cy 422, r 148.2 (each within 1.5) with 2 r between 0.33 and 0.37 of 844 and about 0.76 of 390 (the accepted exception); project(47.5, 2.0) is x 156.35, y 334.43 and project(30.0, 31.5) is x 228.26, y 387.41 (each within 1.5), both front true; the page has no horizontal scroll (document.documentElement.scrollWidth is at most 390).",
+      "After attract(false), play(false) and scrub(600): flightInfo(k) for k = 1, 2, 8 and 10 is airborne with these values (progress within 1e-5, lat and lon within 0.01 degrees, heading within 0.05 degrees, distKm within 0.5): k 1 KOR to RAV, carrier 1, depMin 37.5, distKm 10727.56, progress 0.786526, lat 42.561, lon -161.854, heading 169.03; k 2 QUI to KOR, carrier 2, depMin 74.5, distKm 15548.12, progress 0.506974, lat 16.003, lon 120.982, heading 324.00; k 8 SEL to EMB, carrier 0, depMin 296.5, distKm 7493.21, progress 0.607550, lat -32.972, lon -104.125, heading 99.40; k 10 NIM to IRO, carrier 2, depMin 370.5, distKm 8158.85, progress 0.421935, lat -6.978, lon 81.850, heading 274.87. flightInfo(0) (DUN to GRY) and flightInfo(3) (EMB to CEL, depMin 111.5, distKm 5957.82) are not airborne. markers() has the scene positions (each within 0.003) k 1: (-0.47019, 1.38638, -1.43465); k 2: (1.71413, 0.57343, -1.02920); k 8: (-1.68855, -1.12954, -0.42491); k 10: (2.04139, -0.25241, 0.29234). For k = 2 and k = 8 the marker's direction m (normalized) satisfies |m . normalize(A x B)| at most 1e-4 (it stays in the plane of the route, A and B being the airport unit vectors) and angle(A, m) / angle(A, B) equals the progress within 1e-4. Then project() and markerScreen: markerScreen(121) is x 702.0, y 522.7 and front true (each within 1.5 px); a real click (pointerdown, pointerup) at that point gives stats().selected 121; a real click at (5, 5) gives -1. After setCameraOrbit(-45, 35, 5.0): project(58.2, -134.5) is x 380.54, y 18.50, front true; after setCameraOrbit(200, -30, 6.0): project(47.5, 2.0) is x 692.61, y 280.06, front false; after setCameraOrbit(120, 10, 6.0): project(-8.5, 115.0) (NIM) is x 598.52, y 512.38 and project(35.5, 139.5) (NOV) is x 765.40, y 157.59, both front true, and layout().globe.r is 349.7 (within 1.5); setCameraOrbit(0, 200, 1) gives camera() {az 0, el 85, dist 4}; a real pointer drag of 100 px to the right and 50 px down from setCameraOrbit(20, 20, 7.5) gives az -10 and el 35 (each within 0.1), and a wheel event with deltaY 500 gives dist 7.5 * exp(0.5) = 12.36 (within 0.02).",
+      "After attract(false) and play(false), with real clicks on the buttons in layout().toggles and a real input event on the slider: scrub(100) gives clock 100, airborne 134, drawn 134, flights().length 134 and scrubs 1; real clicks on toggles c1 and c3 (filterChanges 2) give airborne 64 and every flights() entry has carrier 0 or 2; a real input event setting the slider to 400 gives clock 400, scrubs 2 and airborne 69; clicks on c1 and c3 again and on long (filterChanges 5) give airborne 55 and every flights() entry has distKm at least 12000; scrub(600) gives airborne 55 (scrubs 3); clicks on c0, c2 and c3 (filterChanges 8) give airborne 9 and every entry has carrier 1; a click on long (filterChanges 9) gives airborne 26; scrub(900) gives airborne 31 (scrubs 4); a click on long again (filterChanges 10) gives airborne 12; at the end departures 0, landings 0, soundTriggers 14 (= 0 + 4 + 10), and drawn equals markers().length equals airborne after every step above.",
+      "After attract(false) (play is on), advance frame by frame: on each of the first 120 frames airborne = 129 + departures - landings, drawn equals markers().length equals airborne, and every marker present on two consecutive frames moves between 0.0045 and 0.0060 scene units; at t = 1.0 (60 frames) clock is 60, departures 16, landings 13, airborne 132; at t = 2.0 clock 120, departures 27, landings 26, airborne 130; advance(10.0) more gives clock 720, departures 158, landings 155, airborne 132, soundTriggers 15; a real keydown \" \" (Space) makes playing false and advance(1.0) leaves clock 720 and the counters unchanged; another Space makes playing true; scrub(100) gives clock 100, scrubs 1, departures 158, landings 155 (a scrub counts nothing), airborne 134, soundTriggers 16; advance(1.0) gives clock 160, departures 170, landings 169, airborne 132, soundTriggers 17; scrub(1430) then advance(0.5) gives clock 20 (the clock wrapped), departures 177, landings 175, airborne 132, scrubs 2, soundTriggers 19.",
+      "Fresh load with the demo running, advance() frame by frame to each time (frames = 60 x t), reading clock, departures, landings, airborne: t = 1.0: 0, 0, 0, 129, camera az 32.857 (within 0.01) and demo true; t = 2.2: 12, 4, 2, 131; t = 7.0: 300, 66, 63, 132 and camera az 110.0 (within 0.01); t = 8.0: 360, 80, 76, 133; t = 13.9: 714, 156, 154, 131; t = 14.2: 732, 159, 156, 70, filterChanges 2, soundTriggers 17 and every flights() entry has carrier 0 or 2; t = 19.9: 1074, 194, 202, 59; t = 20.2: 1092, 197, 206, 56, filterChanges 5, soundTriggers 25 and every flights() entry has distKm at least 12000; t = 25.9: 1434, 211, 225, 51; t = 27.0: clock 0, 211, 225, 51; at t = 28.2 (after the cut-back): clock 0, departures 211, landings 225, airborne 129, filterChanges 5, loops 1, soundTriggers 27, camera() {az 22.571 (within 0.01), el 20, dist 7.5}, selected -1. Then a real drag (pointerdown at (400, 300), pointermove to (480, 300), pointerup) at t = 29.0 gives demo false, playing true and camera az 8.857 (within 0.05); 7.9 s later (no input) clock is 474, departures 315, landings 329 and demo is still false; 0.3 s after that demo is true again, clock 0, departures 315, landings 329, loops 2, soundTriggers 37 and camera az 22.571 (within 0.01). The run has zero console errors."
+    ],
+    "path": "prompts/PL-193-sky-lanes",
+    "sha256": "defc83ecb3661e5bca25efe7de053d81b1cf6d853d4ff477ba51b9bf561c22cb",
+    "website": "https://wikiwayne.com/prompts/sky-lanes"
+  },
+  {
+    "id": "PL-194",
+    "slug": "ant-empire",
+    "title": "Ant Empire",
+    "level": "very-hard",
+    "kind": "creatures",
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Agent simulation at scale without pairwise checks, grid diffusion and evaporation, conserved counters and emergent trails.",
+    "checks": [
+      "After attract(false) at t = 0, at 1280x720: stats() has ants 2000, carrying 0, pickups 0, delivered 0, foodLeft 8000, foodRemoved 0, fieldMass 0, piles 2, taps 0, removed 0, loops 0, soundTriggers 0, view true and demo false; piles() is [{62, 25, 4000}, {135, 70, 4000}]; ants() has 2000 entries with every x in [0, 160), every y in [0, 90) and every carrying 0, the mean x between 75 and 85, the mean y between 42 and 48, and each quadrant (x < 80 or not, y < 45 or not) holding between 400 and 600 ants; layout().field is x 0, y 61.875, w 1060, h 596.25 and scale 6.625 (each within 2 px, scale within 0.01), the field height is at least 0.80 of 720, no rectangle in layout().hud overlaps the field and trailsButton is at least 56 x 56. At 390x844: layout().field is w 390, h 219.4, y 237.3 (each within 2) with its height between 0.24 and 0.28 of 844 (the accepted exception) and the hud rectangles start at or below y 694.",
+      "Exact rules, from fresh loads with attract(false) (use reset() between parts). (a) inject(80, 45, 100): fieldMass is 100; after advance(1/60) fieldMass is 99.61 (within 0.01), field(80, 45) is 79.688, field(79, 45), field(81, 45), field(80, 44) and field(80, 46) are each 4.9805 (each within 0.01), field(82, 45) and field(81, 44) are 0 (within 0.001); after a second advance(1/60) field(80, 45) is 64.494, field(81, 45) 7.9377, field(81, 44) 0.4961, field(82, 45) 0.2481 and field(80, 47) 0.2481 (each within 0.01). (b) inject(0, 0, 100): after advance(1/60) field(0, 0) is 89.649, field(1, 0) and field(0, 1) are 4.9805, field(1, 1) is 0 and fieldMass is 99.61 (within 0.01); the same with inject(159, 89, 100) gives 89.649 at (159, 89) and 4.9805 at (158, 89) and (159, 88). (c) After a reset, frame by frame for 600 frames: on every frame fieldMass after the step equals 0.9961 * (fieldMass before + carrying before) within a relative 1e-4 plus 1e-3, pickups = delivered + carrying, foodLeft + pickups + foodRemoved = 8000, the number of 1s in ants().carrying equals carrying, and ants() always has 2000 entries inside the field. (d) On each of those 600 frames, for every ant that is farther than 0.2 from every field edge both before and after the step: it moved by 0.125 (within 1e-4); an ant that was not carrying before and still is not has |change of theta| at most 0.371 (wrapped to -pi..pi); an ant that was carrying before and still is has |change of theta| at most 0.251; an ant that started carrying this step ended within 2.55 of the center of a pile; an ant that stopped carrying ended within 3.05 of the nest; no ant that is not carrying ended the step within 2.45 of the center of a pile that has food; no carrying ant ended the step within 2.95 of the nest; pickups at frame 1 is between 1 and 25.",
+      "After attract(false), free-run from a fresh load frame by frame (A pickups = 4000 - piles()[0].remaining, B pickups = 4000 - piles()[1].remaining; the conservation identities of check 2 hold on every frame). At t = 10: pickups between 140 and 480, delivered between 15 and 160, carrying between 70 and 380. At t = 20: pickups between 400 and 1,150, delivered between 200 and 700, carrying between 40 and 560, A pickups at least 0.50 of the A + B pickups. At t = 28: pickups between 550 and 2,000, delivered between 400 and 1,500, carrying between 20 and 900, fieldMass between 12,000 and 200,000, B pickups at least 30, A pickups at least 0.60 of the A + B pickups. The trail test at t = 28: take the six cells at fractions f = 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 of the way from the nest to pile A, column floor(28 + f * 34), row floor(45 - f * 20); their mean field() value is at least 8 and at least 5 times fieldMass / 14400.",
+      "After attract(false), no advance, using real clicks (pointerdown, pointerup) at the screen points from layout() (world point to screen as in LOOK; positions within 0.2 cells): a click at world (45, 70) places a pile: taps 1, piles 3, foodLeft 9500, soundTriggers 1, and piles()[2] is about {45, 70, 1500}; a second click at (45, 70) removes it: removed 1, foodRemoved 1500, piles 2, foodLeft 8000, taps 1, soundTriggers 2; a click at pile A's center (62, 25) removes A: removed 2, foodRemoved 5500, piles 1, foodLeft 4000, soundTriggers 3; a click at (28, 45) (inside 6 cells of the nest) and one in the HUD strip do nothing; clicks at (100, 45) and (100, 60) place piles (taps 3, soundTriggers 5, piles 3, foodLeft 7000) and a click at (120, 30) does nothing (taps 3); a real keydown \"p\" makes stats().view false and again true. Then frame by frame for 600 frames: on every frame foodLeft + pickups + foodRemoved = 12500 (= 8000 + 1500 * 3), pickups = delivered + carrying, and soundTriggers = floor(delivered / 25) + 3 + 2; piles() never lists a pile at (62, 25).",
+      "Fresh load with the demo running, advance() frame by frame to each time (frames = 60 x t): at t = 0.2 take a snapshot of ants(); at t = 13.8: removed 0, piles 2, foodRemoved 0, pickups between 220 and 780, carrying between 100 and 600, and take fieldMass as m1 at t = 14.0 (frame 840); at t = 14.2: removed 1, piles 1, soundTriggers = floor(delivered / 25) + 1, foodRemoved between 3,450 and 3,900, foodLeft + pickups + foodRemoved = 8000 and demo true; at t = 27.0: pickups between 200 and 900, carrying at most 260, B pickups (4000 - remaining of the one pile piles() still lists, which is now B) at least 30, fieldMass between 5,000 and 80,000 and at most 0.95 * m1; at t = 28.2 (after the cut-back): loops 1, taps 0, removed 0, foodRemoved 0, piles 2, foodLeft + pickups = 8000, pickups between 1 and 40, fieldMass at most 300, and ants() equals the snapshot from t = 0.2 (every x, y and theta within 1e-6 and every carrying flag equal). Then a real click at the screen point of world (120, 20) at t = 29.0 gives taps 1, piles 3 and demo false; 7.9 s later (no input) demo is still false and taps 1; 0.3 s after that demo is true, loops 2, taps 0, piles 2, and ants() again equals the snapshot from t = 0.2 (that is, the state of loop frame 12). The run has zero console errors."
+    ],
+    "path": "prompts/PL-194-ant-empire",
+    "sha256": "7bf2236b2bd90783c06275c6100c930a155b1c5981fa1a7e595827330eb37eae",
+    "website": "https://wikiwayne.com/prompts/ant-empire"
+  },
+  {
+    "id": "PL-195",
+    "slug": "eulers-disk",
+    "title": "Euler's Disk",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Nonlinear rotational dynamics rendered readably, event-tied topple/rock counters, energy-dependent airtime.",
+    "checks": [
+      "first frame disk >=55% height, wobble nonzero",
+      "late-tilt wobble Hz >=1.8x early-tilt",
+      "topple exactly once per impact, rest tilt <2 deg, re-spin returns wobble",
+      "energy dial ordering within 25%",
+      "attract 30 s topples>=1 spinups>=2"
+    ],
+    "path": "prompts/PL-195-eulers-disk",
+    "sha256": "c05461af3b65afeb21faaa20c11931e3ebb9fb4f4e4f34ca007bc3a51d7997b4",
+    "website": null
+  },
+  {
+    "id": "PL-196",
+    "slug": "lichtenberg-grove",
+    "title": "Lichtenberg Grove",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Organic branching generation that reads as real Lichtenberg figures, voltage-dependent morphology, persistent fading glow.",
+    "checks": [
+      "first frame slab >=65% height, electrode + residual glow",
+      "strike grows >=15 branches, fork angles 10-50 deg, longest 200-900 px",
+      "HIGH >=2x LOW glowing pixels",
+      "counters only on real strikes/forks, activeGlow decays",
+      "attract 30 s strikes>=3 across >=2 voltages"
+    ],
+    "path": "prompts/PL-196-lichtenberg-grove",
+    "sha256": "83f3bd7ea5c528ee237ee511e1ab5609dad55e00de8c625b08f94a108ea623d1",
+    "website": null
+  },
+  {
+    "id": "PL-197",
+    "slug": "pendulum-wave",
+    "title": "Pendulum Wave",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Coupled oscillator detuning producing emergent wave/chaos patterns, honest swing counting.",
+    "checks": [
+      "first frame 15 pendulums + beam fill width",
+      "slowest period 14-19% longer than fastest",
+      "traveling phase gradient at 10-14 s with spreadDeg>40",
+      "swings only on real bottom-dead-center crossings",
+      "attract 30 s releases>=2 swings>=100 spreadDeg varies"
+    ],
+    "path": "prompts/PL-197-pendulum-wave",
+    "sha256": "1e5b46907d743188251afcb17df4d046ba648e1feb4022c69c652b69e35ba9d5",
+    "website": null
+  },
+  {
+    "id": "PL-198",
+    "slug": "geyser-cycle",
+    "title": "Geyser Cycle",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Cyclical natural phenomenon with measurable phase timing, particle ballistic honesty, live countdown/pool counters.",
+    "checks": [
+      "first frame cone/vent/pool >=60% height",
+      "inter-eruption intervals within 12% of period over 2 cycles",
+      "apex >=60% height, dropletsPeak>=400, droplets show up-then-down velocity",
+      "eruptions only at real apex crossings, poolLevelPct dips+recovers",
+      "attract 30 s eruptions>=1 all 5 phases seen"
+    ],
+    "path": "prompts/PL-198-geyser-cycle",
+    "sha256": "06824033ded0cbd8d7ed7f9182efc209870eb89551df654418e6dc2b746cd1fd",
+    "website": null
+  },
+  {
+    "id": "PL-199",
+    "slug": "soap-film-spectrum",
+    "title": "Soap Film Spectrum",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "WebGL2 ping-pong FBO simulation, thin-film interference approximation, measurable deformation and band detection.",
+    "checks": [
+      "first frame film >=55% height, color variance, wire visible",
+      "preset hue shifts + THIN contiguous dark band >=2% area",
+      "drag changes local thickness >15% mean, strokes +1 at end",
+      "blackBands only on real detection",
+      "attract 30 s >=3 presets + >=1 auto poke"
+    ],
+    "path": "prompts/PL-199-soap-film-spectrum",
+    "sha256": "ef9cd41ca3fb1a6999a5f47defd866a61b48977c2c6c53509757a8a3816640b5",
+    "website": null
+  },
+  {
+    "id": "PL-200",
+    "slug": "penrose-ascent",
+    "title": "Penrose Ascent",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Perpetual-motion readability without visible loops, per-foot step counters, figure spread dynamics.",
+    "checks": [
+      "first frame tower+stair >=60% height, 4 figures visible",
+      "every figure altitude strictly increases mod lap wrap, laps only at top plane",
+      "stepsClimbed only on real tread changes",
+      "figure spread >=120 deg after 30 s",
+      "attract 30 s laps>=1 steps>=150 walkers>=1"
+    ],
+    "path": "prompts/PL-200-penrose-ascent",
+    "sha256": "d304f969f9cb26c1c807e71ef158fe7ab2fdd68a0d8df37da95b13b829f10d72",
+    "website": null
+  },
+  {
+    "id": "PL-201",
+    "slug": "storm-mill",
+    "title": "Storm Mill",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Wind->sail->pump causal chain, hysteresis reefing, honest stroke/water coupling.",
+    "checks": [
+      "first frame mill/sails/trough >=60% height",
+      "sail rpm ordering + ~4 s spin-up inertia",
+      "reefing once per crossing with visible furl",
+      "pumpStrokes only at TDC crossings, particles only while rod moves",
+      "attract 30 s gusts>=1 reefings>=1 strokes>0"
+    ],
+    "path": "prompts/PL-201-storm-mill",
+    "sha256": "729782e2addc20ddbfaf4f0952d89b39819091beb5b4b3756eeb7d0fbebe95bc",
+    "website": null
+  },
+  {
+    "id": "PL-202",
+    "slug": "comet-watch",
+    "title": "Comet Watch",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Orbital mechanics readability, vector-correct tail, timed attract orbit phase.",
+    "checks": [
+      "first frame dome+comet+tail readable, brightness >=10%",
+      "perihelion angular speed >=3x aphelion, perihelionPasses once/orbit",
+      "tail within 15 deg anti-sunward, length >=1.5x aphelion",
+      "Space burst >=8 meteors in 3 s",
+      "attract 30 s perihelion>=1 meteors>=3 trackedPct>=70"
+    ],
+    "path": "prompts/PL-202-comet-watch",
+    "sha256": "f1b7b346d20937801ac65b35b319823003154fbce4743a5e27cdf6ecf66b6d92",
+    "website": null
+  },
+  {
+    "id": "PL-203",
+    "slug": "tide-mill",
+    "title": "Tide Mill",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Mechanical power transmission readability, flow->speed->throughput chain, honest revolution counting.",
+    "checks": [
+      "first frame wheel >=50% height, water flowing",
+      "stone/wheel rpm ratio within 5% at 3 flows",
+      "rpm 100% vs 20% >=4x, stops <3 s at 0%",
+      "sacksFilled once at capacity, flourPct resets, grain only while grinding",
+      "attract 30 s sacks>=1 rev>=15 flow dip+recovery"
+    ],
+    "path": "prompts/PL-203-tide-mill",
+    "sha256": "462a0db78862a7c6b8c9e593aa89333e536d49dc0b7f4c296b0b07edee6548d6",
+    "website": null
+  },
+  {
+    "id": "PL-204",
+    "slug": "domino-cascade",
+    "title": "Domino Cascade",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Ordered propagation without physics cost, section topology integrity, full cycle cascade->finale->reset.",
+    "checks": [
+      "first frame >=230 standing dominoes, course >=55% height",
+      "fall indices monotonic in course order, fallen==240 once/cascade",
+      "split-merge both branches fall, ramp Y measurably higher",
+      "finale once, gong rotates, ball lands in cup",
+      "attract 30 s full cycle, dominoesFallen returns 0"
+    ],
+    "path": "prompts/PL-204-domino-cascade",
+    "sha256": "6c1423aae989cd3fd5cf7d9037f9860af03b4deb317a18ae5863880a3ee452bb",
+    "website": null
+  }
+]
