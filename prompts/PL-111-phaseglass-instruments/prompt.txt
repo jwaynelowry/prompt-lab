@@ -1,0 +1,34 @@
+PL-111 — Phaseglass Instruments: Clinical Product Site & Sample Spectrum Explorer — Hard
+WHAT THIS TESTS: Immaculate clinical instrument typography, product storytelling restraint, and an interactive sample/spectrum explorer with consistent readouts.
+
+Build ONE self-contained product website for a fictional independent biotech instruments maker named "Phaseglass Instruments," featuring a demo benchtop fluorescence microscope line "Lumen-4." Audience: academic and startup lab managers evaluating optical instruments. This is a DESIGN-FIRST clinical product narrative with one deep interactive explorer—not a cloud LIMS, not a marketing bento template, not neon tech clichés.
+
+ART DIRECTION
+Light immaculate clinic: pure near-white (#FBFBFA), graphite (#111827), sterile blue (#2563EB), soft violet signal (#7C3AED) only for active spectrum traces. Precision sans throughout; hairline rules; generous whitespace that still feels intentional—not sparse emptiness. Type scale: display 40–52px, H2 22–28px, body 16px, figure captions 13px. Layout like an instrument brochure: measured columns, figure numbers (Fig. 01…), quiet motion. Hero: product name, one-sentence capability, primary CTA, and a detailed self-drawn SVG of the Lumen-4 with objective turret, stage, and emission path—no stock photos, no external fonts/files.
+
+SECTIONS (5–7, anchored nav + mobile menu)
+1) Nav with Phaseglass wordmark, anchors, "Open sample lab" CTA; accessible mobile menu.
+2) Hero product statement + "Demo instrument — synthetic specifications" notice.
+3) Optical path — three feature blocks (LED engine, filter cube, sCMOS pathway) with line SVGs.
+4) Sample & Spectrum Explorer — interactive tool (below).
+5) Configurator strip — three kit options (Teaching / Research / Core); selecting updates listed inclusions and a demo price from a fixed table; prices must match the table.
+6) Care & compliance accordion (3 panels) keyboard operable; no invented certifications—phrase as "Demo compliance copy."
+7) Talk to sales — demo form; "Demo—nothing sent"; no network/passwords/payments/PHI.
+
+SAMPLE & SPECTRUM EXPLORER
+Self-drawn SVG/canvas stage view with three selectable demo samples (FluoroBeads, Leaf Section, Cultured Cells—all fictional). Choosing a sample swaps the stage illustration and loads that sample's emission curve. A wavelength range (400–700 nm) brushes a vertical cursor; readout shows λ nm and relative intensity from a simple defined curve per sample (document the piecewise or Gaussian parameters in an assumptions panel). Toggle channels DAPI / FITC / TRITC (demo names) to show/hide colored traces; at least one channel must remain on. Include Capture (freezes a frame annotation "Demo capture — not saved") and Reset. Label: "Educational optical model — not a clinical diagnostic device." Cursor intensity must match the stated curve.
+
+MOTION & A11Y
+prefers-reduced-motion: instant channel switches. Focus visible on pale UI. Contrast ≥4.5:1. Targets ≥44px. Provide text summary of the active sample. Landmarks.
+
+RESPONSIVE
+No overflow at 1280×800, 768×1024, 390×844. Explorer stacks; kit selector remains ≥44px taps.
+
+BUILD CONTRACT
+ONE index.html: inline CSS/JS; CDN ok; no build; data-URI favicon; SVG/canvas only; Chrome + iPhone Safari. No real university/hospital endorsements; no medical claims.
+
+HONEST TESTING
+Build, screenshot, switch samples/channels, verify intensity vs documented curve at 2–3 wavelengths, kit price table match, form demo message, fix, retest. Independent DOM/math. Zero console errors. UNMEASURED if unrun. Chat-only: T2 audit, T3 one file. Same prompt every model.
+
+OUTPUT
+ONE complete HTML code block, then PASS/FAIL/UNMEASURED scoring checks. No snippets.

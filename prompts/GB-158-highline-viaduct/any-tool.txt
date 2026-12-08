@@ -1,0 +1,51 @@
+BUILD REQUEST - GB-158 Highline Viaduct - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as GB-158-highline-viaduct.html.
+
+===== BEGIN SPEC =====
+PL-158 — HIGHLINE VIADUCT: Rotating Voxel Canyon Railway & the Rockslide — Hard
+WHAT THIS TESTS: A train that follows a real curved track on a tall arched viaduct, signals that actually control it, and a rockslide whose debris stays put until it is cleared.
+
+Build a detailed, rotating 360° voxel diorama in Three.js of an original mountain canyon railway. It must look like a tiny working model railway from every turntable angle and look great in a single screenshot.
+
+THE DIORAMA
+A deep red-rock canyon (footprint about 70 by 50 units) with layered strata (#A4532F, #C9774A, #E0A577), a green river at the bottom and pine trees on the rims. A curved stone viaduct with at least 7 open arches (you must see sky and river through every arch) carries a single track across the canyon at about 30 units above the river. On one side the track enters a tunnel portal in the cliff; on the other it curves into a small station with a platform, a clock and a water tower. Track has rails and sleepers made of cubes.
+
+THREE MECHANISMS
+1. The Train: a cubic locomotive with a tender and 4 coaches (each a separate group) runs on the track. Every car is placed along the real track curve so its wheels sit on the rails on straight and curved sections; the cars bend around the curve like a real train. The locomotive puffs cube smoke that drifts with the wind. Speed slider 0 to 3.
+2. Signals: a two-color signal at each end of the viaduct. The train must slow and stop before a red signal and start again when it turns green. The station stop: the train stops at the platform for 6 sim-seconds while at least 6 cubic passengers walk on or off. Counters: Trips (the locomotive passes the station clock) and Passengers (a figure actually crosses the platform edge into or out of a coach).
+3. SIGNATURE EVENT, Rockslide: a button breaks a cliff section above the track near the tunnel into at least 300 rigid cubes that tumble, bounce off the slope and pile up across the track, where they stay. The nearest signal turns red on its own because rubble is on the track (detected from real rubble positions, not from the button), and the train stops before it. A small cubic work crew walks out and clears the rubble one cube at a time into a cart. The signal turns green only after the track cells are truly clear, then the train continues.
+
+DIORAMA TESTS (in ?test=1)
+- Arches: casting rays horizontally through the center of each of the 7 arches hits nothing in the viaduct.
+- On track: sampled every 0.25 sim-seconds, every car's wheel centers stay within 0.15 units of the track curve, including on curves.
+- Signal honesty: the train's nose never passes a red signal; the signal goes red only when rubble cubes overlap the track cells and green only when none do.
+- Rubble rests: after the slide, at least 300 rubble cubes are at rest with finite positions on slope, track or riverbank, none floating or vanished, until the crew moves them.
+- Trips and Passengers equal observed events.
+
+FAILURE MODES (any of these is a FAIL, plainly)
+A viaduct as one solid wall with arches painted on; a train as one rigid box that slides through curves; a train that drives through red signals or rubble; rubble that disappears; a counter that ticks on a timer.
+
+ROTATING DIORAMA RULES
+The whole diorama sits on a finished block base (sides and underside fully modeled, no hollow shells) on a slow turntable. By default the camera stays still while the diorama turns one full 360° every 40 s (±1 s) around its vertical center. A Turntable button pauses or resumes it. Mouse drag and wheel orbit and zoom; on iPhone, one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Any manual input pauses the turntable; Reset brings it back. Lighting: Day / Golden / Night buttons plus Auto; real shadows; at Night every surface stays readable (no near-black silhouettes) and warm lamps glow.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html that opens straight from a file on desktop Chrome and iPhone Safari: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls from three/addons/ is allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures and particles are equal-edge BoxGeometry cubes batched with InstancedMesh: target 15,000 to 60,000 cubes and at most 60 main-camera draw calls (renderer.info.render.calls, shadow passes excluded). HTML labels are allowed. Clamp dt to 0.05 s, DPR at most 2, pause when the tab is hidden, resize cleanly. No real people's likenesses, no logos or brand text, no copyrighted characters. Label anything simplified as simplified.
+
+HUD
+Title at top center, at least 24px, readable in any frozen frame. Collapsible controls with targets at least 44px, text at least 14px, contrast at least 4.5:1, keyboard shortcuts. At 390x844 the collapsed HUD covers at most 25% of the screen and never covers the diorama center. Every counter rises only when the viewer can see the thing happen, never on a button press or a planned target.
+
+SOUND (PROCEDURAL WEB AUDIO)
+Show a "TAP FOR SOUND" chip until audio runs. Create exactly ONE AudioContext on the first tap, click or key press, never at page load. Route everything through one master GainNode at 0.6 into a DynamicsCompressorNode. Synthesize with oscillators, filtered noise and envelopes. Sounds fire from real on-screen events, never a blind timer. Mute sets master gain to 0.
+
+HOOKS AND SELF-TEST
+Define window.__highline at module top level, ready by the first rendered frame: advance(seconds) steps the sim in fixed 1/60 s steps then renders once; setTurntable(deg) sets the diorama angle and pauses it; stats() returns {fps, drawCalls, instances, seed, turntableDeg, counters}; enableAudio(); controls.<buttonName>() for every button. Seed 158 by default, ?seed=N overrides; the same seed plus the same advance() calls gives identical instance matrices. ?test=1 runs the checks below with advance(), reading real instance matrices times mesh.matrixWorld (never comparing a counter with its own log) and shows an on-screen panel: one line per check with name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Always include: turntable period 40 s ±1 s measured from the root rotation; draw calls at most 60; all matrices finite; 0 console errors.
+
+WORK LOOP AND OUTPUT
+If you can run code: build, open ?test=1, read the panel and console, fix every FAIL, retest until all PASS. View it at 1280x720 and 390x844 at turntable angles 0, 120 and 240, mid signature event and at Night. Mark anything you did not run as UNMEASURED; never invent numbers. If you cannot run code: first write a short zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Output ONE complete HTML code block plus the checklist with PASS/FAIL/UNMEASURED. No snippets, no placeholders, no "rest of code here".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

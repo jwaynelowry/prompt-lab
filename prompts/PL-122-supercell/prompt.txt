@@ -1,0 +1,32 @@
+PL-122 — Supercell: Tornado Over Tiny Town — Three.js Hard
+WHAT THIS TESTS: volumetric-looking effects (funnel, clouds, rain), large-scale debris physics, destruction, dynamic lighting with lightning, a cinematic camera, and smooth performance with thousands of moving pieces.
+
+Build "Supercell" in Three.js (pinned r160 or newer from a CDN using an importmap), as ONE self-contained HTML file with inline CSS/JS and no outside models, textures or sounds. It must open straight from a file in desktop Chrome and iPhone Safari.
+
+THE SCENE
+- A miniature tilt-shift farm town at golden hour on a green plain: 12 or more buildings (red barns, a white church with a steeple, houses, a grain silo, a water tower), fences, wheat fields that sway in the wind, a winding road, trees, cows and hay bales. Nobody's in danger: no people, and the cows run away when the storm comes.
+- A huge dark storm cloud with a rotating wall cloud and lightning. The sky shifts from golden to green-gray as the storm builds.
+
+THE TORNADO (the star)
+- A funnel that drops slowly from the cloud, touches the ground with a dirt-cloud ring at its base, and wanders across the town on a curving path. It is built from thousands of particles or layered shader cones that spin fast at the bottom and slow at the top, with dust and debris whirling around it.
+- Anything inside its radius gets pulled in: hay bales, fence posts, trees and roof pieces are torn off, carried up in the spiral, and flung out where they tumble and land. Buildings break apart in stages (the roof first, then the walls) into real pieces from their own shape, not generic cubes. The water tower tips over. Crops get flattened along the path, leaving a visible damage trail.
+- Lightning flashes light the whole scene for an instant (with shadows), followed by thunder after a delay. Rain comes down in angled sheets, and hail bounces on the ground.
+
+CAMERA AND CONTROLS
+- An automatic cinematic camera cycles between a wide drone shot, a low ground shot looking up at the funnel, and a chase shot following debris. Drag to orbit, and pinch or scroll to zoom.
+- Buttons: Spawn Tornado (choose EF1, EF3 or EF5; bigger means wider and stronger), Calm (the storm clears into a sunset with a rainbow), Rebuild Town, and Slow-Mo.
+- A small HUD shows wind speed, buildings damaged out of the total, and pieces in the air, all counted from real events.
+
+SOUND (Web Audio only, no files): wind roar that rises with closeness to the camera, rain, thunder after each flash, wood cracks and a mute button.
+
+PERFORMANCE: 60 fps on a laptop with 2,000+ debris pieces and particles at once, 30+ fps on iPhone, using instancing. Debris must never fall through the ground.
+
+TESTING
+Expose window.__storm with the tornado's position and radius, each building's state (intact, damaged, destroyed), the debris count and fps. Add ?test=1, which runs an EF5 for 60 seconds and logs PASS/FAIL with numbers:
+- Every building the funnel's path crossed is damaged or destroyed, and no building outside its radius plus 10 m was touched.
+- Debris rose higher than 20 m and landed at least 30 m from where it started.
+- Zero debris below the ground after the storm. HUD counts match the real state.
+- Each thunder came 0.5 to 3 s after its flash.
+- Average fps and the worst 1% frame time reported. Zero console errors.
+
+If you can run code: run ?test=1, take screenshots of the touchdown, the town being hit, the debris swirl and the calm sunset at 1280x720 and 844x390, and fix and retest until everything passes. Never weaken a test, and mark anything you couldn't run as UNMEASURED. If you are chat-only: list each check with how your code meets it, then give one corrected file. Output ONLY the final complete HTML file in one code block, then the PASS/FAIL table.

@@ -1,0 +1,36 @@
+Build "GEODE": a single self-contained HTML file using Three.js that shows a dull, rough grey stone sitting on a dark velvet stand. Every 12 seconds (and on tap or click) the stone cracks in half along a jagged line, the two halves swing open like a book, and inside, glowing amethyst crystals GROW out from the hollow walls in real time, catching light and sparkling, then the halves close and a new geode (new seed, new crystal color: amethyst, citrine, or aquamarine) rolls in.
+
+LOOK:
+- Photoreal jewel look: crystals are faceted hexagonal prisms with pointed tips, built procedurally (at least 300 crystals per geode, varied sizes, pointing toward the center), using MeshPhysicalMaterial with transmission, ior about 1.55, and a visible environment reflection so they shine.
+- Outer rock is matte grey with bumps; the cut face shows a thin white agate band ring between rock and crystals.
+- Dramatic studio light: one warm key light, a cool rim light, soft shadows, plus small sparkle glints that twinkle on crystal tips.
+- The open geode fills at least 60% of the screen height.
+
+MOTION:
+- The crack line draws itself across the stone over 0.6 s with dust puffs (at least 80 particles), then the halves rotate open about 70 degrees over 1.2 s with ease-out.
+- Crystals grow from the walls inward over 4 s, small ones first, never poking through the outer rock.
+- Slow auto-orbit camera; drag or swipe to orbit, pinch or wheel to zoom.
+
+SOUND: a stone crack (filtered noise burst), a low rumble while opening, and soft glassy chimes (random pentatonic notes) as crystals finish growing.
+
+COUNTERS (stats()): geodesOpened (increments when a split finishes), crystalsGrown (number of fully grown crystals in the current geode).
+
+CHECKS for ?test=1:
+1. 300+ crystals per geode, all inside the shell (none poke out of the outer rock).
+2. The crack line and the split halves match (the halves part exactly along the drawn crack).
+3. Crystals visibly refract and reflect (transmission on, env map present).
+4. Tap triggers a split; a new geode has a different crystal color.
+5. 60 fps on desktop, 0 console errors.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose window.__APP.enableAudio() that does the same.
+- Expose window.__APP with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or a no-op for 2D), advance(seconds) that steps the simulation exactly that much for still captures, and stats() returning {fps, ...the counters named below}.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.

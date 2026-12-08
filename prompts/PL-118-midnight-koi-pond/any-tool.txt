@@ -1,0 +1,25 @@
+BUILD REQUEST - PL-118 Midnight Koi Pond - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-118-midnight-koi-pond.html.
+
+===== BEGIN SPEC =====
+PL-118 — Midnight Koi Pond — Medium
+WHAT THIS TESTS: water shading, smooth schooling motion, touch interaction and a polished look, all in a small amount of code.
+
+Build "Midnight Koi Pond" as ONE self-contained HTML file (inline CSS/JS; if you use a library like Three.js, load a pinned version from a CDN). It must open straight from a file in desktop Chrome and iPhone Safari.
+
+- A full-screen top-down view of a dark pond at night, lit by moonlight and 5 floating paper lanterns that glow warm orange and slowly drift and bob.
+- 12 koi (orange, white, black-and-gold patterns) swim with smooth, bendy bodies: the tail swings, the body curves into turns, they gently avoid each other, and they never leave the pond or cross the edges.
+- The water surface has gentle animated ripples and soft caustic light patterns on the pond floor, plus lily pads that rock when a fish swims under them.
+- Tap or click the water: an expanding ring ripple spreads out and nearby koi turn and swim to it within 1 second, as if being fed. Food pellets appear and get eaten one by one.
+- Fireflies drift above the pond, and their glow reflects on the water.
+- Web Audio only (no files): soft water ambience, plus a small plip on each tap, starting after the first tap, with a mute button.
+- Keep a steady 60 fps on a laptop and smooth playback on iPhone. No console errors.
+
+If you can run code: open it, tap 5 times, take a screenshot, and fix anything that is broken (fish stuck, out of bounds, no ripple, choppy). Then report PASS/FAIL for each bullet; mark anything you couldn't test as UNMEASURED. Output ONLY the final complete HTML file in one code block, then the short PASS/FAIL list.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

@@ -1,0 +1,50 @@
+BUILD REQUEST - PL-140 Brass Orrery - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-140-brass-orrery.html.
+
+===== BEGIN SPEC =====
+Build "BRASS ORRERY" (hook object: window.__orrery): a photoreal brass-and-walnut desk orrery of the Sun and eight planets, sitting under a warm gallery lamp, with real relative orbital periods, a time-scale slider, and click-to-focus.
+
+LOOK:
+- Style: photoreal PBR museum piece. A turned walnut base with a brass plaque, polished brass armature and thin orbit rings, a glowing warm Sun, and soft contact shadows on a dark felt tabletop. Saturn has a visibly tilted ring that does not cut through its globe; Jupiter has two soft bands; Earth has a small Moon that orbits Earth, not the Sun.
+- Radii are compressed so the whole model is readable (Neptune still farthest, Mercury closest) and the orrery fills at least 60% of the screen height in the first frame.
+- Slow auto-orbit of the camera at start; drag or swipe to orbit, pinch or wheel to zoom.
+
+MOTION:
+- Orbital periods use real ratios, even if distances are compressed: Mercury ~0.24 Earth years, Venus ~0.62, Earth 1, Mars ~1.88, Jupiter ~11.9, Saturn ~29.5, Uranus ~84, Neptune ~165. Mercury must clearly lap Earth, and Earth must clearly lap Neptune.
+- A time-scale slider from 0 (frozen) through 1 day/sec up to about 1 year/sec. Changing the slider changes orbital speed immediately.
+- Click or tap a planet (or the Sun) to focus and follow it; a small readable label shows the name and period. A "SHOW ALL" control returns to the full model. setCameraOrbit still works from the focused view.
+
+SOUND: a soft clockwork tick whose rate follows the time-scale, a short brass chime when a planet is focused, and a low whoosh when the slider moves.
+
+COUNTERS (stats()): focusedPlanet (name or "all"), timeScale, earthYears (Earth revolutions actually completed), fps.
+
+CHECKS for ?test=1:
+1. All eight planets are visible; Mercury orbits clearly faster than Earth, Earth faster than Jupiter, Jupiter faster than Neptune, in roughly the period ratios above.
+2. The time-scale slider changes orbital speed; at 0 the orrery is frozen; advance(seconds) moves the model by the current scale.
+3. Click or tap a planet focuses the camera on it and shows a readable name label; SHOW ALL returns to the full model.
+4. Saturn's ring is tilted and does not intersect the globe; Earth's Moon orbits Earth, not the Sun.
+5. 60 fps on desktop, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: planets all orbit at the same speed, or Mercury slower than Neptune; black or empty first frame; planets clipping through the Sun or each other; Saturn's ring cutting through its globe; the Moon orbiting the Sun; the year counter ticking on a wall-clock timer instead of completed Earth orbits; labels covering the model.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

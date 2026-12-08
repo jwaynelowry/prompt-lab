@@ -1,0 +1,64 @@
+BUILD REQUEST - PL-123 Liftoff - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-123-liftoff.html.
+
+===== BEGIN SPEC =====
+Write ONE complete runnable HTML document. Output ONLY the HTML starting with <!DOCTYPE html>. No markdown fences. No commentary.
+
+Single-file Three.js VOXEL scene: LIFTOFF — a giant original rocket launches from a seaside pad at golden hour, and the whole coast shakes.
+
+HERO — voxel rocket (must read as a rocket, not a white stick):
+- Tall white voxel rocket with a black interstage band, 4 grey fins, a pointed nose cone, and an orange voxel flag stripe. Original design: NO real agency or company names, logos, flags or lettering.
+- Steel lattice launch tower beside it with 2 swing arms that pull away at T-5.
+- Pad on a concrete apron, flame trench, water tower, palm-tree voxels, a beach and ocean on one side, a road with tiny voxel spectator cars far back.
+
+THE SHOW (loops every 40 s, autoplays):
+- Big countdown text "T-10 … T-0" top-center, one number per real second.
+- T-3: white steam clouds puff out of the flame trench (instanced voxel puffs that grow and fade).
+- T-0: engine glow turns on — bright yellow-white core + orange flame of stacked emissive voxel cubes that flicker every frame, a point light under the rocket that lights the pad and smoke orange.
+- The rocket rises slowly at first, then speeds up (ease-in, real acceleration). A thick column of grey-white smoke voxels (at least 2,000 instanced cubes) billows outward along the ground and climbs behind it.
+- Camera shake for 4 s after ignition, then the rocket arcs out over the ocean, leaving a glowing trail, and shrinks into a dot in the orange sky.
+- After 30 s the pad resets (smoke fades, a new rocket rolls out) and the countdown repeats.
+- Golden-hour sky: scene.background warm gradient (orange at horizon to deep blue up top), low sun, long shadows, light fog. Ocean is a flat plane with vertex waves (no Water.js).
+
+SOUND: wind and gentle surf before launch; a short beep each countdown second; a deep rumbling roar at T-0 (low-pass filtered brown noise + a 40 Hz sine) that swells, then fades as the rocket climbs; crackle bursts (high-passed noise pops) during the first 6 s.
+
+INPUT: SPACE or a "LAUNCH NOW" button skips straight to T-3. Keys 1/2/3 switch camera: 1 = pad close-up, 2 = beach crowd view, 3 = chase cam following the rocket.
+
+TECH:
+- Three.js r160 via jsdelivr importmap exactly:
+  "three" → https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+  "three/addons/" → https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/
+- import * as THREE from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+- Full viewport. Canvas id="c". InstancedMesh for repeated voxels. Shadows on the sun light. OrbitControls targeting the hero, slow auto-rotate, works with touch on iPhone. Animation autoplays. Always render. Target > 16000 bytes.
+- No eval. No module.exports. No Node. No other CDNs. No image files. No audio files. No remote <img>.
+
+SOUND (required — earlier builds came back silent, this is scored):
+- All sound is made live with the Web Audio API (oscillators, filtered noise buffers, gain envelopes). No audio files.
+- Browsers block autoplay, so: show a small chip "🔊 TAP FOR SOUND" at bottom-left. On the first pointerdown, touchstart or keydown anywhere, create/resume ONE AudioContext and start the soundscape, then change the chip to "🔊 ON" (tap again toggles mute).
+- Also expose window.__launch.enableAudio() that does the same thing without a click, so a recorder can turn sound on.
+- A master GainNode at 0.6 with a DynamicsCompressor before the speakers, so nothing clips.
+
+Do not paint a model-name overlay, lab credit, or HUD title. Minimal chrome only.
+Capture hooks (plain objects — NEVER assign window.__scene = the Three.Scene):
+window.__camera = camera;
+window.__forceRender = () => renderer.render(scene, camera);
+Assign the capture object at top level while the script first evaluates, not inside a click handler or start(). setCameraOrbit must exist before any user input. When captureMode is true, the rAF loop must not double-advance sim.
+The visible reply must be the HTML document. Do not plan, do not say you will write a file, do not use tools.
+window.__launch = {
+  captureMode: false,
+  start() {}, launchNow() {}, enableAudio() {},
+  setCameraOrbit(a, r = 60, h = 20) {
+    camera.position.set(Math.cos(a) * r, h, Math.sin(a) * r);
+    camera.lookAt(0, 18, 0); if (controls) controls.update(); renderer.render(scene, camera);
+  },
+  pilotStep(dtSeconds) {},
+  stats() { return { t: 0, phase: 'countdown', altitude: 0, smokeCount: 0, audio: false, ready: true }; }
+};
+window.__lego = window.__launch; window.__scene = window.__launch;
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

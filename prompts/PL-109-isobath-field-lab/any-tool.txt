@@ -1,0 +1,45 @@
+BUILD REQUEST - PL-109 Isobath Field Lab - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-109-isobath-field-lab.html.
+
+===== BEGIN SPEC =====
+PL-109 — Isobath Field Lab: Marine Expedition Site & Depth Transect — Hard
+WHAT THIS TESTS: Ocean field-journal visual system, chart-like SVG depth transect interaction, and coherent layered storytelling across breakpoints.
+
+Build ONE self-contained website for a fictional independent marine science program named "Isobath Field Lab." Audience: donors, educators, and curious ocean readers—not a lab LIMS login. This is a DESIGN-FIRST expedition journal site with an interactive depth transect—not a data dashboard clone, not a dark SaaS shell, not a purple bento hero.
+
+ART DIRECTION
+Light coastal journal: cream paper (#F4F0E6), deep navy ink (#0B1F33), sea teal (#0F766E), coral marker (#E11D48) for active depth. Pair a sturdy serif for article titles with a soft sans for UI. Type scale: display 44–60px, H2 26–34px, body 17px, chart labels 12–13px. Layout evokes a captain's log and nautical chart: deckled section rules, compass rose motif, handwritten-feeling captions (still a real web font stack or system serif—no external font files). Hero is rich: expedition title, short log excerpt, and a self-drawn SVG coastal cross-section with vessel, cable, and CTD rosette—no empty mega-gap, no stock photography.
+
+SECTIONS (5–7, anchored nav + mobile menu)
+1) Nav with Isobath wordmark, anchors, "Explore transect" CTA; mobile menu focus-trapped, Escape closes.
+2) Hero log entry with date line labeled "Demo expedition narrative — synthetic."
+3) Mission pillars — three illustrated cards (mapping, biodiversity, public education) with SVG icons.
+4) Depth Transect Explorer — interactive tool (below).
+5) Specimen notes — filterable list of 6 fictional organisms by zone (Epipelagic / Mesopelagic / Bathyal); filters update visible cards; empty filter state explains "No specimens in this zone."
+6) FAQ accordion (3 items) keyboard accessible.
+7) Write to the lab — demo contact; "Demo—nothing sent" on submit; no network/passwords/payments.
+
+DEPTH TRANSECT EXPLORER
+Wide self-drawn SVG/canvas cross-section from 0–4000 m with light attenuation shading and ≥4 labeled depth zones. A vertical range/slider (or draggable probe) moves a CTD icon; readout shows depth (m), pressure (dbar ≈ depth), and temperature from this explicitly synthetic demo curve T = 24 − 0.006×depth_m (clamped ≥2°C). Moving the probe updates a side panel with zone name + one educational sentence. Toggle "Night stations" dims surface and reveals bioluminescent dots only below 200 m. Reset returns probe to 0 m. Label: "Stylized educational model — not a forecast or survey product." Values must match the formula when checked.
+
+MOTION & A11Y
+Honor reduced motion. Focus visible. Contrast ≥4.5:1 on cream. Targets ≥44px. Body ≥16px. Landmarks present. Chart has a text alternative summarizing zones.
+
+RESPONSIVE
+No overflow at 1280×800, 768×1024, 390×844. Transect reflows; slider remains usable with thumb ≥44px.
+
+BUILD CONTRACT
+ONE index.html: inline CSS/JS; CDN ok; no build; data-URI favicon; self-drawn visuals; Chrome + iPhone Safari. Synthetic science copy only; invent no real university/government affiliations.
+
+HONEST TESTING
+Build, screenshot, keyboard/slider, verify temperature arithmetic from depth, filter empty state, fix, retest. Independent DOM/math checks. Zero console errors. UNMEASURED if unrun. Chat-only: T2 audit, T3 one file. Same prompt every model.
+
+OUTPUT
+ONE complete HTML code block, then PASS/FAIL/UNMEASURED scoring checks. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

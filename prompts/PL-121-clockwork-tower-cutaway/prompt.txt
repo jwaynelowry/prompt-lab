@@ -1,0 +1,31 @@
+PL-121 — Clockwork Tower Cutaway — Hard
+WHAT THIS TESTS: exact gear math (meshing teeth and correct ratios), mechanical timing, a lot of coordinated animation, detailed vector drawing, and following many precise requirements at once.
+
+Build "Clockwork Tower Cutaway" as ONE self-contained HTML file (inline CSS/JS; SVG, canvas or WebGL; any library from a pinned CDN). It must open straight from a file in desktop Chrome and iPhone Safari.
+
+THE LOOK
+- A tall stone clock tower sliced open like a museum cutaway against a dusk sky with drifting clouds and birds circling. The outer clock face, with Roman numerals and ornate hands, is on the right; the inside is fully visible.
+- Inside are at least 30 brass and copper gears of different sizes, each with real teeth, spokes and a rivet in the middle, plus a swinging pendulum, an anchor escapement, a weight on a chain that slowly drops, and a big bell at the top. Warm lantern light, metallic shading and soft shadows.
+
+THE MECHANICS (most models fail here)
+- Gears that touch must MESH: teeth interlock and never overlap or slip. Each gear's speed is set by the tooth ratio (gear B's speed = gear A's speed x teethA / teethB) and touching gears turn in opposite directions.
+- The pendulum swings at a steady beat, and the escapement ticks forward one tooth per swing; everything downstream moves only on those ticks, in tiny steps.
+- The gear train actually drives the clock hands: the minute hand makes one turn per real 60 minutes of clock time, and the hour hand moves exactly 1/12 as fast.
+- On every hour: tiny wind-up figures (an original knight and a dragon, no famous characters) roll out on a track and strike the bell that many times, with a ripple effect.
+
+CONTROLS
+- A speed slider (1x, 60x, 600x and 3600x). At high speeds, the fast gears show motion blur but stay meshed.
+- Click a gear: it highlights its chain of linked gears and shows its tooth count and its turns per hour.
+- An X-ray toggle that fades the stone and shows the gear train outlines only.
+
+SOUND (Web Audio only, no files): tick-tock tied to the escapement, gear clicks, a deep bell strike, and a mute button.
+
+TESTING
+Expose window.__clock with each gear's tooth count, angle and neighbors, the clock time, and the bell count. Add ?test=1, which runs 3 clock hours at 3600x and logs PASS/FAIL with numbers:
+- Every touching pair has a speed ratio within 1% of the tooth ratio and turns in opposite directions.
+- No teeth overlap in any frame (the max overlap is reported in pixels).
+- The minute hand turned exactly 3 full times and the hour hand turned exactly 90°.
+- The bell struck the correct number of times each hour (for example 1, 2, 3).
+- Average fps reported. Zero console errors.
+
+If you can run code: run ?test=1, screenshot at 1x and at 3600x, and fix and retest until everything passes. Never weaken a test, and mark anything you couldn't run as UNMEASURED. If you are chat-only: list each check with how your code meets it, then give one corrected file. Output ONLY the final complete HTML file in one code block, then the PASS/FAIL table.

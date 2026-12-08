@@ -1,0 +1,53 @@
+Build "STORM IN A TEACUP" (hook object: window.__teacup): a playable 60-second top-down arcade game drawn on an HTML canvas (Canvas 2D only: no Three.js, no physics library, no image or audio files). You paddle a walnut-shell boat around the tea in a giant porcelain cup, scooping up dissolving sugar cubes before the brew timer hits zero, while a silver spoon stirs a real vortex.
+
+LOOK:
+- Style: willow-pattern porcelain still life. A wide white teacup with a gold rim at least 6 px thick, cobalt-blue (#1A4B8C) vine-and-bird pattern painted on the outside wall and a paler echo of that pattern on the inner wall. The cup sits on a warm oak table in afternoon window light. Soft steam curls off the tea. No brands, no logos, no real people, no copyrighted characters.
+- First frame: the cup's outer rim is an ellipse whose shorter axis fills at least 70% of the shorter screen side. The boat, the spoon, and at least 8 sugar cubes are already in the tea. No black screen, no loading wait, no tiny cup in the corner.
+- The boat is a brown walnut shell at least 28 px long and 16 px wide (or at least 6% of the cup's inner diameter), with a folded-paper white sail. It casts a soft shadow on the tea.
+- HUD lives outside the tea oval, never covering the cup's center: SUGAR n/8, BREW 60.0, CAPSIZES 0, in a high-contrast font at least 18 px tall, readable in a frozen frame.
+
+PLAY:
+- Goal: collect 8 sugar cubes before the 60.0 s brew timer reaches 0. Win screen: "BREWED" plus the final SUGAR count. Lose screen: "SPILLED" if you capsize 3 times, or "COLD" if time runs out with SUGAR under 8. Either end screen has a TAP / SPACE to restart that resets the seeded layout.
+- Current: the tea is a real vortex around the cup center. With the player's hands off, after 2.0 s of stirring the boat must visibly orbit the center at mid-radius with an angular speed of at least 30 degrees per second, and also drift slowly inward. Paddling adds acceleration in the input direction; water drag bleeds that speed. The current is never a fake spin of the background while the boat stays put.
+- Spoon: a silver teaspoon whose bowl is at least 18% of the inner cup diameter, handle toward the rim. It rotates clockwise around the cup center once every 2.5 s (24 rpm) and drives the vortex. If the boat's hull overlaps the spoon bowl by more than 4 px, that is a real hit: the boat flips for 0.8 s, CAPSIZES goes up by 1, a splash burst plays, and the boat respawns at the inner rim with no extra sugar awarded for that hit. The spoon must never pass through the boat with no effect.
+- Rim: the boat's center must never leave the inner tea ellipse. On contact it slides along the rim; it never tunnels through the porcelain or flies out of the cup.
+- Sugar: exactly 8 cubes start in the tea, each a white cube 14–18 px on a side with a soft blue-gray shadow. A cube left untouched shrinks smoothly to 0 px in 8.0 ± 0.5 s and then vanishes. When it vanishes uncollected, that event does not add SUGAR. A new cube immediately spawns at a free seeded spot so 8 visible-or-dissolving cubes are always in play until the game ends. SUGAR goes up by exactly 1 only when the boat hull overlaps a cube that is still larger than 2 px; that cube pops with a sparkle and a "+1". The on-screen SUGAR number must match the number of those visible pickups.
+- Tea color: the liquid darkens continuously with the timer, from #E8C97A at 60.0 s to #5C2E0A at 0.0 s. At 30.0 s it must be visually between those two colors, not still pale and not already black. The BREW readout shows remaining seconds to one decimal place and stays in sync with the color (within 0.2 s).
+- Controls, all required: desktop arrow keys and WASD paddle; mouse hold-and-drag or pointer-steer also paddles toward the pointer. On touch, a virtual paddle stick (or drag-to-steer) at least 56 px across sits in the lower-left, never covering the cup center, and dragging on the tea also steers. Space or a TAP on a "PADDLE" control gives a short burst. Any of these must work on the first try.
+- ATTRACT MODE (on load, and after 5 s with no input): a demo paddle steers the boat around the spoon and keeps the boat moving, so a 20 s recording looks alive with no hands. Any key, click or tap takes over instantly and does not add a fake CAPSIZE.
+- Restart from an end screen uses the same seed so layout 1 is identical every run.
+
+SOUND: all sound is made in code with Web Audio (no audio files). A soft slosh loops with the current; a metallic clink on each spoon hit; a bright sugar "plink" on each pickup; a steam hiss; a short win chime on BREWED; a muted wobble on SPILLED or COLD. Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook.
+
+COUNTERS (stats()): sugar, capsizes, spoonHits, cubesSpawned, cubesDissolved, cubesLeft, brewSeconds, wins, losses, fps, seed.
+- sugar counts each visible pickup; capsizes counts each flip after a real spoon overlap; spoonHits equals capsizes; cubesDissolved counts cubes that reached 0 px uncollected; brewSeconds is the remaining time; wins / losses count completed end screens. No fake numbers.
+
+CHECKS for ?test=1:
+1. First frame: the cup's shorter rim axis fills at least 70% of the shorter screen side; the boat, the spoon, and 8 sugar cubes are already in the tea; HUD labels are readable and do not cover the cup center.
+2. With no player input, after 2.0 s the boat orbits the cup center at least 30 deg/s at mid-radius and also drifts inward; the tea, not a spinning background plate, is what carries it.
+3. A spoon overlap of more than 4 px flips the boat, adds exactly 1 to CAPSIZES, and the boat never leaves the inner tea ellipse or tunnels through the rim.
+4. SUGAR increases by 1 only on a real overlap with a cube larger than 2 px; an untouched cube shrinks to 0 in 8.0 ± 0.5 s and does not add SUGAR; BREW and the tea color stay in sync from #E8C97A to #5C2E0A.
+5. Attract mode runs without input; keyboard, mouse and touch all steer; 60 fps on desktop; 0 console errors; win/lose screens match the real SUGAR and CAPSIZES.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target). Prefer simple, correct code over extra features. All art is drawn in code (paths, gradients, simple shapes). No external sprites, font files, or images.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained index.html file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN (none are required). If the tool produces multiple files, combine them into one index.html for download.
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame.
+- Expose window.__teacup with: setCameraOrbit(azimuthDeg, elevationDeg, distance) mapping to a 2D camera (azimuth pans, elevation pans vertically, distance zooms, 1 = whole table), advance(seconds) that steps the simulation in fixed 1/60 s steps for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 168 so every run is the same.
+- Every on-screen counter must count a real event you can see happen.
+- No text overlapping the tea's center; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID:
+- A boat that flies out of the cup or clips through the porcelain rim.
+- A "vortex" that is only a spinning background while the boat sits still.
+- A spoon that passes through the boat with no capsize.
+- A SUGAR counter that ticks up without the boat touching a still-visible cube, or cubes that never shrink.
+- A BREW timer that does not match the tea's darkness.
+- A first frame of an empty cup, a tiny cup, or cubes raining in from above.
+- A test panel that marks PASS from its own counters without measuring positions.
+
+WORK LOOP AND OUTPUT:
+Add a ?test=1 mode that shows an on-screen checklist panel, one line per check above plus "0 console errors", each with the measured value, the threshold, and PASS/FAIL/UNMEASURED. Also log the same to console.info and window.__testResults. Never invent numbers. If you can run the file: build, open ?test=1, read the panel and console, fix every FAIL, retest, and repeat until every line PASSes with 0 console errors. Drive the sim with advance() and the hook; do not grade a counter by comparing it with its own log. If you cannot run code (chat-only): first write a short zero-code checklist audit of your plan, then ONE complete corrected file, and mark every result UNMEASURED. Output ONE complete HTML file (or one complete HTML code block) plus the checklist with PASS/FAIL/UNMEASURED. No snippets, no placeholders, no "rest of code here".

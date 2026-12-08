@@ -1,0 +1,15 @@
+PL-120 — Neon Sign Smash Shop — Medium
+WHAT THIS TESTS: glow and bloom effects, turning typed text into tube geometry, a believable flicker and buzz, shatter physics, and a polished interface.
+
+Build "Neon Sign Smash Shop" as ONE self-contained HTML file (inline CSS/JS, canvas or WebGL, any library from a pinned CDN). It must open straight from a file in desktop Chrome and iPhone Safari.
+
+- The scene is a dark brick wall at night with wet pavement below that reflects everything.
+- A text box (max 16 characters) and color swatches (pink, cyan, lime, orange, purple, white). Typing a word builds it as a glowing NEON TUBE sign in cursive tube lettering: rounded tubes with a bright white core, a colored glow that bleeds onto the bricks, small metal mounting brackets, and a thin black wire running down to a buzzing transformer box.
+- Each letter powers on one by one with a flicker and a sputter (about 0.15 s per letter). After that, one random letter occasionally flickers out and back on.
+- An ON/OFF switch: off shows dim gray glass tubes with no glow.
+- The SMASH button (or tapping a letter) throws a brick at the sign: the hit letter shatters into 20+ glass pieces that tumble, bounce on the pavement and slide; sparks shoot from the wire; that letter goes dark while the rest keep glowing. A Rebuild button brings everything back.
+- The reflection on the wet ground must match the sign's current letters and colors (dark letters stay dark in the reflection).
+- Web Audio only: a hum that rises as letters turn on, an electric crackle, a glass break, a spark zap, and a mute button.
+- The sign stays readable in a frozen screenshot. Smooth on iPhone. No console errors.
+
+If you can run code: type "OPEN LATE", screenshot it, smash 2 letters, screenshot again, and fix anything broken (missing glow, wrong reflection, pieces falling through the ground). Output ONLY the final complete HTML file in one code block, then a PASS/FAIL list (anything untested marked UNMEASURED).

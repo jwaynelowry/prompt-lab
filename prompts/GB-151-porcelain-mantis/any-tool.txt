@@ -1,0 +1,81 @@
+BUILD REQUEST - GB-151 Porcelain Mantis - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as GB-151-porcelain-mantis.html.
+
+===== BEGIN SPEC =====
+PL-151 — PORCELAIN MANTIS: 3D IK Hunter & Live Exploded Teardown
+Hook object: window.__mantis
+
+Build an interactive 3D studio showcase of an original biomechanical praying mantis ("Vespera M-4", made of ivory porcelain, brushed brass, and emerald enamel) on a specimen turntable, with real inverse-kinematics (IK) legs, live firefly hunting, unfolding wings, and a smooth exploded teardown view.
+
+LOOK
+- Style: museum-grade studio PBR (clearcoat ivory porcelain `#F4F0E6` shell plates, brushed brass `#C8A253` joints and internal gears, dark graphite `#262A30` hydraulic struts, translucent emerald `#1FB87A` wing membranes and eye rings) on a warm light studio backdrop (`#E8E4DC`) with soft shadows and subtle studio environment reflections (RoomEnvironment or procedural PMREM).
+- Floor: circular brushed-slate specimen turntable (radius 4.5) with crisp concentric brass measurement rings, degree ticks every 15°, and a soft contact shadow directly under the mantis.
+- Mantis anatomy (all geometry generated in code, at least 45 separate movable parts):
+  - Triangular head with 2 faceted compound eyes (emerald rim + dark glossy dome), 2 articulated antennae, and mandibles.
+  - Elongated thorax built from 6 hinged porcelain carapace plates hiding a visible rotating brass gear train inside.
+  - 2 hinged emerald-trimmed wing covers (elytra) and 2 veined translucent wings tucked cleanly underneath.
+  - Segmented abdomen (6 overlapping plates) with an exposed amber core cylinder inside.
+  - 4 rear/mid walking legs (coxa, femur, tibia, claw foot) rigged with real 2-bone IK (knees pointing up and outward).
+  - 2 front raptorial strike forelegs (coxa, spiked femur, folding tibia blade) held in a classic praying stance.
+- First frame (t = 0): crisp 3/4 hero angle with the mantis filling at least 55% of the screen height, all 4 walking feet planted flat on the turntable (y = 0), head turned slightly toward a small glowing amber mechanical firefly hovering 2.2 units in front of it, zero black screen, zero loading wait.
+
+MOTION / PLAY
+- Real 2-bone IK walking & crouching: all 4 walking feet stay planted at exact world positions on the turntable (y = 0) during stance with zero foot sliding; when taking a step, opposite diagonal legs lift in a smooth 0.35-unit arc and touch down cleanly.
+- Head & eye tracking: the head and antennae smoothly track the user's pointer in 3D space (or the hovering firefly during auto mode), clamped to realistic neck angles (±50° yaw, ±25° pitch).
+- Firefly hunt & strike: clicking/tapping the firefly or pressing STRIKE (Space) makes the mantis lean forward on its IK legs and snap both raptorial forelegs shut in 0.14 s toward the firefly's position. A catch counts ONLY when the closed foreleg tips are within 0.35 units of the firefly; on a catch, the firefly flashes, pauses briefly, then respawns at a new orbit point.
+- Unfolding wings: WINGS button (W) swings the wing covers up 55° and outward 30°, then unfolds the translucent wings with a high-frequency buzz vibration without clipping the covers or abdomen.
+- Live Exploded Teardown: EXPLODE slider (0%–100%) and button (E) smoothly translate 40+ parts outward along clean radial vectors (head cap, eyes, thorax carapace plates exposing the spinning brass gears, wing covers, abdomen shells, leg armor) while keeping the mantis framed in view. Returning to 0% reassembles every part to its exact original transform with zero drift.
+- Callout labels: LABELS button (L) shows 6 crisp callouts (Compound Optics, Brass Gear Train, Raptorial Foreleg, IK Knee Joint, Wing Covers, Core Cell) anchored to 3D parts and aligned cleanly along the left/right edges on light pill badges so they never overlap each other or the mantis.
+- Deterministic 30 s attract mode (AUTO, on by default): 0–5 s hero head-track → 5–10 s diagonal IK walk steps & crouch → 10–14 s firefly strike & catch → 14–19 s wings unfold & buzz → 19–26 s smooth 0→100% exploded teardown on rotating turntable → 26–30 s smooth reassembly. Any manual click, drag, or button pauses AUTO; double-clicking the canvas resumes AUTO.
+- Camera: OrbitControls (mouse drag + pinch/touch zoom) plus compact minimal HUD (buttons: AUTO, STRIKE, WINGS, EXPLODE, LABELS, plus the 0–100% explode slider and a clean telemetry bar).
+
+SOUND
+- All sound synthesized in code with Web Audio (no audio files):
+  - Soft servo whirr pitched by head/leg movement speed.
+  - Crisp metallic double-snap on raptorial strike, plus a warm harmonic bell chime on a real firefly catch.
+  - Gentle papery wing-buzz hum while wings are unfolded.
+  - Subtle mechanical ratchet clicks as the explode slider moves across every 10% step.
+
+COUNTERS
+- `stats()` returns `{ fps, parts, steps, strikes, catches, explodePct, wingsOpen }`.
+- Every counter reflects real visible events: `parts` = actual movable mesh count (>=45), `steps` = real foot liftoff/touchdown cycles, `strikes` = real foreleg snaps, `catches` = real proximity hits within 0.35 units, `explodePct` = current teardown percentage (0–100), `wingsOpen` = boolean. No fake or timer-incremented counters.
+
+CHECKS for ?test=1
+When `?test=1` is in the URL, show a compact corner pass/fail checklist updating live for these 5 checks:
+1. Hero first frame: mantis >=50% viewport height, >=45 movable parts, 0 console errors.
+2. IK feet planted: all 4 walking feet stay on y = 0 during stance (no floating or sinking >0.05 units).
+3. Strike & catch: STRIKE snaps forelegs and increments `strikes`; `catches` increments only on real contact.
+4. Wings & explode: WINGS opens covers + wings cleanly; EXPLODE 100% separates carapace to reveal spinning brass gears and 0% reassembles exactly.
+5. Smooth & interactive: >=50 fps, OrbitControls + touch work, deterministic 30 s attract loop runs with seed 360.
+
+KEEP IT SHORT
+Keep the single HTML file clean, modular, and under ~1,500 lines so it completes cleanly in one pass.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Walking feet floating above or sinking below the turntable, or sliding sideways while planted.
+- Exploded parts drifting off-screen or failing to return to exact original positions at 0%.
+- Raptorial forelegs clipping straight through the thorax or head during a strike.
+- Wing covers intersecting the unfolded wings or abdomen.
+- Fake counters that tick on a timer instead of real foot steps or real firefly catches.
+- Overly dark/black studio lighting where the porcelain and brass lose contrast, or a tiny mantis taking up <30% of the viewport.
+- Missing import map, runtime console errors, or HUD/labels overlapping the mantis.
+
+SELF-TEST LOOP
+Build the complete HTML file, then verify it against every item in CHECKS and FAILURE MODES TO AVOID (if you have browser/code tools, run the file, check for zero console errors, and inspect screenshots at t=0, strike, wings open, and 100% exploded; fix any issue and retest until all 5 checks pass). If you are a chat-only model without code execution, audit your code carefully against every check before outputting one clean, final HTML file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

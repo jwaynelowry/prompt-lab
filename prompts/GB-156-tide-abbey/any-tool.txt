@@ -1,0 +1,51 @@
+BUILD REQUEST - GB-156 Tide Abbey - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as GB-156-tide-abbey.html.
+
+===== BEGIN SPEC =====
+PL-156 — TIDE ABBEY: Rotating Voxel Mont-Saint-Michel & the Racing Tide — Hard
+WHAT THIS TESTS: Recognizable landmark massing in cubes, a tide that really floods terrain cell by cell, and walkers that must react to the water on time.
+
+Build a detailed, rotating 360° voxel diorama in Three.js of a Mont-Saint-Michel-inspired tidal island. It must be recognizable from every turntable angle and look great in a single screenshot.
+
+THE LANDMARK
+A rocky granite cone island (footprint about 60 by 50 units) rising out of wide flat sand flats. Ring of ramparts with round towers at the base. A tight village of steep-roofed houses spiraling up the slope along one winding street. At the top, a large abbey church with a long nave, a tall pointed spire (total height about 70 units from sand to spire tip) and a small gold-colored cube statue-free finial (no figure of a person). Granite #8C8579, slate roofs #4A5560, sand #D9C9A3, sea #3E7C91. A raised causeway (about 4 units wide) runs from the island gate to a mainland strip at one edge of the base.
+
+THREE MECHANISMS
+1. The Tide: a tide clock cycles low to high and back every 60 sim-seconds (Tide button jumps to the next high tide). Water is a grid of cube columns whose height follows the tide, and it floods the sand flats from the outer edge inward along channels that you carve into the sand, so low channels fill first and higher sand banks go under last. At high tide the island is surrounded and the causeway deck stays just above water.
+2. Pilgrims: at least 16 small cubic walkers cross the open sand flats between the mainland and the island gate. Each one checks the real water height at the cells ahead. If water ahead is rising, it hurries to the nearest dry ground (causeway, island or mainland). A walker standing on a cell with water deeper than 0.5 units counts as "caught" and climbs onto a small rescue boat that rows out to it. Counters: Crossed (a walker passes through the island gate) and Rescued (a walker is lifted into the boat). No walker's feet ever sink under the sand or float above it.
+3. SIGNATURE EVENT, Spring Tide: a button that runs one very high tide. Water races across the flats as a visible front line of white foam cubes, laps the lowest rampart, and floods the causeway deck for 8 sim-seconds, then drains. Lit windows come on in the village during it at Night.
+
+LANDMARK TESTS (in ?test=1)
+- The island silhouette is a cone: the instance-measured width at 25%, 50% and 75% of height shrinks each step.
+- The spire is the highest point and sits within 6 units of the island's top center.
+- Water flooding order: with seed 156, at least 3 channel cells go under before any sand-bank cell within the same ring.
+- Walker honesty: Crossed equals observed gate crossings, Rescued equals observed boat pickups, and no walker is ever counted twice.
+- During Spring Tide the causeway deck cells are under water for 8 ±0.5 sim-seconds.
+
+FAILURE MODES (any of these is a FAIL, plainly)
+The island as one smooth cone or pyramid; water as one flat plane that just slides up and down; walkers that walk through water without reacting; a spire that sits off to the side; counters that tick on a timer.
+
+ROTATING DIORAMA RULES
+The whole diorama sits on a finished block base (sides and underside fully modeled, no hollow shells) on a slow turntable. By default the camera stays still while the diorama turns one full 360° every 40 s (±1 s) around its vertical center. A Turntable button pauses or resumes it. Mouse drag and wheel orbit and zoom; on iPhone, one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Any manual input pauses the turntable; Reset brings it back. Lighting: Day / Golden / Night buttons plus Auto; real shadows; at Night every surface stays readable (no near-black silhouettes) and warm lamps glow.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html that opens straight from a file on desktop Chrome and iPhone Safari: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls from three/addons/ is allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures and particles are equal-edge BoxGeometry cubes batched with InstancedMesh: target 15,000 to 60,000 cubes and at most 60 main-camera draw calls (renderer.info.render.calls, shadow passes excluded). HTML labels are allowed. Clamp dt to 0.05 s, DPR at most 2, pause when the tab is hidden, resize cleanly. No real people's likenesses, no logos or brand text, no copyrighted characters. Label anything simplified as simplified.
+
+HUD
+Title at top center, at least 24px, readable in any frozen frame. Collapsible controls with targets at least 44px, text at least 14px, contrast at least 4.5:1, keyboard shortcuts. At 390x844 the collapsed HUD covers at most 25% of the screen and never covers the diorama center. Every counter rises only when the viewer can see the thing happen, never on a button press or a planned target.
+
+SOUND (PROCEDURAL WEB AUDIO)
+Show a "TAP FOR SOUND" chip until audio runs. Create exactly ONE AudioContext on the first tap, click or key press, never at page load. Route everything through one master GainNode at 0.6 into a DynamicsCompressorNode. Synthesize with oscillators, filtered noise and envelopes. Sounds fire from real on-screen events, never a blind timer. Mute sets master gain to 0.
+
+HOOKS AND SELF-TEST
+Define window.__tideabbey at module top level, ready by the first rendered frame: advance(seconds) steps the sim in fixed 1/60 s steps then renders once; setTurntable(deg) sets the diorama angle and pauses it; stats() returns {fps, drawCalls, instances, seed, turntableDeg, counters}; enableAudio(); controls.<buttonName>() for every button. Seed 156 by default, ?seed=N overrides; the same seed plus the same advance() calls gives identical instance matrices. ?test=1 runs the checks below with advance(), reading real instance matrices times mesh.matrixWorld (never comparing a counter with its own log) and shows an on-screen panel: one line per check with name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Always include: turntable period 40 s ±1 s measured from the root rotation; draw calls at most 60; all matrices finite; 0 console errors.
+
+WORK LOOP AND OUTPUT
+If you can run code: build, open ?test=1, read the panel and console, fix every FAIL, retest until all PASS. View it at 1280x720 and 390x844 at turntable angles 0, 120 and 240, mid signature event and at Night. Mark anything you did not run as UNMEASURED; never invent numbers. If you cannot run code: first write a short zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Output ONE complete HTML code block plus the checklist with PASS/FAIL/UNMEASURED. No snippets, no placeholders, no "rest of code here".
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

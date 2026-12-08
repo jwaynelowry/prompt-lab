@@ -1,0 +1,73 @@
+BUILD REQUEST - PL-116 Smash Shack - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-116-smash-shack.html.
+
+===== BEGIN SPEC =====
+PL-116 — Smash Shack: First-Person Rage Room — Very Hard
+WHAT THIS TESTS: First-person melee that feels heavy and real, four weapons that each behave differently, real-time fracture of many material types, hundreds of pieces of debris at 60 fps, and juicy game feel (sound, hit-stop, camera shake), plus honest testing.
+
+Build "Smash Shack": a first-person rage room in Three.js. I walk into a concrete room packed with breakable stuff, pick a weapon off the wall rack, and wreck everything. Every hit has to feel heavy and satisfying, and everything breaks the way its material really would. It should be fun for 10 minutes straight, and the clips should be fun to watch.
+
+THE ROOM
+- A 10 x 8 m warehouse room: stained concrete floor, cinder-block walls with spray-painted stencil arrows and the words "SMASH SHACK" (original lettering only, no brands or logos), hanging caged work lights that swing when hit, a chain-link door, and a safety-orange weapon rack.
+- Lighting: warm work lights with real shadows (at most 2 shadow-casting lights), dust that floats in the light beams, and light bouncing off the concrete. It should look grungy and real, not plastic.
+- Breakables, at least 60 objects across at least 10 types, each with its own material behavior:
+  - Glass: wine bottles, a glass coffee table and a big mirror. They shatter into sharp shards that tinkle and slide; the mirror shows a cracked reflection first, then falls in pieces.
+  - Ceramic: a stack of plates, vases and a teapot. They break into 3 to 8 chunky curved pieces.
+  - Old electronics: a boxy CRT TV (the screen sparks, flickers and goes dark, then the glass caves in), an office printer (the panels pop off and paper flies out), a keyboard (keys scatter), and a desktop computer tower.
+  - Wood: a chair, a bookshelf with books, and a wooden crate. They splinter into long jagged boards, and the books fall and flap.
+  - Drywall: a fake wall section that dents, cracks, then breaks through in chunks with white dust.
+  - Metal: a filing cabinet and a car door that DENT (the mesh deforms where it's hit) instead of breaking, and the drawers fly open.
+  - A watermelon that splits into red-and-green chunks (fruit only, it's the only "juicy" thing).
+- No people, no mannequins, no faces, no logos, no real brand names. Keep it fun, not violent.
+
+WEAPONS (pick from the rack or press 1–4; each must feel totally different)
+1. Baseball bat (wood): fast, medium damage, a smooth arcing swing. A good hit rings with a "crack" sound.
+2. Crowbar (steel): slower, high damage on small spots. Its hooked end can PRY: hold right-click on a cabinet drawer, monitor panel or crate lid to rip it off.
+3. Brick pillow: a pillowcase stuffed with bricks. It swings like a floppy flail, simulated as a short chain of linked bodies with a heavy end. There's a delay before it whips around, the hit is very heavy, and the pillow squashes on impact and puffs out a few feathers. Bricks may show through a tear after 10 big hits.
+4. Cartoon giant hammer: huge and bouncy, in a bright toon style with an outline. Hold to wind it up (it squashes and stretches), release for a massive overhead slam: a shockwave ring on the floor, nearby objects jump up, the camera bumps, stars spin, and there's a cartoon BOING sound. Everything it hits is flattened or shattered.
+- Every weapon shows in first-person view with hands/gloves, sways when walking, and has a real swing animation where the hit happens at the moment the weapon reaches the object (not a timer, not a click-to-break). A weapon that hits a wall or floor bounces off with a clang.
+- Damage depends on real swing speed at the point of contact × weapon mass × material strength. Light taps chip things; full swings destroy them.
+
+FEEL (this is where most models fail)
+- Hit-stop: freeze 40–80 ms on big hits. Small camera shake, scaled to impact strength. A brief motion blur on the swing.
+- Sound made with Web Audio (no audio files): a different break sound for glass, ceramic, wood, metal, electronics and drywall, plus whooshes for swings that change with speed. Echo in the concrete room. Debris clatters on the floor as it lands.
+- Particles: glass glitter, wood splinters, drywall dust clouds, sparks from electronics and metal, feathers from the pillow.
+- Debris stays and piles up on the floor, and you can kick it (walking into it pushes it).
+
+CONTROLS
+- Desktop: WASD to move, mouse look with pointer lock, left click to swing, hold left for a power swing, right click to pry or block, E to grab and throw small objects, R to reset the room, and 1–4 to switch weapons.
+- iPhone: a left virtual stick to move, drag the right side to look, a big SWING button (hold for power), a weapon wheel, and 44 px buttons. It must be playable in landscape.
+
+HUD
+- A crosshair that changes when aimed at a breakable. A small score panel: items destroyed / total, a "Damage" amount in fake dollars per item type (for example TV $40, mirror $25), a best combo (hits within 1.5 s), and the time. Every number must be counted from real breaks.
+- When everything is destroyed: a "ROOM CLEARED" stamp with time and stats, then R to bring in a fresh room with the items placed in a new random layout.
+
+PHYSICS AND PERFORMANCE
+- You may use a pinned physics library from a CDN (for example cannon-es or Rapier) OR write your own. Pieces must collide with each other and the room, stack, and settle. They must never pass through the floor or walls, even from a giant hammer slam.
+- Fracture must be real: pieces are made from the object's own geometry (Voronoi or plane splitting), with inner faces, and the pieces' total volume roughly matches the original. Named fails: an object that just disappears and spawns generic cubes, a swap to a pre-broken copy that looks the same every time, or the same break pattern on every hit.
+- 60 fps on a laptop with 400 pieces of debris, 30+ fps on iPhone. Cap debris at 800 by fading out the oldest tiny pieces into dust.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html with inline CSS and JS, with Three.js and any physics library loaded from a public CDN with pinned versions. No other files and no outside models, textures or sounds: make everything in code. It must open straight from a file in desktop Chrome and iPhone Safari.
+
+HONEST TESTING
+Expose a read-only window.__rage with: objects (id, type, material, intact, health, pieces), debris count, current weapon, last hit (weapon, speed m/s, impulse, target, damage), score and fps. Add ?test=1, which uses an automated player that walks the room and swings each weapon at each object type, then logs PASS/FAIL with numbers to the console and to window.__testResults:
+- Every breakable type was broken by at least one weapon, and each weapon broke at least one object.
+- The break happens only on a real contact: for every break, the weapon's hit shape was within 5 cm of the object at that frame. Zero breaks from a swing that missed.
+- Damage goes up with swing speed: a slow tap and a full swing on the same object type give clearly different damage (full swing at least 2x).
+- A metal object hit 3 times shows its vertices moved inward near the hit point (dent depth reported in cm), and it does not shatter.
+- Volume check: the pieces of each broken object add up to its original volume within 10%.
+- Zero pieces end up below the floor or outside the walls after 60 s, including after 5 giant hammer slams.
+- Brick pillow: its tip moves after the handle, with a measured lag of at least 80 ms.
+- Score panel numbers match the counted break events exactly.
+- Average fps and the worst 1% frame time with 400 debris pieces, reported. Zero console errors.
+
+WORK LOOP AND OUTPUT
+You are an agent with a terminal and a browser, so use them. Build in stages (room → movement → bat and one material → fracture → all materials → other three weapons → feel and sound → mobile → polish) and run ?test=1 after each stage. Take screenshots at 1280x720 and 844x390 (iPhone landscape) of: the full room before, mid-swing with each weapon, the CRT TV breaking, the mirror cracked, the hammer slam shockwave, and the wrecked room. Look at them, and fix and retest until every check passes. Never weaken a test to pass it. Mark anything you could not run as UNMEASURED and never invent numbers. If you are chat-only: first list each checklist item with how your code meets it, then give one corrected complete file. Final output: ONE complete index.html code block, then the PASS/FAIL/UNMEASURED table with every measured number. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

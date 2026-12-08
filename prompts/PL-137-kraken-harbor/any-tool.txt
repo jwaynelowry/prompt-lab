@@ -1,0 +1,52 @@
+BUILD REQUEST - PL-137 Kraken Harbor - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-137-kraken-harbor.html.
+
+===== BEGIN SPEC =====
+Build "KRAKEN HARBOR" (hook object: window.__kraken): a detailed 360 voxel diorama of a busy fishing harbor town at golden hour, which a giant sea monster attacks.
+
+THE LOCATION (detailed):
+- A curved stone harbor wall, 3 wooden piers, 6 boats (2 large sailing ships with cube sails that sway, 4 rowboats), a fish market with striped awnings and crates of fish, a tavern with a glowing window, a lighthouse on a rocky point with a turning beam, cobbled streets climbing a hill to a bell tower, gulls circling.
+- Water is a voxel surface that gently bobs, with foam cubes at the shoreline.
+
+THE PEOPLE (at least 60 voxel villagers, varied clothes colors):
+- They do real jobs on loops: fishers haul crates from boats to the market, sellers wave at stalls, kids chase each other, a bell ringer climbs the tower, rowers row boats out and back.
+
+THE EVENT (starts at 20 s, and on the "SUMMON" button):
+- The water darkens and bubbles, the bell tower rings an alarm, and villagers DROP what they carry and run uphill to the bell tower square (they path along the streets, not through houses).
+- A giant original sea monster (purple-green cube body, 8 jointed tentacles, each made of at least 12 segments that curl smoothly, glowing yellow eyes) rises from the bay. Its tentacles wrap and lift the large ship, smash a pier into flying planks (at least 300 debris cubes that splash and float), and coil around the lighthouse.
+- Three harbor cannons on the wall fire glowing cannonballs in arcs; every hit makes the monster flinch and a tentacle recoil. After 6 hits it sinks back under with a huge splash ring, the water clears, and villagers walk back down to work. Smashed piers stay smashed until "REBUILD" is pressed, which rebuilds them plank by plank.
+
+SOUND: gulls, waves, market chatter murmur, bell alarm, deep monster roar, wood cracking, cannon booms, splashes.
+
+COUNTERS (stats()): villagersSafe (counts villagers who reached the square), cannonHits, debris (current loose pieces), attacks.
+
+CHECKS for ?test=1:
+1. 60+ villagers with visible walk cycles doing different jobs before the attack.
+2. On the alarm, villagersSafe climbs to the real number who reached the square; nobody walks through a house.
+3. Tentacles curl smoothly (12+ segments each) and wrap around the ship and lighthouse without passing through them.
+4. Pier smash makes 300+ debris cubes that splash and float; REBUILD restores the pier plank by plank.
+5. Monster sinks after exactly 6 cannon hits; 50+ fps during the attack, draw calls <= 40.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets, no downloaded models or textures. Three.js only, with exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- Everything is built from cubes: the world uses InstancedMesh voxels (at least 30,000 cubes total) in at most 40 draw calls. Characters and monsters are also made of cubes, with simple jointed parts (head, body, arms, legs) that swing in a visible walk cycle. No character is a single static box.
+- 360 diorama: the whole location sits on a floating cut-away block with visible soil and rock layers on all four sides, so it looks good from every angle. Slow auto-orbit at start; drag or swipe to orbit, pinch or wheel to zoom, double-tap a character to follow it, double-tap empty space to return.
+- It must look great in the very FIRST frame: bright enough to read (no muddy dark scene; at night use strong moonlight plus warm lights), the location fills at least 60% of the screen height, and characters are big enough to see their arms and legs move.
+- Characters never walk through walls, water or each other (no more than 10% overlap), never float, and never stand still for more than 6 s unless the task says so.
+- SOUND (required): all sound made in code with Web Audio (no files). Show a small "🔊 TAP FOR SOUND" chip; on first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, drawCalls, voxels, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every counter on screen counts a real event you can see happen. No fake numbers.
+- Labels and HUD never cover the action and are readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters or creatures. All designs original.
+
+FAILURE MODES TO AVOID: dark or empty first frame; characters as single boxes or sliding without leg motion; people walking through walls or each other; a monster that clips through buildings instead of knocking them apart; counters that tick on a timer instead of real events; frame rate collapsing during the big event.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors", "draw calls <= 40" and "30,000+ voxels". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

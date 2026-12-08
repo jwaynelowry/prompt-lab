@@ -1,0 +1,61 @@
+BUILD REQUEST - PL-090 Vault 12 - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-090-vault-12.html.
+
+===== BEGIN SPEC =====
+PL-090 "VAULT 12: Ninety Seconds to Crack It": build a self-running heist scene in a single HTML file using Three.js (CDN). A cutaway of a giant round bank-vault door is being cracked by a small autonomous safe-cracking rig while an alarm countdown runs. Will it open before the alarm? No brand names, no logos, no real banks; the plaque on the door reads only "VAULT 12".
+
+THE STORY (one run lasts 90 to 110 s, then it holds 6 s and replays with the next seed)
+- 0-6 s: dark vault corridor, one red emergency lamp. A slow dolly in reveals the door: 3 m wide polished steel disc with a brass rim, 8 radial locking bolts, a spoked handle wheel and a dial with 100 tick marks and readable numbers every 10.
+- The front half of the door is a CUTAWAY (sliced like a technical model, the cut faces drawn in a contrasting orange-red hatch colour) so the viewer sees inside: a stack of 12 wheel discs on one spindle, each wheel with one notch (the gate), a fence bar resting on top of the wheels, and the bolt linkage.
+- The rig: a small robotic arm clamped to the door with a stethoscope-like sensor and a motor on the dial. It turns the dial; the drive pin picks up wheels one by one exactly like a real combination lock (wheel N only starts turning after wheel N-1 has done a full turn with it). For each wheel it sweeps, "listens" (a green waveform on a small screen on the rig spikes when the gate passes the fence) and then parks that wheel so its notch lines up under the fence.
+- When a wheel's notch is truly aligned under the fence (angle error under 1 degree), that wheel lights a thin green ring and the counter "Wheels aligned: N / 12" goes up by exactly 1. Wheels never count by timer, only by measured alignment.
+- Setbacks (seeded, 2 to 4 per run): the rig overshoots and must reverse, which visibly knocks an already aligned wheel off its gate (that wheel's green ring turns off and the counter goes DOWN by 1). This is the drama: the counter must be honest both ways.
+- Alarm: a big countdown "ALARM IN 01:30.0" ticks down in real time from 90 s. Under 20 s it turns red and pulses; the red lamp strobes and the camera gets slight handheld shake.
+- Payoff: when all 12 notches line up the fence drops into the gates (visible fall of at least 5 cm in scene scale), the handle wheel spins, all 8 bolts retract one after another 0.15 s apart with a clunk each, and the 3 m door swings open on its hinge over 3 s, flooding the corridor with warm golden light from inside (a room of stacked gold bars made from instanced boxes, at least 400). Banner: "CRACKED WITH 00:07.4 LEFT" (the real remaining time).
+- Fail ending: if the countdown reaches 0 first, every lamp turns red, steel shutters slam down in front of the door and the banner reads "ALARM. 9 / 12 ALIGNED" with the real count. Seeds must produce both endings: seed 90 ends cracked, seed 91 ends in the alarm.
+
+CAMERA DIRECTOR
+- Automatic shots, each 4 to 9 s, eased with no jump cut faster than 0.4 s fades: wide door, cutaway close-up on the wheel stack (all 12 wheels and the fence readable in one frame), close-up on the dial numbers, rig screen waveform, countdown over-the-shoulder. In the last 15 s cut faster (every 2 to 3 s). Drag orbits freely; the director resumes 5 s after release.
+
+LOOK
+- PBR: MeshStandardMaterial / MeshPhysicalMaterial, brushed steel (anisotropy or a fine radial normal pattern drawn into a canvas texture), brass rim, an environment map generated in code (RoomEnvironment or PMREM of a simple scene), real shadows from at least 2 lights.
+
+SOUND (after first tap): soft dial clicks (one per dial tick passed), a sharper click when a gate passes the fence, a rising tension drone that speeds up under 20 s, bolt clunks, a deep door groan, alarm siren only in the fail ending.
+
+HUD: "Wheels aligned: N / 12", the countdown, "Dial: 37" (the real dial number at the index mark), "Setbacks: N" (real reversals that knocked a wheel off). Buttons: Restart, Next seed, Slow-mo (0.25x, toggles).
+
+TEST HOOK: window.__sim = { seed, t, aligned, wheelAngles[12], fenceDrop, setbacks, countdown, ending ("cracked" | "alarm" | null), fps }. With ?test=1, run seeds 90 and 91 at 8x speed headless-style and print one console.info summary at the end of each, plus PASS/FAIL for: aligned equals the number of wheels whose measured notch error is under 1 degree at every frame; the fence never drops while any wheel is misaligned; ending matches seed.
+
+RULES FOR EVERY BUILD
+- ONE self-contained index.html: inline CSS and JS, libraries only from a public CDN (three.js e.g. https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js via an import map), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,">.
+- Must open by double-click in desktop Chrome and on iPhone Safari with touch; full screen, clean resize, no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2, clamp frame time to 0.05 s, pause when the tab is hidden.
+- Zero console errors or warnings. Never log per frame.
+- Sound only via Web Audio generated in code, after the first tap ("Tap for sound" hint until then), only on the real event.
+- Public-safe: no real people, brands, logos or copyrighted characters.
+- Every counter changes only on the real event it names (never a timer that fakes it) and is mirrored in window.__sim.
+- Frozen frames readable: text at least 14 px, contrast at least 4.5:1.
+- Fixed seed; ?seed=N changes it.
+
+WORK LOOP (do this yourself before answering)
+1. Build the file. 2. If you can run code: open it at 1280x720 and 390x844, run ?test=1, read the console, screenshot, use every control. 3. Mark each checklist item PASS or FAIL with the measured number; PASS only when visibly true on screen; UNMEASURED if you could not measure. 4. Fix every FAIL and retest until all pass or you run out of turns. 5. Final answer: the complete index.html in ONE code block, once, then the checklist with PASS/FAIL. Nothing else.
+If you cannot run code (chat only): T2 trace the code against the checklist with zero code shown; T3 give one corrected complete index.html, once.
+
+CHECKLIST
+1. Screenshot at 3 s: the round vault door fills at least 50 percent of the screen width, dark corridor with a red lamp, not black (average brightness above 20 on 0-255).
+2. The cutaway shows all 12 wheels, their notches and the fence in one close-up frame, with the cut faces in a clearly different colour.
+3. The dial visibly drives the wheels in real combination-lock order: wheel N does not move before wheel N-1 has carried it.
+4. "Wheels aligned" goes up only when a notch is under the fence (error under 1 degree) and goes DOWN on a setback; at least 2 setbacks seen in seed 90.
+5. Countdown is real time: 10.0 s on the clock equals 10 s of wall time within 0.2 s (at 1x).
+6. Seed 90 ends cracked: fence drops, 8 bolts retract one by one, door swings open, at least 400 gold bars lit warm, banner shows the real remaining time.
+7. Seed 91 ends with the alarm: shutters drop, banner shows the real aligned count.
+8. Camera shots change at least 10 times per run with no frame-to-frame jump over 10 percent of screen width except a fade.
+9. Shadows and the environment reflection are visible on the steel and brass.
+10. Sound (after tap) clicks match dial ticks; no siren in the cracked ending.
+11. About 60 fps at 1280x720 desktop, 30 or more on iPhone; zero console errors; ?test=1 prints PASS for both seeds.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

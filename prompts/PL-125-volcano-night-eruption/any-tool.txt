@@ -1,0 +1,69 @@
+BUILD REQUEST - PL-125 Volcano Night Eruption - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-125-volcano-night-eruption.html.
+
+===== BEGIN SPEC =====
+Write ONE complete runnable HTML document. Output ONLY the HTML starting with <!DOCTYPE html>. No markdown fences. No commentary.
+
+Single-file Three.js VOXEL scene: VOLCANO NIGHT v2 — a tropical voxel island is ALREADY ERUPTING the moment the page loads: a glowing lava fountain, a lightning-filled ash cloud and bright lava rivers hissing into the sea. It must look dramatic in the very first frame and in any frozen frame.
+
+FAILURE MODES TO AVOID (an earlier attempt did these): a near-black cone you can barely see; a calm island for the first seconds; a faint eruption; no lightning; a camera too close to fit the plume.
+
+BRIGHTNESS RULES (measurable):
+- The cone must be clearly visible: rock voxels in mid grey-browns (#5a4a42, #6b5a50, #3d3330 mix), lit by a strong cool moonlight DirectionalLight (0x9fb4ff, intensity >= 1.2), a HemisphereLight (sky 0x3a4a80, ground 0x402018, intensity >= 0.8) and an orange PointLight at the crater (0xff6a1a, intensity high, distance covers the whole cone).
+- Lava, bombs and rivers use bright emissive orange-yellow (#ffb000 → #ff4a00, emissiveIntensity >= 2). Use UnrealBloomPass (three/addons, strength ~1.2) so lava glows.
+- Sky: deep navy gradient (not pure black) with stars and a big moon. Average frame brightness must NOT be mostly black.
+- renderer.toneMapping = ACESFilmicToneMapping, exposure ~1.3.
+
+HERO — voxel volcano: tall cone of rock voxels (thousands of cubes, InstancedMesh) with a wide glowing crater, green jungle voxels and palms on the lower slopes, a sand beach ring, a small wooden voxel village + dock on one shore. Ocean all around with vertex waves (no Water.js), moonlight streak and orange lava reflection on the water.
+
+ERUPTION (starts at t = 0, never a calm intro; peaks repeat every 12 s):
+- Lava fountain: at least 800 glowing lava-bomb voxels in flight at all times, real gravity arcs, landing on the slopes and cooling bright orange → dark red → black over 6 s. Every 12 s a BIG blast doubles the fountain for 2 s with a white flash.
+- Ash column: at least 2,500 instanced grey cubes forming a tall mushroom cloud that already exists at t = 0 (pre-warm the simulation by ~10 s before the first frame), lit orange from below by the crater.
+- Lightning: jagged bright purple-white bolts (line segments + a brief flash light) INSIDE and below the ash cloud, at least one bolt in the first 1.5 s, then one every 1–3 s. Each bolt lights the whole cloud for ~150 ms.
+- 3 lava rivers (bright emissive voxel paths) already running down the cone at t = 0, setting the jungle voxels they touch to burn (orange then black), reaching the beach, where white steam bursts rise and the shoreline water glows orange.
+- Village lights flicker; tiny voxel boats sail away from the dock.
+
+CAMERA: default framing shows the whole island AND the top of the ash cloud with sky above it (camera about 110 units away, 35 up, looking at y = 30). OrbitControls with slow auto-rotate, touch works.
+
+SOUND: night surf; a constant low volcanic rumble (brown noise, low-pass ~120 Hz); a deep explosion at each big blast (noise burst + sine falling 80 Hz → 30 Hz); sharp crackling thunder after each lightning bolt (delayed 0.3–1 s); hissing steam (high-passed noise) where lava hits water.
+
+INPUT: SPACE or an "ERUPT" button forces a big blast now. Click/tap the slope to drop a lava bomb there (raycast). Key 1 = wide island view, key 2 = village dock view looking up at the volcano.
+
+TECH:
+- Three.js r160 via jsdelivr importmap exactly:
+  "three" → https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+  "three/addons/" → https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/
+- import * as THREE from 'three'; import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+- Full viewport. Canvas id="c". InstancedMesh for repeated voxels. Shadows on the sun light. OrbitControls targeting the hero, slow auto-rotate, works with touch on iPhone. Animation autoplays. Always render. Target > 16000 bytes.
+- No eval. No module.exports. No Node. No other CDNs. No image files. No audio files. No remote <img>.
+
+SOUND (required — earlier builds came back silent, this is scored):
+- All sound is made live with the Web Audio API (oscillators, filtered noise buffers, gain envelopes). No audio files.
+- Browsers block autoplay, so: show a small chip "🔊 TAP FOR SOUND" at bottom-left. On the first pointerdown, touchstart or keydown anywhere, create/resume ONE AudioContext and start the soundscape, then change the chip to "🔊 ON" (tap again toggles mute).
+- Also expose window.__volcano.enableAudio() that does the same thing without a click, so a recorder can turn sound on.
+- A master GainNode at 0.6 with a DynamicsCompressor before the speakers, so nothing clips.
+
+Do not paint a model-name overlay, lab credit, or HUD title. Minimal chrome only.
+Capture hooks (plain objects — NEVER assign window.__scene = the Three.Scene):
+window.__camera = camera;
+window.__forceRender = () => renderer.render(scene, camera);
+Assign the capture object at top level while the script first evaluates, not inside a click handler or start(). setCameraOrbit must exist before any user input. When captureMode is true, the rAF loop must not double-advance sim.
+The visible reply must be the HTML document. Do not plan, do not say you will write a file, do not use tools.
+window.__volcano = {
+  captureMode: false,
+  start() {}, erupt() {}, enableAudio() {}, advance(seconds) {},
+  setCameraOrbit(a, r = 110, h = 35) {
+    camera.position.set(Math.cos(a) * r, h, Math.sin(a) * r);
+    camera.lookAt(0, 30, 0); if (controls) controls.update(); renderer.render(scene, camera);
+  },
+  pilotStep(dtSeconds) {}, // advances the eruption sim by dtSeconds so headless capture shows action
+  stats() { return { t: 0, phase: 'erupting', lavaBombs: 0, ashCubes: 0, lightningCount: 0, audio: false, ready: true }; }
+};
+window.__lego = window.__volcano; window.__scene = window.__volcano;
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

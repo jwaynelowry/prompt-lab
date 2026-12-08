@@ -1,0 +1,39 @@
+Build "PAPER CHAOS" (hook object: window.__cradle): a paper-cutout desk toy with Newton's cradle and a double pendulum side by side, plus honest energy readouts and motion trails.
+
+LOOK:
+- Style: layered construction-paper cutouts with ink outlines, visible torn edges, and soft drop shadows on a paper stage, against a pastel studio backdrop. The metals are shiny paper, not photoreal chrome.
+- Left: a Newton's cradle of five equal spheres on paper-strip strings, hanging from a card frame. Right: a double pendulum (two arms, two bobs) with a fading color trail behind the lower bob. A small energy panel for each side shows kinetic, potential and total, readable in a paused frame and never covering the toys.
+- Both apparatuses and the energy panel are clearly readable in the first frame; the pair fills at least 60% of the screen height. Drag or swipe off the toys to orbit a slightly 3D paper set; pinch or wheel to zoom. A 3/4 view is fine.
+
+MOTION:
+- Drag the leftmost (or rightmost) cradle ball up and release it. On impact, momentum transfers: the opposite end ball swings out, and the middle three stay nearly still. Each audible click increments cradleHits. Pulling two balls should release two on the other side.
+- The double pendulum starts from a raised, off-center pose (seed 360) and swings freely; the lower arm can flip. pendulumFlips counts each full rotation of the lower arm. A fading trail of at least 80 points shows the chaotic path. Tapping the lower bob gives it a kick.
+- RESET returns both to their start poses. Energy totals (KE+PE) for each side stay within 15% of their value just after release, over 10 seconds of free motion with no extra kicks. Totals must not climb on their own.
+
+SOUND: a sharp metallic paper-click on each cradle impact, a soft whoosh as the pendulum sweeps, a light tick on each recorded flip, and a wood-block tap on reset.
+
+COUNTERS (stats()): cradleHits, pendulumFlips, energyCradle, energyPendulum, fps.
+
+CHECKS for ?test=1:
+1. Both toys are visible side by side in the first frame, and the paper-cutout look (flat card shapes, ink outlines, drop shadows) is obvious.
+2. Releasing one pulled cradle ball makes the opposite end ball swing out; the middle three stay nearly still; cradleHits increments on each audible impact click.
+3. The double pendulum leaves a fading trail and can flip; pendulumFlips counts full rotations of the lower arm; the motion is clearly a double pendulum, not a single rod.
+4. On-screen KE, PE and total for both sides; each total stays within 15% of its post-release value over 10 s of free motion (no added kicks).
+5. 60 fps, touch pull-and-release works, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: all five cradle balls swing together like one pendulum; balls pass through each other; the 'double pendulum' is only one rod; energy totals climb with no kicks; no trails; the look is plain untextured 3D spheres with no paper-cutout style; black or empty first frame.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.

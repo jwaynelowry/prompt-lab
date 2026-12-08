@@ -1,0 +1,46 @@
+PL-094 "CENTURY METRO: A City's Subway Draws Itself": build a self-running animated transit map in a single HTML file using SVG and CSS for everything you see (plain JavaScript; no canvas, no WebGL, no libraries). Over 100 seconds a fictional coastal city grows from 1925 to 2025 and its subway map draws itself line by line, with real trains running on it, until the final payoff when the last line closes a ring. The city name is fictional ("Port Calder"); all station names are invented by code from syllables; no real cities, operators or logos.
+
+THE MAP (clean schematic style: only 0, 45 and 90 degree segments, rounded corners with a fixed 12 px radius, lines 8 px wide, white station dots with 2.5 px dark outline, interchange stations drawn as a white pill joining the lines)
+- A coastline and a river drawn as soft blue shapes; neighbourhoods appear as faint grey blocks as the city grows outward (at least 120 blocks by 2025).
+- A big year counter "1925" counts to 2025 (1 year per second). Each line opens in a seeded year with a banner "1948: LINE 3 OPENS" and draws itself out from its first station, segment by segment (stroke-dashoffset animation), stations popping in with a small scale bounce as the line reaches them.
+- 9 lines in 9 distinct colours (all pairs distinguishable, including for common colour blindness: vary lightness too). At least 90 stations in total by 2025. Lines must never overlap on the same path: where two lines run together they run in parallel with a 4 px gap.
+- Labels: every station name in a 14 px font, placed so that no two labels overlap and no label sits on top of a line or a dot (test this). Labels fade in with the station.
+- Trains: each open line runs small rounded train pills (at least 2 per line, up to 6) along the real SVG path using getPointAtLength, stopping 0.6 s at each station. "Trains running: N" counts the pills on screen.
+- Ridership: a "Riders today: 1,204,880" counter grows only when a train stops at a station (each stop adds a seeded number of riders based on the station's neighbourhood size). A small line chart in the corner draws ridership by year.
+- Events (seeded): a flood in one year closes 4 riverside stations for 3 years (they turn hollow grey, trains skip them, banner "1971: FLOOD, 4 STATIONS CLOSED"), one line gets extended twice, one station is renamed (the old label crossfades to the new one).
+
+THE PAYOFF (last 10 s)
+- In 2025 LINE 9 (the Ring) opens: it draws a closed loop that passes through at least 8 interchange stations, all other lines dim to 40 percent, and the moment the loop closes every train on the ring flashes and the whole map glows (a CSS filter drop-shadow pulse), confetti made of tiny SVG ticket shapes falls (at least 200), title "PORT CALDER METRO, 100 YEARS: 9 LINES, 94 STATIONS, 312,450,120 RIDERS" with the real numbers.
+
+INTERACTION: hovering or tapping a station shows a tooltip card with its name, opening year and lines. Pinch or wheel zooms the SVG viewBox, drag pans; double-tap resets. The timeline has a scrubber; dragging it backward or forward rebuilds the map exactly for that year (state is a pure function of year plus seed).
+
+SOUND (after tap): a soft two-tone chime when a line opens, a tiny tick when a train stops (rate-limited), a warm chord at the ring payoff.
+
+TEST HOOK: window.__sim = { seed, year, lines, stations, trains, riders, labelOverlaps, labelOnLine, parallelGapMin, fps }. ?test=1 jumps to 2025, measures label bounding boxes with getBBox and prints PASS/FAIL for: labelOverlaps === 0; labelOnLine === 0; every segment angle is 0, 45 or 90 degrees; parallel gap at least 4 px; riders equals the sum of all stop events.
+
+RULES FOR EVERY BUILD
+- ONE self-contained index.html: inline CSS and JS, libraries only from a public CDN (three.js e.g. https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js via an import map), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,">.
+- Must open by double-click in desktop Chrome and on iPhone Safari with touch; full screen, clean resize, no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2, clamp frame time to 0.05 s, pause when the tab is hidden.
+- Zero console errors or warnings. Never log per frame.
+- Sound only via Web Audio generated in code, after the first tap ("Tap for sound" hint until then), only on the real event.
+- Public-safe: no real people, brands, logos or copyrighted characters.
+- Every counter changes only on the real event it names (never a timer that fakes it) and is mirrored in window.__sim.
+- Frozen frames readable: text at least 14 px, contrast at least 4.5:1.
+- Fixed seed; ?seed=N changes it.
+
+WORK LOOP (do this yourself before answering)
+1. Build the file. 2. If you can run code: open it at 1280x720 and 390x844, run ?test=1, read the console, screenshot, use every control. 3. Mark each checklist item PASS or FAIL with the measured number; PASS only when visibly true on screen; UNMEASURED if you could not measure. 4. Fix every FAIL and retest until all pass or you run out of turns. 5. Final answer: the complete index.html in ONE code block, once, then the checklist with PASS/FAIL. Nothing else.
+If you cannot run code (chat only): T2 trace the code against the checklist with zero code shown; T3 give one corrected complete index.html, once.
+
+CHECKLIST
+1. Screenshot at 5 s: a clean schematic map, readable year counter, the first line drawing itself.
+2. Only 0, 45 and 90 degree segments with rounded 12 px corners.
+3. 9 distinct line colours and at least 90 stations by 2025.
+4. Zero overlapping labels and no label on a line or dot (test hook and screenshot at 2025).
+5. Trains follow the real line paths and stop at stations; Riders goes up only on stops.
+6. The flood closes 4 stations that trains skip, then reopen.
+7. Shared corridors show parallel lines with at least a 4 px gap, never stacked.
+8. The ring closes through at least 8 interchanges, glow and at least 200 confetti tickets, title numbers real.
+9. Scrubbing to any year rebuilds the same map as playing to that year.
+10. Tooltips work on tap at 390x844; text at least 14 px.
+11. 60 fps with all trains (CSS/SVG transforms, no layout thrash), zero console errors, ?test=1 PASS.

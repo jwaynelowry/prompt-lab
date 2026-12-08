@@ -1,0 +1,59 @@
+BUILD REQUEST - PL-093 Pixel Loom - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-093-pixel-loom.html.
+
+===== BEGIN SPEC =====
+PL-093 "PIXEL LOOM: The Tapestry Weaves Itself": build a self-running pixel-art weaving machine in a single HTML file using the plain Canvas 2D API (no libraries, no WebGL). A wooden loom weaves a tapestry thread by thread, row by row, and the picture is a mystery until the end: the viewer watches a scene slowly appear from the bottom up and tries to guess it. Original artwork only; the tapestry shows a scene generated in code from a seed (for example: a sea, a whale, a moon, a small boat and stars), never a known character or logo.
+
+THE MACHINE (internal resolution 320x180 pixel-art canvas scaled up with crisp nearest-neighbour pixels, integer scaling only, letterboxed with a dark border)
+- A loom seen from the front: two wooden beams, at least 48 vertical warp threads stretched between them (the tapestry is 48 threads wide by 64 rows high), heddles that lift alternate warp threads (you can see the shed open: lifted threads move up 3 pixels), a shuttle that flies left to right and back carrying a coloured weft thread, and a beater bar that swings forward to pack each new row.
+- Each row = shed opens, shuttle flies through (0.25 to 0.6 s, eased, with a tiny bounce at the end), beater swings in, the new row of coloured cells becomes part of the cloth. Rows are woven in true over-under order: alternating cells of each row show the warp thread on top (a lighter thread colour) and the weft on top, like real plain weave.
+- Colour changes: the picture uses a palette of at most 12 colours. Where a row needs a new colour, a second small shuttle swaps in (visible), so colour changes are real events. "Colour changes: N" counts them.
+- The cloth rolls: when the woven part reaches the top of the frame, the front beam rolls the cloth down so the newest 20 rows always stay visible near the shuttle.
+- Mishaps (seeded, 3 per run): a warp thread snaps (it curls up with a pixel spring animation, that column stops weaving and shows a gap), a small pixel mouse-sized helper robot (original design, round body, two antennae) climbs up, ties the thread with a knot that stays visible as a 1-pixel bump, and weaving resumes. "Threads mended: N".
+- Pace: starts slow (1 row per 2.5 s) and speeds up to about 1 row per 0.5 s, so 64 rows take about 70 to 90 s.
+
+THE PAYOFF
+- When row 64 is done, the shuttle parks, the cloth is cut free with a pixel scissor snip, unrolls fully and hangs on a wall, then the camera (a 2D zoom) pulls back to show the full 48x64 tapestry with a soft lamp glow and dust motes. A title card in pixel font: "WOVEN: 3072 CELLS, 64 ROWS, 3 KNOTS" with the real numbers.
+- Pressing "Next" weaves a different seeded picture (at least 3 different generated scenes).
+
+STYLE: warm retro pixel art, 16 to 24 colour total UI palette, wood grain dithered, a slight CRT scanline overlay toggle (off by default). Pixel font drawn by code (a small built-in bitmap font is fine).
+
+SOUND (after tap, Web Audio): a soft clack per beater swing, a whoosh per shuttle pass, a pluck when a thread snaps, a tiny tune when the tapestry is finished.
+
+HUD (pixel font, outside the cloth): "Row N / 64", "Cells woven: N", "Colour changes: N", "Threads mended: N", a progress bar. Buttons: Pause, Speed 1x/3x/10x, Next picture, Scanlines.
+
+TEST HOOK: window.__sim = { seed, row, cells, colourChanges, snaps, mended, gridDone (array of 3072 palette indices), fps }. ?test=1 runs at 10x and checks: cells === row*48 at every row end; the finished grid equals the generated target picture cell by cell; mended === snaps; prints PASS/FAIL to the console.
+
+RULES FOR EVERY BUILD
+- ONE self-contained index.html: inline CSS and JS, libraries only from a public CDN (three.js e.g. https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js via an import map), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,">.
+- Must open by double-click in desktop Chrome and on iPhone Safari with touch; full screen, clean resize, no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2, clamp frame time to 0.05 s, pause when the tab is hidden.
+- Zero console errors or warnings. Never log per frame.
+- Sound only via Web Audio generated in code, after the first tap ("Tap for sound" hint until then), only on the real event.
+- Public-safe: no real people, brands, logos or copyrighted characters.
+- Every counter changes only on the real event it names (never a timer that fakes it) and is mirrored in window.__sim.
+- Frozen frames readable: text at least 14 px, contrast at least 4.5:1.
+- Fixed seed; ?seed=N changes it.
+
+WORK LOOP (do this yourself before answering)
+1. Build the file. 2. If you can run code: open it at 1280x720 and 390x844, run ?test=1, read the console, screenshot, use every control. 3. Mark each checklist item PASS or FAIL with the measured number; PASS only when visibly true on screen; UNMEASURED if you could not measure. 4. Fix every FAIL and retest until all pass or you run out of turns. 5. Final answer: the complete index.html in ONE code block, once, then the checklist with PASS/FAIL. Nothing else.
+If you cannot run code (chat only): T2 trace the code against the checklist with zero code shown; T3 give one corrected complete index.html, once.
+
+CHECKLIST
+1. Screenshot at 3 s: a readable pixel loom with at least 48 warp threads, crisp pixels (no blur, no fractional scaling).
+2. Every row shows shed open, shuttle pass and beater swing; no row appears without the shuttle crossing.
+3. Plain-weave over-under pattern is visible when zoomed (alternating cells).
+4. The picture is not recognisable before row 30 and clearly recognisable at the end.
+5. Three thread snaps happen; the helper robot ties each; knots stay visible; Threads mended matches.
+6. Colour changes counter goes up only when a shuttle swap is seen.
+7. Cloth rolls down so the active row never leaves the screen.
+8. Finished tapestry matches the target picture cell by cell (test hook), title card numbers are real.
+9. Next picture weaves a different scene.
+10. Sounds match real events; nothing before tap.
+11. 60 fps on desktop and iPhone, zero console errors, ?test=1 PASS.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

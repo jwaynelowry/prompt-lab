@@ -1,0 +1,32 @@
+Build "RAIN ON THE GLASS": a single self-contained HTML file (WebGL fragment shader, raw WebGL or Three.js) that makes the screen look like a window at night with rain running down the glass, and a blurry, glowing neon city street behind it.
+
+LOOK:
+- Behind the glass: a procedurally drawn night city out of focus: rows of glowing window squares, pink, cyan and amber neon signs drawn as blurred shapes (no readable words, no logos), car headlights and taillights drifting left and right as soft bokeh circles.
+- On the glass: at least 150 water drops of mixed sizes. Each drop REFRACTS the city behind it (shows a small, sharp, upside-down view of the background, like a real lens), with a bright highlight and a dark edge.
+- Big drops slide down in wobbly paths, leave a trail of tiny droplets behind them, and merge when they touch smaller drops (the merged drop grows).
+- A light fog of condensation covers the glass; your finger or mouse drag wipes a clear streak through the fog that slowly fogs back over about 8 seconds.
+- Every 20 seconds lightning flashes, lighting the whole scene for 0.3 s.
+
+SOUND: steady rain hiss (filtered noise), random soft drop ticks on the glass, distant thunder 1 to 3 s after each lightning flash, and a quiet low city hum.
+
+COUNTERS (stats()): drops (current drop count), merges (increments each time two drops visibly merge), lightningStrikes.
+
+CHECKS for ?test=1:
+1. 150+ drops; each one shows a refracted, flipped view of the city (not just a white blob).
+2. Sliding drops leave trails and merge into larger drops; merges count matches what you see.
+3. Wiping clears the fog along the finger path, and it fogs back over about 8 s.
+4. Thunder plays after the flash (never before it).
+5. Smooth on iPhone, 0 console errors.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose window.__APP.enableAudio() that does the same.
+- Expose window.__APP with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or a no-op for 2D), advance(seconds) that steps the simulation exactly that much for still captures, and stats() returning {fps, ...the counters named below}.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.

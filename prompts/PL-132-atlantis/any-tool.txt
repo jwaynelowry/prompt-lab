@@ -1,0 +1,53 @@
+BUILD REQUEST - PL-132 Atlantis - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-132-atlantis.html.
+
+===== BEGIN SPEC =====
+PL-132 — Atlantis: Ring City, Bronze Gates & The Sinking (Plato's legend) — Hard
+WHAT THIS TESTS: Concentric ring topology, ship routing through tunnelled bridges, whole-city subsidence with ordered flooding and underwater audio filtering.
+
+Build a detailed, interactive 360° voxel landmark diorama in Three.js. Make it beautiful, dramatic and genuinely explorable, not a static postcard. The signature event must look great in a single screenshot.
+
+ARCHITECTURE AND ISLAND
+Build the legendary island city from Plato's public-domain dialogues; label it fiction and legend, not history. A central island with a temple-palace (columns and pediments only, no statues) sits inside three rings of water separated by two rings of land, all concentric. A straight ship canal runs from the open sea through every ring to the center. Bridges cross each water ring at the canal with gate towers and arched tunnels beneath, wide enough for ships. Ring walls are metal-clad: outer wall bronze #B08D57, middle wall tin #C9C9C0, inner wall red-gold #D9824B. Buildings use white, black and red stone cubes. Docks are cut into the land rings, two springs (one steaming hot) feed fountains, and green mountains rise to the north. Sea #1E5C8A. Finish the island sides and a deep seabed underside.
+
+THREE INTERACTIVE MECHANISMS
+1. Canal Traffic: >=6 cubic ships sail in from the sea, pass through the canal, wait at each bridge gate until its gate opens, pass beneath through the tunnel, and moor at inner docks. Count an arrival only when a ship is moored. Ships never pass through solid bridge or wall cubes.
+2. Ring Cutaway: slice a 90° wedge out of the city to reveal rock strata, roofed docks carved into the land rings and the water channels under the bridges. Closing the wedge restores every instance within 0.01 units.
+3. SIGNATURE EVENT — The Sinking: press "Sink" and the ground shakes; the outer land ring cracks and subsides first, then the middle, then the central island. The sea pours in through the canal and over the rings in that order, outer to inner. The whole city's cubes actually descend at least 30 units below the original sea level, rather than only raising a water plane. Bubbles of cubes rise from collapsing towers and a cube wave spreads outward. Then "Dive" moves the camera underwater: tinted fog, swaying cube kelp, fish schools and light shafts over the intact drowned city. "Raise Atlantis" reverses everything and restores every instance within 0.01 units.
+
+LANDMARK CHECKLIST AND INDEPENDENT TESTS
+Along 8 radial rays from the center, sample occupancy: alternating land/water/land/water/land/water from the center with ring radii consistent within 1 unit on every ray. Ship paths never intersect solid cells; each arrival matches an observed mooring. During the sinking, record the time each ring first floods: outer before middle before inner; the city's instance centroid descends >=30 units. When the camera is below the waterline, a low-pass filter on the master bus is active (cutoff <=1,200 Hz) and removed above water. Raise restore error <=0.01 on >=200 sampled instances. Include these alongside 360° completeness, night readability, touch controls, batching, finite transforms, audio and console checks.
+
+FAILURE MODES (any of these is a FAIL)
+Plainly: rings that are not concentric or not alternating land and water; ships sailing through bridges; the sinking shown as a water plane rising while the city stays put; rings that flood all at once; any franchise characters or names; presenting the legend as fact.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls and post-processing from three/addons/ are allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures, particles and effects are equal-edge BoxGeometry instances; no smooth spheres, cones, planes or textures standing in for shapes. Different coherent cube grid sizes are allowed. Batch with InstancedMesh: target 20,000–70,000 cubes and <=80 main-camera draw calls measured from renderer.info.render.calls, excluding shadow passes. HTML labels allowed. Dimensions are design targets, not surveys. Label uncertain reconstructions, legends and simplified physics as interpretive; invent no history and no statistics. No real people's likenesses, no statues of people or deities, no logos or brand text.
+
+FINISH AND CONTROLS
+Finish terrain sides and underside so no view shows hollow shells or missing back faces. Mouse orbit/wheel zoom; iPhone touch one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Smooth Auto 360 Tour, Reset, Pause, Mute and Reduced Motion; any manual input stops the tour. Lighting cycle Day / Golden / Night plus an auto cycle: every surface stays readable at night (no near-black silhouettes), warm lamps glow, real shadows move with the sun. Animate >=12 grounded cubic figures whose feet stay on walkable surfaces. Collapsible controls: >=44px targets, >=14px text, keyboard shortcuts, contrast >=4.5:1. At 390x844 the collapsed HUD covers <=25% of the screen and never covers the landmark center.
+
+SOUND (REQUIRED, PROCEDURAL WEB AUDIO)
+Recordings must capture the scene's own sound, so a silent build fails. Show a visible "🔊 TAP FOR SOUND" chip until audio is running. Create exactly ONE AudioContext, on the first tap, click or key press, never at page load. Route every sound through one master GainNode set to 0.6, into a DynamicsCompressorNode, into the destination. Synthesize everything with oscillators, filtered noise and envelopes; no audio files. Sounds fire from real on-screen events, never from a blind timer: harbor bells as gates open; gate-chain clanks; wave wash; a deep earthquake rumble and cracking stone during the sinking; a rushing water roar as each ring floods; bubbling while underwater; and every sound low-pass filtered whenever the camera is below the waterline. Mute sets master gain to 0; the chip hides once the context is running. window.__atlantis.enableAudio() does exactly what the first tap does (creates or resumes the same single context) so a recorder can switch sound on.
+
+CAPTURE HOOKS
+Define window.__atlantis at module top level, ready by the first rendered frame:
+- setCameraOrbit(azimuthDeg, elevationDeg, radius): places the camera on the orbit around the landmark center and stops the tour.
+- advance(seconds): steps the simulation in fixed 1/60 s steps, then renders once, so stills match real time even when headless capture runs slow.
+- stats(): returns {fps, drawCalls, instances, seed, phase, counters, audioState}.
+- enableAudio(): as above.
+- snapshot(): read-only landmark state. All buttons are also callable as named functions on window.__atlantis.controls.
+Seed 360 by default, ?seed=N overrides. Same seed plus the same advance() calls must give identical instance matrices.
+
+HONEST TESTING AND SELF-TEST PANEL
+Clamp dt to 0.05 s, DPR <=2, pause when the tab is hidden, resize cleanly. Every HUD counter is tied to a visible event and must be readable in a frozen frame: count only what the viewer can see happen, never button presses or commanded targets. ?test=1 drives the checklist with advance(), samples instance matrices multiplied by mesh.matrixWorld across frames (including hidden, removed and failed instances), never compares counters with their own logs, and shows an on-screen PASS panel: one line per check with check name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Check finite matrices, reset determinism, audio context state and zero console errors. Screenshots, not booleans, prove the landmark is recognizable.
+
+WORK LOOP AND OUTPUT
+Build, open ?test=1, read the panel and console, fix every FAIL, retest; repeat until every line PASSes with 0 console errors. Capture 1280x720 and 390x844 at azimuths 0, 120 and 240, mid signature event, and night; inspect touch layout. Aim for 60 fps desktop and 30 fps on a real phone; report hardware and measured timings. Desktop phone emulation proves layout only. Mark anything not run UNMEASURED; never invent numbers. Chat-only models without tools: first give a zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

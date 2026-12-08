@@ -1,0 +1,54 @@
+BUILD REQUEST - PL-095 Slingshot Salvage - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-095-slingshot-salvage.html.
+
+===== BEGIN SPEC =====
+PL-095 "SLINGSHOT SALVAGE": build a playable retro vector arcade game in ONE self-contained index.html (inline CSS and JS, plain Canvas 2D, no libraries). Original game, no real brands or copyrighted characters.
+
+THE GAME
+- Classic glowing vector-CRT look: black screen, thin bright neon lines (green, cyan, magenta), phosphor glow (draw each line twice: a wide blurred pass plus a sharp core), faint scanlines and a slight screen curve vignette.
+- You fly a small tug ship with momentum (thrust, rotate, wrap-around screen edges). You have NO gun. Your only weapon is a tractor tether: hold Fire near a drifting rock (within 120 px) and a dotted elastic line locks onto it. The rock swings around you on a spring with real momentum. Release Fire to fling it.
+- Enemy saucers drift in and shoot slow glowing bullets. Fling rocks into saucers to destroy them. A flung rock that hits other rocks splits them (large to 2 medium to 2 small) and both pieces fly off with momentum that makes sense.
+- Combo: one flung rock that destroys several things before it stops shows "x2", "x3" and so on at the hit point, and the score multiplies.
+- Waves: each wave adds rocks and saucers. Every 3rd wave brings a big mothership with a shield ring that only a large rock can break.
+- 3 lives, extra life every 10,000 points. Game over screen, then an attract mode demo that plays itself until a key or tap.
+
+CONTROLS
+- Keyboard: arrows or WASD to steer and thrust, Space to tether and fling, P to pause.
+- iPhone: on-screen controls drawn in the same vector style: left thumb joystick, right button for tether. No page scroll or zoom while playing.
+
+POLISH
+- Retro sound made with Web Audio after the first tap or key: thrust rumble, tether hum that rises with swing speed, thunk on hits, explosion noise bursts, a 4-note heartbeat bass that speeds up as a wave nears its end.
+- Explosions are line-segment debris that spins and fades. Screen shake on big hits (small and short).
+- High score saved in localStorage, 3-letter initials entry arcade style.
+- Score drawn in a vector font made of line segments.
+
+RULES
+- One index.html only, no external files. Add <link rel="icon" href="data:,">.
+- Opens by double-click in desktop Chrome and on iPhone Safari. Full screen, clean resize, no scrollbars at 390x844 and 1280x720.
+- Steady 60 fps. Clamp frame time to 0.05 s. Pause when the tab is hidden.
+- Zero console errors.
+- Every counter (score, combo, lives, wave) changes only on the real event.
+- Test hook: window.__game = { score, lives, wave, rocks, saucers, tethered, combo, fps }. ?test=1 runs a scripted 30 s bot and prints PASS or FAIL to the console.
+
+WORK LOOP
+Build it. If you can run code, play it at both sizes, run ?test=1, read the console, take screenshots, then fix every FAIL and retest. The final answer is the full index.html in ONE code block, then the checklist with PASS or FAIL.
+If you are chat-only, check your code against the list and give one corrected file.
+
+CHECKLIST
+1. Glow and scanlines are visible in a screenshot. Text is readable.
+2. The tether locks only within 120 px and the swing has real momentum.
+3. Flung rocks destroy saucers and split rocks correctly.
+4. Combo x2 or higher is shown and scored.
+5. The mothership shield breaks only from a large rock.
+6. Touch controls work on iPhone with no scrolling.
+7. Sounds match events. No sound before the first input.
+8. High score and initials survive a page reload.
+9. Attract mode plays by itself.
+10. 60 fps, zero console errors, ?test=1 PASS.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

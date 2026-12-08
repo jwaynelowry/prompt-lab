@@ -1,0 +1,57 @@
+PL-117 — Silly String Madness v2: Carnival Coat-Down — Hard
+WHAT THIS TESTS: A first-person shooter whose "bullets" are real ribbon physics (strands that arc, droop, stick and drape over moving targets), coverage that you can actually SEE build up on each target, simple enemy AI, party-level game feel and sound, smooth performance with thousands of string segments, and honest self-testing.
+
+Build "Silly String Madness": a bright, chaotic, totally non-violent first-person carnival shooter in Three.js. I run around a carnival arena spraying neon silly string at goofy clowns and giant stuffed animals until they're wrapped head to toe in string, then they pop into confetti. It should look hilarious in a 20-second clip and be fun for 10 minutes.
+
+THE STRING (the star; most models fail here)
+- Holding the trigger fires a continuous stream from a chunky toy spray can in first-person view (the can shakes and the nozzle puffs).
+- Each squirt is a REAL ribbon: a chain of 12–24 points with simple verlet physics (gravity, light air drag, a little wiggle), drawn as a thin flat or tube ribbon about 1.5 cm wide that faces the camera. NOT dots, NOT straight lines, NOT bullets with trails.
+- Strands come out in a slightly random cone, change color in streaks (neon pink #ff3fa4, cyan #2ee6ff, lime #9dff3a, yellow #ffe23a, magenta #ff3ff0, purple #9b5cff), arc down under gravity, and droop as they fly.
+- When a strand touches something, the points that touched STICK to that spot and the rest drapes and hangs down. On a moving target, stuck points move with the target's body part (head, arm, belly), so the string travels and sways with it. On the ground, walls and props, string piles up and stays.
+- Named fails: strings that pass through targets, strings left floating in mid-air where a target used to be, string stuck to empty air, all strands the same color or shape, or string that vanishes the moment it hits.
+- Budget: up to 4,000 active strand points. Recycle the oldest ground strands first (fade them out), never the ones on living targets.
+
+TARGETS (built from primitives, no outside models, nothing copyrighted)
+- Clowns: friendly and goofy, never scary: round head, red nose, a curly wig in 4 color variants, a polka-dot suit, giant floppy shoes, and a waddle walk with a honk. They dodge a little, juggle, and run toward you, honking. 1 point per % coverage.
+- Giant stuffed animals (2–3x my height): an original teddy bear, a bunny with floppy ears and a long-necked plush giraffe, with stitched seams, button eyes and soft fuzzy shading. They lumber slowly and wobble, and their arms flop. They are worth 3x more.
+- COVERAGE YOU CAN SEE: each target has 30–60 hidden "coverage cells" spread over its body. A cell counts as covered only when stuck string is on it. Coverage % = covered cells / total cells. The target visibly gets more and more wrapped (the string really piles on). A color tint does NOT count as coverage.
+- At 100%: the target freezes in a funny pose, wobbles, then POPS into confetti and streamers with a party horn sound. The string on it falls to the ground and stays there.
+- A coverage ring over each target's head fills up as you spray it.
+
+ARENA
+- A sunny carnival lot about 60 x 60 m: a striped big-top tent wall, a ring-toss booth, a popcorn cart, balloon clusters that bob, stacked crates, a carousel that slowly spins, string lights, and a low picket fence around the edge. A gradient sky and soft shadows from one sun, plus colorful accent lights. Original signs only: "RING TOSS", "POPCORN", "SILLY STRING MADNESS".
+- Balloons pop when sprayed enough. Crates and booths collect string.
+
+GAMEPLAY
+- Waves: wave 1 has 4 clowns. Each wave adds more clowns and, from wave 3, giant plushies. Show "WAVE 3" big in the center between waves.
+- My spray can holds 100% juice. It drains while spraying and refills when I walk over refill cans that drop from popped targets. When it's empty it sputters.
+- If 3 clowns reach me at once, they honk and pie me (a cream splat covers the screen for 2 seconds). There is no health and no death: a pie just costs me 10 seconds of messy vision. The wave timer is the challenge (beat each wave in 60 s for a bonus).
+- Combo: popping targets within 3 s of each other multiplies the score (x2, x3, up to x5).
+- HUD: score, wave, targets left, juice meter, combo, and a crosshair. A start screen with title and controls, a pause screen on Esc, and R to restart. All numbers come from real events.
+
+CONTROLS
+- Desktop: click to lock the pointer, mouse look, WASD to move, Space to jump, hold left mouse to spray, Esc to pause, R to restart.
+- iPhone landscape: left virtual stick, drag right side to look, a big SPRAY button (hold), a jump button, and 44 px buttons.
+
+SOUND (Web Audio only, no files)
+A pssshhh spray loop that changes pitch with juice level, a squeaky splat when string hits, clown honks, a party horn and pop on each defeat, a carnival organ loop at low volume, and a mute button. The game must make sound (recordings capture it).
+
+BUILD CONTRACT
+Deliver ONE self-contained HTML file named silly-string-madness.html (or index.html if you have no file naming choice) with inline CSS and JS. Load Three.js and any add-ons (like PointerLockControls) from jsDelivr or unpkg with a PINNED version (r160 or newer) using an importmap. No build step and no outside assets. It must open straight from a file in desktop Chrome and iPhone Safari. No TODOs or placeholders.
+
+CAPTURE MODE (required, for automatic recording)
+Expose window.__silly with move(keys) where keys use 'w','a','s','d' (not 'KeyW'), spray(on), look(dYaw, dPitch) in small steps, and captureMode(on). In capture mode, the player hunts the nearest living target with LERPED yaw (smooth turning, never a snap), walks mostly forward at about 0.3x speed, strafes only when the target is well off-axis, and keeps spraying. Never call look() with big jumps like look(10).
+
+HONEST TESTING
+Also expose read-only state on window.__silly: targets (id, type, coverage %, alive, position), stuck strand count, active strand points, score, wave, juice and fps. Add ?test=1, which runs capture mode for 90 seconds and logs PASS/FAIL with numbers to the console and to window.__testResults:
+- At least 6 targets popped, including at least 1 giant plushie.
+- Coverage only rises when strand points are stuck on that target. For every popped target, at least 90% of its cells had stuck string when it popped.
+- Stuck points on a moving target stay within 5 cm of their body spot as it moves (max drift reported).
+- Zero strand points float in mid-air: every resting point is stuck to a target, prop or the ground, or is hanging from a stuck point.
+- Active strand points never go over 4,000.
+- The score equals the sum of popped-target points × combo, recomputed from the event log.
+- Capture mode: the yaw change per frame never jumps over 6°.
+- Average fps and worst 1% frame time, reported. Zero console errors.
+
+WORK LOOP AND OUTPUT
+If you can run code, use it: build, open it in a real browser, run ?test=1, read the console, and take screenshots at 1280x720 and 844x390 (iPhone landscape) of a clown half-covered, a giant plushie fully wrapped right before the pop, the confetti burst, and a string-covered arena. Look at them: the string must look like real silly string (thin, colorful, drooping and draped), and the clowns must look goofy and friendly. Fix and retest until every check passes. Never weaken a test to pass it. Mark anything you could not run as UNMEASURED and never invent numbers. If you are chat-only: first list each checklist item with how your code meets it, then give one corrected complete file. Final output: ONE complete HTML file (written to disk if you have file tools, otherwise in one code block), then the PASS/FAIL/UNMEASURED table with every measured number. No snippets.

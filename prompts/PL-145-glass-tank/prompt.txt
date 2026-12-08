@@ -1,0 +1,39 @@
+Build "GLASS TANK" (hook object: window.__tank): a clear studio tank of simulated water (SPH or PBF particles) that you can tilt and pour with the mouse or a finger.
+
+LOOK:
+- Style: contemporary photoreal product shot. A clear acrylic tank sits on a grey concrete table under a harsh gallery spotlight. The water has refraction, a readable surface, and caustics on the table. A second, slightly lower glass catch-bowl sits beside the tank. The tank fills at least 50% of the screen height in the first frame, already holding a settled body of water.
+- At least 1,200 particles. They must read as one connected liquid, not a sparse mist of dots. Keep the count in a range that can hold 50+ fps; do not jump to huge numbers.
+
+PLAY:
+- Drag on the tank (mouse or touch) to tilt it in that direction, up to a little past 90 degrees. Water sloshes under world gravity: the surface stays level in world space as the glass tips. The liquid must not rotate with the tank like a frozen block, and particles must not tunnel out through closed walls or the floor.
+- Tilting past about 80 degrees pours a stream into the catch-bowl. spilled increments only as particles visibly leave the tank and land in the bowl or on the table. A RESET rights the tank and returns every particle to it (spilled back to 0, inTank back to the start count).
+- Dragging a finger or a glass paddle through the water makes a visible splash or wake.
+- Slow auto-orbit at start; drag off the tank to orbit, pinch or wheel to zoom. setCameraOrbit works as usual.
+
+SOUND: a slosh whose intensity follows how hard you tilt, a pouring stream, drip ticks as stragglers fall, and a glass clink when the tank hits its tilt stop.
+
+COUNTERS (stats()): particles (total), inTank, spilled, fps.
+
+CHECKS for ?test=1:
+1. 1,200+ particles in a clear tank, reading as a connected body of water (not a sparse mist); glass, water and table caustics are readable in the first frame.
+2. Dragging tilts the tank; water settles so the surface is level in world space; particles do not tunnel out through closed walls.
+3. Tilting past ~80 degrees pours into the catch-bowl; spilled increments only as particles visibly leave the tank; RESET returns them.
+4. Dragging a finger or paddle through the water makes a visible splash or wake.
+5. 50+ fps with 1,200+ particles, touch tilt works, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: particles tunnel through the walls; water rotates with the glass like a frozen block instead of sloshing under gravity; a sparse mist of dots instead of a body of water; spilled ticks without particles leaving the tank; pours upward; black or empty first frame.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.

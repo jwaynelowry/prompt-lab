@@ -1,0 +1,47 @@
+PL-092 "ICEBREAKER: Reach the Lighthouse Before Dark": build a self-running cel-shaded voyage in a single HTML file using Three.js (CDN). A small red icebreaker ship smashes a channel through a frozen sea to reach a lighthouse where a stranded research crew is waiting, before the sun sets. Everything procedural. No real ships, flags or logos; the hull reads only "NORTH STAR 7".
+
+THE RUN (fixed seed 92, 90 to 120 s, then replay with the next seed)
+- The sea is a white ice sheet 400 x 400 m with cracks. The lighthouse is 300 m away, visible from the start as a tiny blinking light on the horizon. A "Distance: 300 m" readout counts down from the real ship position.
+- The ice is split into at least 1500 floes made by a Voronoi (or similar) cut done in code, each floe a thin extruded slab (instanced). The ship's bow is a wedge. When the bow touches a floe, the floe cracks: it splits into 2 to 4 smaller pieces along a visible new crack line, the pieces are pushed aside and tilt, rock on the dark water and bump into each other (no overlaps over 10 percent of a piece's area, no piece passing through the hull). Broken floes are never deleted while visible.
+- Ice thickness changes along the route (seeded): thin grey ice the ship cuts through at full speed, thick blue-white pressure ridges that slow it to almost zero. The ship then backs up 15 to 25 m and rams again (at least 3 rams in seed 92). The speed readout "Speed: 4.2 kn" must match the real motion.
+- The stake: a sun clock. The sun sinks from 25 degrees to 0 over the run; the light turns gold, then pink, then blue. "Daylight left: 01:12" counts the real remaining time to sunset. In the last 20 s the lighthouse beam starts sweeping (a visible volumetric cone made with additive geometry) and the crew fires 3 red flares (particle trails) at fixed moments.
+- Wildlife (all low-poly): a line of at least 12 penguin-like birds (not any branded character, just simple black-and-white birds) waddle along the channel edge and hop into the water when the ship passes within 20 m; a seal lifts its head from a hole.
+- Payoff, success: the ship reaches the lighthouse jetty, horn blasts twice, 6 tiny crew figures walk down a gangplank one after another, the camera cranes up and back to show the whole black zig-zag channel the ship carved behind it across the white sheet, then aurora curtains appear in the sky (shader ribbons in green and violet). Banner: "RESCUED: 6 / 6 WITH 00:09 OF DAYLIGHT LEFT" (real numbers).
+- Payoff, fail (some seeds): darkness falls 50 m short; the ship's searchlight comes on and the banner reads "STOPPED AT 50 m. RESCUE AT DAWN" with the real distance. Seed 92 must succeed, seed 93 must fail.
+
+STYLE: cel-shaded (toon materials with 3 to 4 bands, clear dark outlines on the ship, lighthouse and floe edges via an inverted-hull or edge pass), bold flat colours: red hull, white ice, near-black water, orange sunset. Snow spray particles at the bow (at least 1500 at full ram), black smoke puffs from the funnel that thicken during rams.
+
+CAMERA DIRECTOR: chase cam behind and above the ship, bow close-up during rams (floes cracking fill the frame), side tracking shot, drone shot straight down (the channel and the floe field look like a cracked map), and the final crane. Shots 5 to 10 s, eased, no snap. Drag orbits; resumes after 5 s.
+
+SOUND (after tap): low engine hum that rises with speed, cracking ice crunches (one per real floe crack, rate-limited to 20 per second), a heavy boom per ram, horn, flare pops, a calm pad for the aurora.
+
+HUD: "Distance", "Speed", "Daylight left", "Floes cracked: N" (real cracks), "Rams: N" (real rams). Buttons: Restart, Next seed, Steer (on touch or arrow keys the viewer may steer left and right; otherwise the autopilot follows the thinnest-ice route).
+
+TEST HOOK: window.__sim = { seed, t, distance, speed, daylight, floes, cracked, rams, rescued, ending, maxOverlap, fps }. ?test=1 runs seeds 92 and 93 at 6x and prints PASS/FAIL for: endings match seeds; maxOverlap under 10 percent; no floe inside the hull; distance never increases except during a backup.
+
+RULES FOR EVERY BUILD
+- ONE self-contained index.html: inline CSS and JS, libraries only from a public CDN (three.js e.g. https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js via an import map), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,">.
+- Must open by double-click in desktop Chrome and on iPhone Safari with touch; full screen, clean resize, no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2, clamp frame time to 0.05 s, pause when the tab is hidden.
+- Zero console errors or warnings. Never log per frame.
+- Sound only via Web Audio generated in code, after the first tap ("Tap for sound" hint until then), only on the real event.
+- Public-safe: no real people, brands, logos or copyrighted characters.
+- Every counter changes only on the real event it names (never a timer that fakes it) and is mirrored in window.__sim.
+- Frozen frames readable: text at least 14 px, contrast at least 4.5:1.
+- Fixed seed; ?seed=N changes it.
+
+WORK LOOP (do this yourself before answering)
+1. Build the file. 2. If you can run code: open it at 1280x720 and 390x844, run ?test=1, read the console, screenshot, use every control. 3. Mark each checklist item PASS or FAIL with the measured number; PASS only when visibly true on screen; UNMEASURED if you could not measure. 4. Fix every FAIL and retest until all pass or you run out of turns. 5. Final answer: the complete index.html in ONE code block, once, then the checklist with PASS/FAIL. Nothing else.
+If you cannot run code (chat only): T2 trace the code against the checklist with zero code shown; T3 give one corrected complete index.html, once.
+
+CHECKLIST
+1. Screenshot at 3 s: red ship, white ice field, lighthouse light visible on the horizon, toon outlines visible.
+2. At least 1500 floes; the bow visibly splits floes along new crack lines, pieces tilt and drift aside, nothing vanishes.
+3. Thick ice stops the ship and it backs up and rams at least 3 times in seed 92; Speed and Distance match real motion.
+4. The sun visibly sinks and the colours shift gold to pink to blue; Daylight left counts real time.
+5. Birds hop into the water when the ship passes close.
+6. Seed 92: 6 crew figures walk off, crane shot shows the whole carved channel, aurora appears, banner numbers real.
+7. Seed 93: fails short with the real distance in the banner.
+8. Floes never overlap more than 10 percent and never enter the hull (test hook).
+9. Camera shots change at least 8 times with no snap.
+10. Crunch sounds line up with real cracks; no sound before tap.
+11. About 60 fps desktop with all floes, 30 or more on iPhone; zero console errors; ?test=1 PASS.

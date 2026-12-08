@@ -1,0 +1,45 @@
+PL-105 — Ravine Run: Front-Seat Steel Coaster (Realistic First-Person) — Hard
+WHAT THIS TESTS: Arc-length track geometry, energy-plausible gravity physics, seat-anchored first-person camera and photoreal procedural PBR in one file.
+
+Build a realistic, first-person roller coaster ride in Three.js. The rider sits strapped into the FRONT SEAT of a fictional steel coaster called "Ravine Run." It must feel like a real ride filmed from a seat, not a neon tube or a camera floating along an abstract spline.
+
+RIDER VIEW
+Default view is first-person from the front seat. The lap bar, padded seat edges, the car nose, the front wheel trucks and the two rails ahead stay visible in the lower frame. The camera is a child of the seat transform: eye about 1.1 m above the seat pan and behind the nose. It looks along the track tangent and banks with the car; the horizon only tilts as much as the track's bank angle allows. Add small damped vibration tied to speed and rail joints, never violent shaking. Click/drag (mouse) or one-finger drag (touch) lets the rider look around freely; the track keeps moving the car, and Recenter or a timeout eases the view back to forward. No camera cuts unless the rider asks for them; an optional labeled Trackside view is allowed.
+
+THE COURSE (one continuous closed circuit)
+Station with loading platform, canopy and gates → dispatch → chain lift hill with anti-rollback clacks → crest with a short real hesitation → dramatic first drop toward a lake surface → banked turns through a rock ravine → two or three airtime hills, each lower than the one before → a rough-cut rock tunnel → descending helix → magnetic brake run → final block brake → return to the SAME station. The loop closes with continuous position, tangent, bank and curvature at the seam. Ride time 75–110 s at real time. Vertical loops and inversions are not required; prefer believable family-thrill geometry. All dimensions are fictional design targets: lift ~45–55 m, top speed roughly 25–30 m/s.
+
+TRACK ENGINEERING
+Build the centerline as a closed curve, then reparameterize it by arc length (a dense lookup table, with error under 1 cm). Build frames using parallel transport plus an explicit, continuous bank-angle profile; no Frenet flips at inflections. Both rails come from the same frame at ±gauge/2 (gauge ~1.0 m, constant), so they stay parallel and continuous. Add a spine/box tube, regularly spaced ties, rail joints, catwalk on the lift, chain trough, brake fins, steel support columns with braces and concrete footers that actually reach the terrain. Supports may touch only the terrain and their planned track attachment points.
+
+TRAIN
+Use 4–6 cars, each with a lap bar, seats and front/rear wheel trucks (road, side and upstop wheels). Every truck sits on the curve at its own arc-length position, with true arc-length spacing between trucks and between cars, so cars bend through curves and never use chord shortcuts. Each car body orients from its two trucks. Seated rider figures in the other cars are optional and simple.
+
+PHYSICS (simplified model; label it so in the UI: "simplified physical model, not engineering-certified")
+Use a fixed-timestep integrator (e.g. 120 Hz with an accumulator). Motion is along arc length: a = −g·d(mean car height)/ds − rolling resistance − aerodynamic drag·v²/total mass. Sample all car heights at their actual arc-length offsets so gravity and potential energy refer to the whole train consistently. Motorized exceptions are explicit and limited: station tires, the chain lift at constant speed, and brake zones with capped deceleration. Tune initial energy and hill heights so the train reaches the brakes by physics. No fake minimum speed, no teleports, no speed clamps outside powered/brake zones. If a design would stall, fix the geometry, not the numbers. Compute G-force as the rider-frame specific force (curvature v²κ combined with gravity in the car frame, with the correct sign: positive sits you down, under 1 means airtime). If you can't verify the sign, label the readout "approx."
+
+ENVIRONMENT AND MATERIALS
+Make it photoreal-leaning with procedural assets only: terrain with noise heightfield, layered rock cliffs and ravine walls, a gravel ballast strip, conifer and deciduous trees (instanced), a lake with a gently animated normal surface and plausible reflection, distance fog and atmospheric perspective, a sky gradient or Sky shader with sun. Use MeshStandard/Physical materials with restrained roughness and metalness: painted steel, galvanized supports, worn rails, plastic and vinyl seats, concrete, wood platform. Generate textures procedurally (canvas/noise/shader) and use a PMREM-generated environment. Use real shadows from the sun, ACES tone mapping and correct color space. Keep scale believable: trees 15–30 m, a station people could plausibly use. No external images, models, HDRIs, fonts or audio.
+
+SOUND (Web Audio, procedural, unlocked on first input)
+Chain clank tied to lift progress, anti-rollback clacks at actual dog crossings, rail-joint clicks on actual joint crossings by the front truck, wind noise scaled by measured speed, low-pass muffling inside the tunnel, brake hiss/whine in brake zones, station ambience. No copyrighted music. Mute is available.
+
+HUD AND CONTROLS
+Keep the HUD minimal and truthful: speed (km/h and mph), height above the lake, G (vertical), ride timer and a section name. It must be collapsible. Controls: Ride/Dispatch, Pause, Recenter, Fullscreen, Mute, Reduced Motion (disables vibration and FOV widening; no forced interaction), Quality (shadow/foliage scaling) and a labeled Speed ×1/×2 toggle that defaults to ×1 real time. Use ≥44 px touch targets and ≥14 px text, keyboard shortcuts, and contrast ≥4.5:1. At 390×844 the HUD must not cover the track ahead.
+
+BUILD CONTRACT
+Deliver ONE index.html: inline CSS/JS, Three.js and addons pinned to an exact version from a public CDN via import map, and a data-URI favicon. Clamp DPR to ≤2, pause when the tab is hidden, resize cleanly. Use fixed seed 105 for terrain, trees and rocks, so reset is deterministic.
+
+HONEST TESTING
+Expose read-only window.__sim snapshots: seed, s (arc length), v, section, height, G, time, lap count, energy terms and timings. Put actions on window.__controls (dispatch, pause, seek, setSpeed, recenter, reset). Running ?test=1 executes an accelerated fixed-step simulation and measures actual rendered transforms and colliders, never self-set flags:
+- Rail gauge: sample ≥500 positions from the actual rail meshes/world transforms; gauge error ≤5 mm, no gaps at segment seams or the loop seam.
+- Clearance: raycast or sample a train envelope against terrain, rocks, tunnel walls and supports, allowing only planned tie/support contacts; report the minimum clearance.
+- Attachment: truck positions lie on the rails within 1 cm; the unshaken camera pivot stays within 1 cm of its seat anchor in world space every frame; render vibration is a separate bounded local offset of at most 2 cm; car orientation matches the measured direction between its trucks.
+- Speed truth: compare the HUD speed with Δs/Δt from independently sampled arc-length positions, and confirm arc-length distances against densely summed chord lengths (chord-vs-arc error <0.5%).
+- Energy: total energy only decreases outside powered/brake zones; the train completes station-to-station without stalling; ride time is within 75–110 s at ×1.
+- Events: joint and clack sound triggers match the counted geometric crossings.
+- Matrices are finite and the console has zero errors.
+Log measured PASS/FAIL to console.info and window.__testResults.
+
+WORK LOOP AND OUTPUT
+Build, test, fix, retest with real tools. Capture screenshots at station, lift, drop, tunnel, banked turn and return, at both 1280×720 and 390×844. Screenshots prove look and layout only, not physics. Target 60 fps desktop and 30 fps on a real mobile device; report the hardware and timings. Desktop phone emulation proves layout only. Mark anything not run as UNMEASURED; never invent results. Chat-only fallback: T2 zero-code checklist audit, then T3 one corrected complete file. Output ONE complete HTML code block plus the measured checklist (PASS/FAIL/UNMEASURED). No snippets.

@@ -1,0 +1,53 @@
+BUILD REQUEST - PL-138 Dragonfall Keep - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-138-dragonfall-keep.html.
+
+===== BEGIN SPEC =====
+Build "DRAGONFALL KEEP" (hook object: window.__keep): a detailed 360 voxel diorama of a mountain castle at dusk under attack by an original dragon.
+
+THE LOCATION (detailed):
+- A castle on a snowy cliff: outer curtain wall with 4 round towers, a gatehouse with a working portcullis, a courtyard with a well, a stable with horses, a blacksmith forge glowing orange with sparks, a great hall with stained-glass-colored windows, a tall central keep with a banner (plain colors, no symbols), a village of 12 houses outside the walls, and a frozen waterfall down the cliff.
+- Dusk sky going from orange to deep blue, torches on the walls flickering.
+
+THE PEOPLE (at least 80 voxel figures):
+- 30 guards patrol the wall walkways in pairs, 20 archers on the towers, a blacksmith hammering at the anvil (sparks per hit), villagers carrying water and firewood, kids near the well, horses in the stable.
+
+THE EVENT (starts at 15 s, and on the "DRAGON" button):
+- A huge original dragon (crimson cube body, wings of at least 20 segments that flap with a real up and down stroke, a long segmented tail, a horned head) flies in a wide circle around the castle, then dives and breathes a cone of fire (at least 1,500 fire particles: yellow core, orange edge, black smoke).
+- Wooden roofs it hits catch fire and burn voxel by voxel, turning to charred black cubes and collapsing. Fire spreads to touching wooden blocks only, never across stone.
+- The portcullis drops, villagers run inside the gate, archers fire volleys of arrows (visible arrow streaks) that stick in the dragon's wings, and a bucket brigade line forms from the well to the nearest fire, passing buckets hand to hand; each splash puts out the fire it lands on.
+- After 25 arrow hits the dragon roars, drops a few wing scales, and flies away over the mountains. Burned roofs stay burned.
+
+SOUND: wind, wing whooshes in time with each flap, a deep roar, fire crackle that gets louder near the flames, arrow twangs, the blacksmith's hammer, buckets splashing, a castle bell.
+
+COUNTERS (stats()): arrowHits, roofsBurning, firesOut (increments only when a splash puts out a fire), villagersInside.
+
+CHECKS for ?test=1:
+1. 80+ figures with walk cycles: guards patrol in pairs, the blacksmith hammers with sparks.
+2. Dragon wing flaps match the whoosh sound, and it never flies through towers.
+3. Fire spreads only across wood (never stone), and burned blocks turn black and collapse.
+4. The bucket brigade passes buckets hand to hand, and firesOut matches the real number of fires put out.
+5. Dragon leaves after exactly 25 arrow hits; 50+ fps during fire, draw calls <= 40.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets, no downloaded models or textures. Three.js only, with exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- Everything is built from cubes: the world uses InstancedMesh voxels (at least 30,000 cubes total) in at most 40 draw calls. Characters and monsters are also made of cubes, with simple jointed parts (head, body, arms, legs) that swing in a visible walk cycle. No character is a single static box.
+- 360 diorama: the whole location sits on a floating cut-away block with visible soil and rock layers on all four sides, so it looks good from every angle. Slow auto-orbit at start; drag or swipe to orbit, pinch or wheel to zoom, double-tap a character to follow it, double-tap empty space to return.
+- It must look great in the very FIRST frame: bright enough to read (no muddy dark scene; at night use strong moonlight plus warm lights), the location fills at least 60% of the screen height, and characters are big enough to see their arms and legs move.
+- Characters never walk through walls, water or each other (no more than 10% overlap), never float, and never stand still for more than 6 s unless the task says so.
+- SOUND (required): all sound made in code with Web Audio (no files). Show a small "🔊 TAP FOR SOUND" chip; on first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, drawCalls, voxels, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every counter on screen counts a real event you can see happen. No fake numbers.
+- Labels and HUD never cover the action and are readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters or creatures. All designs original.
+
+FAILURE MODES TO AVOID: dark or empty first frame; characters as single boxes or sliding without leg motion; people walking through walls or each other; a monster that clips through buildings instead of knocking them apart; counters that tick on a timer instead of real events; frame rate collapsing during the big event.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors", "draw calls <= 40" and "30,000+ voxels". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

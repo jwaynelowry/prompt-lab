@@ -1,0 +1,14 @@
+PL-119 — Tornado in a Jar — Easy
+WHAT THIS TESTS: particle motion, glass rendering, color and simple interaction, plus whether it looks good enough to stop someone scrolling.
+
+Build "Tornado in a Jar" as ONE self-contained HTML file (inline CSS/JS, canvas 2D or WebGL, any library from a pinned CDN). It must open straight from a file in desktop Chrome and iPhone Safari.
+
+- Show a big glass mason jar centered on a dark wooden shelf, with a soft spotlight from above. The glass has a highlight streak, a visible rim and a lid, and the background is slightly blurred through it.
+- Inside sits a layer of rainbow glitter sand made of 3,000+ particles.
+- Tap or click the jar: a tornado spins up inside. The particles lift off the bottom, spiral upward in a funnel that is narrow at the bottom and wide at the top, glitter as they turn, and the funnel wobbles side to side. Hold to make it stronger; let go and it slowly dies, and the sand rains back down and settles into a new pile.
+- The particles never leave the jar or pass through the glass.
+- Buttons: Rainbow, Lava (orange/red with glowing embers), Galaxy (purple/blue with tiny stars), and Snow (white flakes).
+- Web Audio only (no files): a whoosh that rises with spin speed and a soft patter as the sand lands, starting after the first tap, with a mute button.
+- Smooth 60 fps on laptop and iPhone. No console errors.
+
+If you can run code: open it, test each button and a long hold, take a screenshot mid-tornado, and fix anything broken. Output ONLY the final complete HTML file in one code block, then a short PASS/FAIL list (mark anything you couldn't test as UNMEASURED).

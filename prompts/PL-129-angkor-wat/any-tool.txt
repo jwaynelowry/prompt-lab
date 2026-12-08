@@ -1,0 +1,53 @@
+BUILD REQUEST - PL-129 Angkor Wat - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-129-angkor-wat.html.
+
+===== BEGIN SPEC =====
+PL-129 — Angkor Wat: Equinox Sunrise, Mirror Pool & Jungle Reclaim (Cambodia) — Hard
+WHAT THIS TESTS: Concentric stepped temple massing, true cube-instance reflections, solar alignment and reversible organic overgrowth.
+
+Build a detailed, interactive 360° voxel landmark diorama in Three.js. Make it beautiful, dramatic and genuinely explorable, not a static postcard. The signature event must look great in a single screenshot.
+
+ARCHITECTURE AND ISLAND
+Build a respectful Angkor-inspired temple island. A wide square moat (#3E6E6A water) surrounds the complex; a long western causeway crosses it to an entrance gallery. Inside, three concentric rectangular galleries rise in steps, each higher than the last, with steep stairs. On top, a quincunx of five lotus-bud towers: central tower 40 units above the moat, four corner towers 28. Every tower is a stack of corbelled tiers that bulge then taper to a bud tip; never a plain cone or pyramid. Gallery walls carry abstract relief bands as patterned cube rows; no carved faces, deities or statues. Sandstone gray-ochre #8E8470, laterite bases #A0522D, moss #4E6B3A. Two rectangular reflecting pools sit north and south of the causeway. Surround with sugar palms, jungle canopy, tiny visitors and a few boats. Finish the island underside.
+
+THREE INTERACTIVE MECHANISMS
+1. SIGNATURE EVENT — Equinox Sunrise & Mirror Pool: a date slider (equinox, summer solstice, winter solstice) plus a sunrise timeline. At equinox the sun rises directly over the central tower when seen from the "Causeway View" camera at the western entrance; at the solstices it rises visibly left or right of it. The reflecting pools show the five towers upside down using mirrored cube instances, not a mirror texture, render target or flat plane. Tapping a pool launches expanding ripple rings that distort only the reflected cubes, then settle. At sunrise, pink lotus blooms (#F28DB2) open across the pools one by one.
+2. Jungle Reclaim: a 0–100% "centuries" slider grows strangler-fig root chains (#6B5A45) that climb gallery walls and tower tiers, trees that sprout from roofs, moss spreading over blocks, and a seeded set of tilted or fallen stones. Roots must stay attached: each root cube touches wall or another root. Returning to 0% restores every original block within 0.01 units. Label this an interpretive scenario.
+3. Monsoon Moat: a Rain button raises the moat up to 2 units, floods the pools edge to edge and sends rain rings across every water surface; Dry lowers it back. The causeway stays above water. Boats rise with the water and never clip the banks.
+
+LANDMARK CHECKLIST AND INDEPENDENT TESTS
+Count five tower peaks from the top view and verify the central is tallest. Sample >=150 reflected cubes: each mirrors its source about the pool surface within 0.05 units. At equinox sunrise, measure the angle between the sun direction and the camera-to-central-tower direction from Causeway View: <=2°; at each solstice: >=10°. Root connectivity: every root cube lies within 1.1 units of a wall cube or root cube. Reclaim restore error <=0.01 on >=200 blocks. Moat level never reaches causeway deck height. Include these alongside 360° completeness, night readability, touch controls, batching, finite transforms, audio and console checks.
+
+FAILURE MODES (any of these is a FAIL)
+Plainly: towers as smooth or cubic cones with no bud bulge; reflection as a texture, sky color or mirror plane; galleries flattened into one level; roots floating off walls; the sun rising in the same spot every season; jungle covering the temple so it no longer reads.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls and post-processing from three/addons/ are allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures, particles and effects are equal-edge BoxGeometry instances; no smooth spheres, cones, planes or textures standing in for shapes. Different coherent cube grid sizes are allowed. Batch with InstancedMesh: target 20,000–70,000 cubes and <=80 main-camera draw calls measured from renderer.info.render.calls, excluding shadow passes. HTML labels allowed. Dimensions are design targets, not surveys. Label uncertain reconstructions, legends and simplified physics as interpretive; invent no history and no statistics. No real people's likenesses, no statues of people or deities, no logos or brand text.
+
+FINISH AND CONTROLS
+Finish terrain sides and underside so no view shows hollow shells or missing back faces. Mouse orbit/wheel zoom; iPhone touch one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Smooth Auto 360 Tour, Reset, Pause, Mute and Reduced Motion; any manual input stops the tour. Lighting cycle Day / Golden / Night plus an auto cycle: every surface stays readable at night (no near-black silhouettes), warm lamps glow, real shadows move with the sun. Animate >=12 grounded cubic figures whose feet stay on walkable surfaces. Collapsible controls: >=44px targets, >=14px text, keyboard shortcuts, contrast >=4.5:1. At 390x844 the collapsed HUD covers <=25% of the screen and never covers the landmark center.
+
+SOUND (REQUIRED, PROCEDURAL WEB AUDIO)
+Recordings must capture the scene's own sound, so a silent build fails. Show a visible "🔊 TAP FOR SOUND" chip until audio is running. Create exactly ONE AudioContext, on the first tap, click or key press, never at page load. Route every sound through one master GainNode set to 0.6, into a DynamicsCompressorNode, into the destination. Synthesize everything with oscillators, filtered noise and envelopes; no audio files. Sounds fire from real on-screen events, never from a blind timer: dawn bird chirps that start with the sunrise timeline; cicadas at dusk; a water plink and soft swirl for each pool tap; a deep bowl-bell tone at the moment of equinox alignment; rain patter scaled to rainfall; leafy creak while roots grow. Mute sets master gain to 0; the chip hides once the context is running. window.__angkor.enableAudio() does exactly what the first tap does (creates or resumes the same single context) so a recorder can switch sound on.
+
+CAPTURE HOOKS
+Define window.__angkor at module top level, ready by the first rendered frame:
+- setCameraOrbit(azimuthDeg, elevationDeg, radius): places the camera on the orbit around the landmark center and stops the tour.
+- advance(seconds): steps the simulation in fixed 1/60 s steps, then renders once, so stills match real time even when headless capture runs slow.
+- stats(): returns {fps, drawCalls, instances, seed, phase, counters, audioState}.
+- enableAudio(): as above.
+- snapshot(): read-only landmark state. All buttons are also callable as named functions on window.__angkor.controls.
+Seed 360 by default, ?seed=N overrides. Same seed plus the same advance() calls must give identical instance matrices.
+
+HONEST TESTING AND SELF-TEST PANEL
+Clamp dt to 0.05 s, DPR <=2, pause when the tab is hidden, resize cleanly. Every HUD counter is tied to a visible event and must be readable in a frozen frame: count only what the viewer can see happen, never button presses or commanded targets. ?test=1 drives the checklist with advance(), samples instance matrices multiplied by mesh.matrixWorld across frames (including hidden, removed and failed instances), never compares counters with their own logs, and shows an on-screen PASS panel: one line per check with check name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Check finite matrices, reset determinism, audio context state and zero console errors. Screenshots, not booleans, prove the landmark is recognizable.
+
+WORK LOOP AND OUTPUT
+Build, open ?test=1, read the panel and console, fix every FAIL, retest; repeat until every line PASSes with 0 console errors. Capture 1280x720 and 390x844 at azimuths 0, 120 and 240, mid signature event, and night; inspect touch layout. Aim for 60 fps desktop and 30 fps on a real phone; report hardware and measured timings. Desktop phone emulation proves layout only. Mark anything not run UNMEASURED; never invent numbers. Chat-only models without tools: first give a zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

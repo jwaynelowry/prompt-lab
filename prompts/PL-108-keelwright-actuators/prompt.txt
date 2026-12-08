@@ -1,0 +1,34 @@
+PL-108 — Keelwright Actuators: Blueprint Engineering Firm & Exploded Mechanism — Hard
+WHAT THIS TESTS: High-contrast technical blueprint layout, accessible exploded SVG assembly, and precise interactive callouts without dashboard chrome.
+
+Build ONE self-contained website for a fictional precision aerospace/robotics actuation firm named "Keelwright Actuators." Audience: mechanical and systems engineers evaluating a partner for flight-grade mechanisms. This is a DESIGN-FIRST engineering brand site with an interactive exploded mechanism—not a SaaS console, not a generic robotics landing page, not purple gradients.
+
+ART DIRECTION
+Dark blueprint field (#0B1220) with cyan construction lines (#5EEAD4 at low opacity), paper-white type (#F8FAFC), and caution amber (#F59E0B) for active states. Monospace for labels/part numbers; geometric sans for headlines. Type scale: display 40–56px, H2 24–32px, body 16px, part labels 12–13px mono. Layout reads like a plotted sheet: ruled margins, title block in the corner, grid ticks. Dense but calm. No glass cards, no bento hero, no stock photos. Hero pairs a terse engineering headline with a large self-drawn SVG of a linear actuator cutaway on construction lines.
+
+SECTIONS (5–7, anchored nav + mobile menu)
+1) Nav with wordmark "KEELWRIGHT", section anchors, and "Inspect mechanism" CTA; mobile drawer with focus trap, Escape, and visible focus.
+2) Hero + title-block meta (fictional drawing no. KW-AX-204, rev B—labeled demo).
+3) Capabilities — four technical cards (vacuum-rated seals, harmonic reducers, cold-soak materials, telemetry harnesses) with line-icon SVGs.
+4) Exploded Mechanism Lab — interactive SVG (below).
+5) Spec strip — three selectable actuator families (Lite / Flight / DeepCold); selecting one updates torque, mass, and temp range from a fixed demo table; values must match the table exactly.
+6) Process accordion — Design → Prototype → Qualify; one panel open; keyboard operable.
+7) Contact — demo form; submit shows "Demo—nothing sent"; no network/passwords/payments.
+
+EXPLODED MECHANISM LAB
+Self-drawn SVG of a linear actuator with ≥6 labeled parts: housing, ball screw, nut, motor, encoder, end effector. A range input (0–100) drives explosion distance; parts translate along their axes without overlapping labels at mid values. Clicking/tapping a part or its legend row highlights that part, dims others, and reveals a detail panel with part number + one-sentence function. Include Assemble / Explode buttons and Reset. All parts remain keyboard-focusable (tab to part, Enter selects). Reduced motion: jump to positions without easing. Label illustration "Interpretive demo geometry — not a certified drawing."
+
+MOTION & A11Y
+prefers-reduced-motion respected. Contrast ≥4.5:1 (cyan on dark only where large or bold). Focus rings visible on dark UI. Targets ≥44px. Semantic landmarks. No dead controls.
+
+RESPONSIVE
+No overflow at 1280×800, 768×1024, 390×844. On phone, exploded view stacks above the detail panel; legend remains usable.
+
+BUILD CONTRACT
+ONE index.html: inline CSS/JS; CDN ok; no build; data-URI favicon; SVG/canvas only; Chrome + iPhone Safari. All specs labeled demo/synthetic. No real aerospace affiliations or performance guarantees.
+
+HONEST TESTING
+Build, screenshot desktop/phone, keyboard through explosion and family selector, verify table arithmetic/consistency, fix, retest. Independent DOM/SVG geometry checks—not self-set flags. Zero console errors. UNMEASURED if unrun. Chat-only: T2 audit, T3 one corrected file. Same prompt every model.
+
+OUTPUT
+ONE complete HTML code block, then PASS/FAIL/UNMEASURED for scoring checks. No snippets.

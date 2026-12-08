@@ -455,6 +455,163 @@
     "website": "https://wikiwayne.com/prompts/grand-opening-night"
   },
   {
+    "id": "PL-090",
+    "slug": "vault-12",
+    "title": "Vault 12",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A live 'Wheels aligned N/12' that can go backwards against a real 90 s alarm clock: will it crack in time?.",
+    "checks": [
+      "All 12 wheels + fence readable in one cutaway frame",
+      "wheels pick up in real lock order",
+      "Counter rises only on measured alignment (<1 deg) and drops on at least 2 setbacks (seed 90)",
+      "Countdown is real time (10 s = 10 s +/- 0.2)",
+      "Seed 90 cracks (fence drop, 8 bolts one by one, door swing, gold room)",
+      "seed 91 ends in alarm with the real count",
+      "60 fps desktop, 0 console errors, ?test=1 PASS"
+    ],
+    "path": "prompts/PL-090-vault-12",
+    "sha256": "16de0f21d2b4bfd15d55f195fae48a686e3ee33956fe9fba4f2a901b554a089c",
+    "website": null
+  },
+  {
+    "id": "PL-091",
+    "slug": "ring-count",
+    "title": "Ring Count",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Watch a tree live through droughts, fires, lightning and a whole village, then a saw slices the trunk and every event you saw is written in the rings.",
+    "checks": [
+      "Crown never clipped while growing",
+      "seasons distinct in frozen frames",
+      "Each event visible on the hill with caption",
+      "village rises and falls, swing rope stays",
+      "Year ends at exactly 300",
+      "cut face fills 70%+ of screen height with countable rings",
+      "Drought rings thin and dark, fire catface notches, lightning crack",
+      "labels point to the right ring (test hook)",
+      "60 fps, 0 errors, ?test=1 PASS"
+    ],
+    "path": "prompts/PL-091-ring-count",
+    "sha256": "e0954e31e306e9c1a7a96a7efd35712a21c4183bb1068dc39e82750abfdda7c4",
+    "website": null
+  },
+  {
+    "id": "PL-092",
+    "slug": "icebreaker",
+    "title": "Icebreaker",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A tiny red ship rams through 1500 cracking ice floes racing a setting sun to rescue 6 stranded crew; the crane shot reveals the whole carved channel.",
+    "checks": [
+      "1500+ floes",
+      "bow splits floes on new crack lines, pieces tilt and drift, none vanish",
+      "At least 3 back-up-and-ram cycles in seed 92",
+      "Speed and Distance match motion",
+      "Sun sinks with gold-pink-blue shift",
+      "Daylight left is real time",
+      "Seed 92 rescue (6 crew, crane over channel, aurora)",
+      "seed 93 stops short with real distance",
+      "No floe overlap >10% or inside hull",
+      "60 fps",
+      "?test=1 PASS"
+    ],
+    "path": "prompts/PL-092-icebreaker",
+    "sha256": "e040dca4a7b929b51ee554ef4a3e5b326b0d0943ad18f1f078b60ed530f73380",
+    "website": null
+  },
+  {
+    "id": "PL-093",
+    "slug": "pixel-loom",
+    "title": "Pixel Loom",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "A mystery picture appears one thread at a time from the bottom up; you keep watching to guess it, and the helper robot fixes snapped threads on the way.",
+    "checks": [
+      "Crisp integer-scaled pixels, 48+ warp threads",
+      "Every row shows shed open + shuttle pass + beater",
+      "plain-weave over-under visible",
+      "3 snaps each mended by the robot, knots stay visible, counter matches",
+      "Final grid matches target cell by cell",
+      "title card numbers real",
+      "Next picture weaves a different scene",
+      "60 fps on iPhone",
+      "?test=1 PASS"
+    ],
+    "path": "prompts/PL-093-pixel-loom",
+    "sha256": "53541dc1bb8b18c36401a42f482ea74cf955bbbc1eb4603450b0a88bcd6b22c4",
+    "website": null
+  },
+  {
+    "id": "PL-094",
+    "slug": "century-metro",
+    "title": "Century Metro",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "100 years in 100 seconds: a fictional city's subway map draws itself with live trains and a riders counter, until the Ring line closes through 8 interchanges.",
+    "checks": [
+      "Only 0/45/90 deg segments, 12 px rounded corners, 9 distinguishable colours, 90+ stations",
+      "Zero label overlaps and no label on a line (getBBox test)",
+      "Trains follow real paths and stop",
+      "Riders rises only on stops",
+      "flood closes then reopens 4 stations",
+      "Ring closes through 8+ interchanges with glow, 200+ ticket confetti, real-number title",
+      "Scrub to any year equals playing to it",
+      "60 fps",
+      "?test=1 PASS"
+    ],
+    "path": "prompts/PL-094-century-metro",
+    "sha256": "0c0f2cafcf80de66b327f71148c52c534ff5bf31f9f6a08bf1e8cf65bf520ffd",
+    "website": null
+  },
+  {
+    "id": "PL-095",
+    "slug": "slingshot-salvage",
+    "title": "Slingshot Salvage",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "canvas2d"
+    ],
+    "tests": "Playable vector arcade, tether-and-fling rocks (no gun).",
+    "checks": [],
+    "path": "prompts/PL-095-slingshot-salvage",
+    "sha256": "e87f47bf72895463567eee077020b6a3c143f26a455d3c6956dfb05ac8dd0bb2",
+    "website": null
+  },
+  {
+    "id": "PL-097",
+    "slug": "pisa-3-97",
+    "title": "Pisa 3.97°",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Procedural 3D cylindrical Romanesque colonnade arches in pure voxels + subtle banana-curve lean, real-time 180° cutaway slice without fps drop, helical stair pathfinding, Air vs Vacuum drop timing accuracy, Center-of-Mass tipping & 600+ rigid/particle voxel collapse, 360° camera tour + iPhone touch.",
+    "checks": [
+      "true see-through voxel colonnades & banana curve from all 360°, cutaway reveals rising spiral stair + plumb line, Galileo feather lags in Air and ties ball in Vacuum, tilting past critical CoM collapses tower into bouncing voxel rubble and rebuilds floor-by-floor, 60 fps in <= 25 draw calls."
+    ],
+    "path": "prompts/PL-097-pisa-3-97",
+    "sha256": "eeb91b8e094c95174c99bdff53b316bb2647089b03524aaf21bc02ee8397a0bf",
+    "website": null
+  },
+  {
     "id": "PL-098",
     "slug": "eiffel-tower",
     "title": "Eiffel Tower",
@@ -595,6 +752,28 @@
     "website": "https://wikiwayne.com/prompts/sydney-opera-house"
   },
   {
+    "id": "PL-105",
+    "slug": "ravine-run",
+    "title": "Ravine Run",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Realistic first-person front-seat steel roller coaster ride, station → lift → drop → ravine → airtime → tunnel → helix → brakes → same station.",
+    "checks": [
+      "Rails stay constant-gauge and seamless, with lap bar/nose visible.",
+      "Gravity alone carries the train from the crest to the brakes",
+      "no fake speed.",
+      "Camera locked to seat, banks with track, free look recenters.",
+      "HUD speed matches measured arc distance",
+      "ride 75–110 s returns to station."
+    ],
+    "path": "prompts/PL-105-ravine-run",
+    "sha256": "e3a066aedd819d25f5539c3ae3209849dcb28ea756808e05ba0ac8679dad3421",
+    "website": null
+  },
+  {
     "id": "PL-107",
     "slug": "folio-harbor-studio",
     "title": "Folio Harbor Studio",
@@ -614,6 +793,94 @@
     "path": "prompts/PL-107-folio-harbor-studio",
     "sha256": "f0096d8a6223148985e88cda4a9ea788287c97b4e1f86b8d9fd7b77644c11ac5",
     "website": "https://wikiwayne.com/prompts/folio-harbor-studio"
+  },
+  {
+    "id": "PL-108",
+    "slug": "keelwright-actuators",
+    "title": "Keelwright Actuators",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "svg"
+    ],
+    "tests": "Exploded-view geometry, part callouts, keyboard selection, fixed demo spec table consistency.",
+    "checks": [
+      "Blueprint art + actuator SVG",
+      "≥6-part explode/select/detail",
+      "Family specs match table",
+      "Demo form",
+      "responsive",
+      "reduced-motion",
+      "zero console errors"
+    ],
+    "path": "prompts/PL-108-keelwright-actuators",
+    "sha256": "0dffd41d482e614506e2e119734fb9e1425af2c74ab7fb2ea06dc5da06db532e",
+    "website": null
+  },
+  {
+    "id": "PL-109",
+    "slug": "isobath-field-lab",
+    "title": "Isobath Field Lab",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "svg"
+    ],
+    "tests": "Depth probe UX, temperature formula consistency, zone filters/empty state, chart a11y.",
+    "checks": [
+      "Journal look + coastal SVG",
+      "Depth/temp formula + night glow rule",
+      "Specimen filters + empty state",
+      "Mobile transect",
+      "demo form",
+      "zero console errors"
+    ],
+    "path": "prompts/PL-109-isobath-field-lab",
+    "sha256": "e0e54aca280a9ffdefd99c38a54346320570320271fa3bd1363c21cf0e467a4e",
+    "website": null
+  },
+  {
+    "id": "PL-110",
+    "slug": "recast-materials-exchange",
+    "title": "Recast Materials Exchange",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "svg"
+    ],
+    "tests": "2–3 material selection cap, live impact arithmetic, filters/empty state, compare table UX.",
+    "checks": [
+      "Brutalist catalog + tactile SVG",
+      "Max-3 select + compare table",
+      "CO2e math with factors + mass",
+      "Filters/form/responsive",
+      "zero console errors"
+    ],
+    "path": "prompts/PL-110-recast-materials-exchange",
+    "sha256": "cefa5b8ab0e9d089bc6805f05bb87a322228cfe2e83baa4c54497046761a9fa3",
+    "website": null
+  },
+  {
+    "id": "PL-111",
+    "slug": "phaseglass-instruments",
+    "title": "Phaseglass Instruments",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "svg"
+    ],
+    "tests": "Sample/channel switching, wavelength intensity vs documented curves, kit price table match.",
+    "checks": [
+      "Clinical brochure + Lumen-4 SVG",
+      "Samples/channels + curve-matched intensity",
+      "Kit table match",
+      "Demo capture/form",
+      "a11y",
+      "zero console errors"
+    ],
+    "path": "prompts/PL-111-phaseglass-instruments",
+    "sha256": "ca1f91e8ce831ff731cab0fe3f51915f617123d20bd69e3da1ae30279dbc8049",
+    "website": null
   },
   {
     "id": "PL-112",
@@ -696,6 +963,642 @@
     "path": "prompts/PL-115-wrecking-yard",
     "sha256": "1feee145cb79891bee45932d81ac7024ff5f2a51624fb94c6e55d7db5dcd6013",
     "website": "https://wikiwayne.com/prompts/wrecking-yard"
+  },
+  {
+    "id": "PL-116",
+    "slug": "smash-shack",
+    "title": "Smash Shack",
+    "level": "very-hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Melee hit detection on real contact, per-material fracture with volume check, metal denting, flail physics, hit-stop/shake/Web Audio game feel, 400 debris at 60fps, iPhone landscape controls, automated ?test=1 player.",
+    "checks": [
+      "Each weapon feels different (pillow flops, hammer bounces)",
+      "Hits break things only on real contact",
+      "Each material breaks its own way (metal dents)",
+      "No debris through the floor",
+      "60fps with a wrecked room, playable on iPhone"
+    ],
+    "path": "prompts/PL-116-smash-shack",
+    "sha256": "fbfa4245bff79a55b06c7fe4db170cc11d7433aa7025349d537fcd6092cf9c7d",
+    "website": null
+  },
+  {
+    "id": "PL-117",
+    "slug": "silly-string-madness-v2",
+    "title": "Silly String Madness v2",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "First-person carnival shooter spraying silly string at friendly clowns and giant original plushies until they pop into confetti.",
+    "checks": [
+      "String droops, sticks and drapes (not bullets)",
+      "Coverage visibly builds up on the target",
+      "String moves with walking targets, none floating",
+      "Confetti pop + sound",
+      "Smooth with a string-covered arena"
+    ],
+    "path": "prompts/PL-117-silly-string-madness-v2",
+    "sha256": "0e89860524b921d9cb91748abe188cda0844e53eb93260ec5dc155282cfe5a71",
+    "website": null
+  },
+  {
+    "id": "PL-118",
+    "slug": "midnight-koi-pond",
+    "title": "Midnight Koi Pond",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Top-down night koi pond, 12 bendy koi, 5 drifting lanterns, ripples + caustics, lily pads, tap-to-feed, fireflies, Web Audio.",
+    "checks": [
+      "koi bend smoothly and stay in pond",
+      "tap ripple + koi arrive within 1 s",
+      "caustics/reflections visible",
+      "60 fps + iPhone",
+      "sound with mute"
+    ],
+    "path": "prompts/PL-118-midnight-koi-pond",
+    "sha256": "6001cd0e18e3df18670d5454c63468060cec827ffb6ff4e33a456d46f357c8fa",
+    "website": null
+  },
+  {
+    "id": "PL-119",
+    "slug": "tornado-in-a-jar",
+    "title": "Tornado in a Jar",
+    "level": "easy",
+    "kind": null,
+    "tech": [
+      "webgl"
+    ],
+    "tests": "2D/WebGL glass jar, 3000+ glitter particles swirl into tornado on tap/hold, 4 themes, Web Audio.",
+    "checks": [
+      "funnel shape, particles stay in jar, settle into new pile, themes, sound + 60fps"
+    ],
+    "path": "prompts/PL-119-tornado-in-a-jar",
+    "sha256": "2761d948f269056aae85eddb2c9e4e6dfdc2d045f2c0298cfb68d945e308c79c",
+    "website": null
+  },
+  {
+    "id": "PL-120",
+    "slug": "neon-sign-smash-shop",
+    "title": "Neon Sign Smash Shop",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "webgl"
+    ],
+    "tests": "Typed word -> neon tube sign on brick wall, flicker power-on, wet ground reflection, brick smash shatters letters, rebuild, Web Audio.",
+    "checks": [
+      "real glow, per-letter power-on, reflection matches, glass shards land, readable frozen frame"
+    ],
+    "path": "prompts/PL-120-neon-sign-smash-shop",
+    "sha256": "878585764d60ed51f846b8c37c1b0703ef458a0c4551955829a2384e5c520f5e",
+    "website": null
+  },
+  {
+    "id": "PL-121",
+    "slug": "clockwork-tower-cutaway",
+    "title": "Clockwork Tower Cutaway",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "webgl"
+    ],
+    "tests": "Cutaway clock tower, 30+ meshing gears with correct ratios, escapement, hands driven by train, hourly automata strike bell, speed slider, window.__clock + ?test=1.",
+    "checks": [
+      "gears mesh no overlap, ratios within 1%, hands 3 turns/90 deg in 3 h, bell counts, 60fps"
+    ],
+    "path": "prompts/PL-121-clockwork-tower-cutaway",
+    "sha256": "028c0cc8dc8eed327db775f331c919da6a2665f4bca4d546d274f490907b1357",
+    "website": null
+  },
+  {
+    "id": "PL-122",
+    "slug": "supercell",
+    "title": "Supercell",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Three.js tilt-shift farm town, tornado funnel, debris + staged building destruction, lightning/thunder delay, rain/hail, cinematic camera, EF picker, window.__storm + ?test=1.",
+    "checks": [
+      "countdown ticks 1/s and rocket lifts at T-0 with acceleration",
+      "reads as a rocket, no logos",
+      "smoke billows + trail over ocean",
+      "roar + beeps audible after tap or enableAudio()",
+      "1/2/3 cameras and SPACE work."
+    ],
+    "path": "prompts/PL-122-supercell",
+    "sha256": "feaf376b1a32bb0253fe57dbc275fbad2a2f9a82b0ad699ef048db5c6f7d0175",
+    "website": null
+  },
+  {
+    "id": "PL-123",
+    "slug": "liftoff",
+    "title": "Liftoff",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Original voxel rocket + tower, golden-hour coast, countdown, smoke column 2,000+ cubes, arc over ocean.",
+    "checks": [
+      "countdown ticks 1/s and rocket lifts at T-0 with acceleration",
+      "reads as a rocket, no logos",
+      "smoke billows + trail over ocean",
+      "roar + beeps audible after tap or enableAudio()",
+      "1/2/3 cameras and SPACE work."
+    ],
+    "path": "prompts/PL-123-liftoff",
+    "sha256": "e599fff0cc687571605286315c46bce2f92523cac5f24d57aa4ea219f6a274c7",
+    "website": null
+  },
+  {
+    "id": "PL-125",
+    "slug": "volcano-night-eruption",
+    "title": "Volcano Night Eruption",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Voxel island volcano, 600+ lava bombs with gravity, 2,000+ ash cubes, lightning inside cloud, 3 lava rivers burning jungle, steam at sea.",
+    "checks": [
+      "eruption fires at 5 s with arcing bombs that cool",
+      "lightning flashes inside ash cloud with delayed thunder",
+      "lava rivers stop at beach with steam",
+      "boom/rumble/hiss audible",
+      "ERUPT and tap-to-drop work."
+    ],
+    "path": "prompts/PL-125-volcano-night-eruption",
+    "sha256": "927e6315de9e414e3b36d260e6f939ac71224b8ff949f86b0e85fdea1dec9966",
+    "website": null
+  },
+  {
+    "id": "PL-126",
+    "slug": "chopstick-catch",
+    "title": "Chopstick Catch",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Stainless rocket ship re-entry, belly-flop, flip, landing burn, caught by tower arms; Texas coast sunset.",
+    "checks": [
+      "reads as steel ship with one-side tiles, no logos",
+      "flip looks real (overshoot + settle)",
+      "arms close and hold the ship, no gap",
+      "phase text + altitude match the scene",
+      "roar, clank and cheer audible."
+    ],
+    "path": "prompts/PL-126-chopstick-catch",
+    "sha256": "a7158cd199a390423ccafe42fc5bd076b6536213e4acf9bd508d1ef14eb0a742",
+    "website": null
+  },
+  {
+    "id": "PL-127",
+    "slug": "golden-gate",
+    "title": "Golden Gate",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° USA landmark voxel diorama; San Francisco Bay-inspired strait with an international-orange suspension bridge (120-unit main span, 52-unit towers with open portals, sagging main cables, 100+ suspenders per side, open deck truss) and a rolling cube fog bank.",
+    "checks": [
+      "Cables sag in a smooth curve and every sampled suspender touches cable and deck.",
+      "Fog spills over the ridge and buries the deck while both tower tops stay above it.",
+      "Cable bundle thickens per visible wheel pass",
+      "timeline restores within 0.01 units.",
+      "Load dip peaks under the truck and decays",
+      "foghorn only plays while fog covers the buoy."
+    ],
+    "path": "prompts/PL-127-golden-gate",
+    "sha256": "74db7bcb67fe74d346285c9ae1c631c54d040e436804a9fc62c3dfcb7a5f6f7c",
+    "website": null
+  },
+  {
+    "id": "PL-128",
+    "slug": "petra",
+    "title": "Petra",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° Jordan landmark voxel diorama; rose-red sandstone canyon with a 90-unit winding Siq opening on a Treasury facade carved into the cliff (six-column lower storey, round upper kiosk, inner chamber), wavy four-color strata.",
+    "checks": [
+      "Facade is cut into the cliff with rock above, beside and behind it, and a real inner chamber.",
+      "Flood front fills every bend without leaking through rock",
+      "dam toggle keeps the Siq dry.",
+      "Visitors reach ledges before the front",
+      "floods leave damp sand that dries.",
+      "Lanterns light one by one behind the walker and the count matches the path."
+    ],
+    "path": "prompts/PL-128-petra",
+    "sha256": "56d7acbce5decdc12b5c3779abbd6d63854e7404fca518bf9dbccd19ed60ce45",
+    "website": null
+  },
+  {
+    "id": "PL-129",
+    "slug": "angkor-wat",
+    "title": "Angkor Wat",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° Cambodia landmark voxel diorama; moat-ringed temple with western causeway, three concentric stepped galleries and a quincunx of five lotus-bud towers (40 / 28 units), two reflecting pools with cube-instance reflections.",
+    "checks": [
+      "Five lotus-bud towers with bulge-then-taper tiers on three stepped galleries.",
+      "Pool reflections are mirrored cubes that ripple on tap, not a texture.",
+      "Equinox sun rises over the central tower from Causeway View",
+      "solstices visibly off-axis.",
+      "Roots stay attached while growing and 0% restores every block within 0.01."
+    ],
+    "path": "prompts/PL-129-angkor-wat",
+    "sha256": "fcdd617eb84622a0adc9e6eec11f7ae4cc86b293c9a00374a3039eec75dc6aa4",
+    "website": null
+  },
+  {
+    "id": "PL-130",
+    "slug": "pharos",
+    "title": "Pharos",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° ancient Egypt lost-wonder voxel diorama; interpretive 100-unit three-tier Lighthouse of Alexandria (square, octagonal, round tiers, internal ramp cutaway, fire chamber and rotating mirror) on a harbor island with mole, reef and sailing ships.",
+    "checks": [
+      "Square, octagonal and round tiers measurably distinct, with ramp visible in cutaway.",
+      "Only ships swept by the cube beam light up, dodge the reef and count on arrival.",
+      "Magnitude-9 quake drops 800+ cubes that splash and stay at rest.",
+      "Rebuild restores tier by tier within 0.01 units",
+      "reconstruction labeled interpretive."
+    ],
+    "path": "prompts/PL-130-pharos",
+    "sha256": "4157787bc5256c9a1703a8e7d0024fd081b314be7daf7ce5b02156fb7f93b0a1",
+    "website": null
+  },
+  {
+    "id": "PL-131",
+    "slug": "stonehenge",
+    "title": "Stonehenge",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° Neolithic Britain historic voxel diorama; chalk-plain island with 110-unit ditch and bank, 30-upright sarsen circle with continuous lintel ring, five-trilithon horseshoe, bluestones, Heel Stone and northeast Avenue.",
+    "checks": [
+      "30 uprights carry a continuous 30-lintel ring",
+      "five trilithons rise toward center.",
+      "Sledge stalls with too few haulers",
+      "raised stones stand in pits, not mid-air.",
+      "Summer solstice sun lines up with the Avenue within 2°",
+      "other dates are off-axis.",
+      "Then/Now restores every stone within 0.01 units."
+    ],
+    "path": "prompts/PL-131-stonehenge",
+    "sha256": "13a21db64380c797c09e57309378497346e87fab2a3355e06be1d0844153f0de",
+    "website": null
+  },
+  {
+    "id": "PL-132",
+    "slug": "atlantis",
+    "title": "Atlantis",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° fiction/legend voxel diorama (public-domain Plato); concentric ring city with three water rings and two land rings, straight canal through tunnelled bridge gates, bronze/tin/red-gold walls, central temple-palace, roofed docks and springs.",
+    "checks": [
+      "Three water rings and two land rings alternate and stay concentric on every ray.",
+      "Ships wait at gates and pass under bridges without clipping, counted only when moored.",
+      "The city itself sinks 30+ units and rings flood outer to inner.",
+      "Underwater view muffles all sound",
+      "Raise restores within 0.01 units."
+    ],
+    "path": "prompts/PL-132-atlantis",
+    "sha256": "5d3a54e5e72d3aa50ae06ab97dae287f0fc2cf8353e709941366cfe19445df1d",
+    "website": null
+  },
+  {
+    "id": "PL-133",
+    "slug": "skyhold",
+    "title": "Skyhold",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Interactive 360° original fantasy voxel diorama; floating sky citadel (70-unit main island with deep inverted-cone underside and cyan gravity crystals), five orbiting islets on chain bridges, edge waterfalls into a cloud sea, docking airships.",
+    "checks": [
+      "Every island has a deep finished underside",
+      "waterfalls fall 30+ units then mist.",
+      "Overloaded islet tilts and sinks",
+      "bridge links snap only past 1.5× rest spacing.",
+      "Airships dock only when tethers visibly connect",
+      "nothing clips rock.",
+      "Recharge and Lift the Citadel restore within 0.01 units with bridges attached."
+    ],
+    "path": "prompts/PL-133-skyhold",
+    "sha256": "64b785c8f90882da090160a36fd24cf4cadfdc665510186fa100c5960df6a7eb",
+    "website": null
+  },
+  {
+    "id": "PL-134",
+    "slug": "geode",
+    "title": "Geode",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Three.js stone cracks and opens, 300+ faceted transmission crystals grow inside, new color each loop.",
+    "checks": [
+      "300+ crystals none poke through shell",
+      "halves part along drawn crack",
+      "crystals refract/reflect",
+      "tap splits, new color",
+      "60 fps, 0 errors"
+    ],
+    "path": "prompts/PL-134-geode",
+    "sha256": "131565cc15240856497a92a47890f206fbcb799da8e3a6387a462c4070d60e5c",
+    "website": null
+  },
+  {
+    "id": "PL-135",
+    "slug": "rain-on-the-glass",
+    "title": "Rain On The Glass",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Shader rain window, 150+ refracting drops (flipped view of bokeh city), trails and merges, wipe-able fog, lightning + delayed thunder.",
+    "checks": [
+      "150+ drops each refract flipped city",
+      "trails + merges, count matches",
+      "wipe clears fog, refogs ~8 s",
+      "thunder after flash",
+      "smooth iPhone, 0 errors"
+    ],
+    "path": "prompts/PL-135-rain-on-the-glass",
+    "sha256": "d8e7077eae3d3290fec4598f5404c6c86d9d462a0f99eb44f82211a24ac208ce",
+    "website": null
+  },
+  {
+    "id": "PL-136",
+    "slug": "bonsai-year",
+    "title": "Bonsai Year",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Three.js procedural bonsai, 1,500+ instanced leaves, blossoms, autumn leaf fall that piles up, 600+ snowflakes that settle, tap to shake.",
+    "checks": [
+      "4 seasons distinct at 6/18/30/42 s",
+      "fallen leaves stay on table",
+      "snow builds on branches/rim",
+      "onTree+fallen = total",
+      "60 fps, iPhone, 0 errors"
+    ],
+    "path": "prompts/PL-136-bonsai-year",
+    "sha256": "688d17fa8ea6ec1dc7f45ac7bc4920609333df77776c01105284f9faf5885712",
+    "website": null
+  },
+  {
+    "id": "PL-137",
+    "slug": "kraken-harbor",
+    "title": "Kraken Harbor",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Golden-hour fishing harbor, 60+ working villagers, original 8-tentacle sea monster attacks, cannons, 300+ pier debris, REBUILD. Hook window.__kraken.",
+    "checks": [
+      "60+ villagers walking jobs",
+      "villagersSafe real, no house clipping",
+      "12+ segment tentacles wrap without clipping",
+      "300+ debris + rebuild",
+      "sinks after 6 hits, 50+ fps, <=40 draws"
+    ],
+    "path": "prompts/PL-137-kraken-harbor",
+    "sha256": "9f9b6c23ced45d67d8d07b02e126fbedf8564d9ff37622801d1eaef88e6528b1",
+    "website": null
+  },
+  {
+    "id": "PL-138",
+    "slug": "dragonfall-keep",
+    "title": "Dragonfall Keep",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Snowy cliff castle at dusk, 80+ guards/archers/villagers, original dragon, 1,500+ fire particles, wood-only fire spread, bucket brigade. Hook window.__keep.",
+    "checks": [
+      "80+ figures, paired patrols, blacksmith sparks",
+      "flaps sync with whoosh, no tower clipping",
+      "fire wood-only, char + collapse",
+      "bucket brigade, firesOut real",
+      "leaves after 25 hits, 50+ fps, <=40 draws"
+    ],
+    "path": "prompts/PL-138-dragonfall-keep",
+    "sha256": "5af6ff535adf828b1bea5ed0416ebf5aaf4b1998f0dbe3aef2f1c89e4f6a6d01",
+    "website": null
+  },
+  {
+    "id": "PL-139",
+    "slug": "the-deep-forge",
+    "title": "The Deep Forge",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Underground goblin mining city, 100+ goblins, real ore flow (chip, cart, forge, bars), stone giant wakes from the wall, ladder queues, REPAIR. Hook window.__forge.",
+    "checks": [
+      "100+ goblins, picks chip ore",
+      "oreMined/barsForged match real loads",
+      "ladder queues, no clipping",
+      "stomp shake, scaffold breaks + rebuilds",
+      "50+ fps, <=40 draws, 30k+ voxels"
+    ],
+    "path": "prompts/PL-139-the-deep-forge",
+    "sha256": "add3220df36def14d66aeaff3cd06e3c454e9890f03e9be074ae312048df67b4",
+    "website": null
+  },
+  {
+    "id": "PL-140",
+    "slug": "brass-orrery",
+    "title": "Brass Orrery",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Real relative orbits, click-to-focus camera, time-scale control, PBR brass materials.",
+    "checks": [
+      "8 planets, Mercury faster than Earth faster than Jupiter faster than Neptune in roughly real ratios",
+      "slider and advance() change motion, 0 freezes",
+      "tap focuses with a name label, SHOW ALL returns",
+      "Saturn ring does not cut the globe",
+      "Moon orbits Earth",
+      "60 fps, 0 errors"
+    ],
+    "path": "prompts/PL-140-brass-orrery",
+    "sha256": "0807ba081f1f0dd3c6f9e6b57337f06b9004e8d22fbb53d8eb0343077d230a13",
+    "website": null
+  },
+  {
+    "id": "PL-141",
+    "slug": "clay-cube",
+    "title": "Clay Cube",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Legal animated layer turns, touch dragging, inverse-move auto-solve, color-stable cubies.",
+    "checks": [
+      "3x3x3, centers stay on opposite pairs",
+      "drag turns 9 cubies together 90 degrees, no mid-turn recolor",
+      "SCRAMBLE is 20+ seeded legal turns",
+      "SOLVE is inverse replay, isSolved only when faces are uniform",
+      "60 fps, touch, 0 errors"
+    ],
+    "path": "prompts/PL-141-clay-cube",
+    "sha256": "4863bbf8fdcd86f02667b10ab92f1a62a85e4abbff38e945cdf8e60a0c6e2b5f",
+    "website": null
+  },
+  {
+    "id": "PL-142",
+    "slug": "luna-works",
+    "title": "Luna Works",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Chunked procedural terrain, first-person place/break, day/night lighting, touch look and move.",
+    "checks": [
+      "3+ craters from spawn, chunked, no branded textures or names",
+      "place/break change the world and match counters, dust puffs",
+      "day vs night distinct, night still readable",
+      "no falling through",
+      "jump is floaty",
+      "touch works",
+      "50+ fps, 0 errors"
+    ],
+    "path": "prompts/PL-142-luna-works",
+    "sha256": "94f38fbc28b72d1fda11c6d03d77ffdca16ee78e20f5f49825eb217b34696adc",
+    "website": null
+  },
+  {
+    "id": "PL-143",
+    "slug": "canyon-ring-run",
+    "title": "Canyon Ring Run",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Flight dynamics over procedural canyons, honest ring hit-tests, wall collisions, keyboard and touch.",
+    "checks": [
+      "bush plane with spinning prop over a readable canyon (river + 4+ buttes)",
+      "keys and touch bank/pitch",
+      "airspeed and prop follow throttle",
+      "through-ring increments and flashes",
+      "near-miss does not",
+      "wall bump increments collisions, no tunneling",
+      "50+ fps, 0 errors"
+    ],
+    "path": "prompts/PL-143-canyon-ring-run",
+    "sha256": "003c2f97d790d973ba16454c342dec9617ef3d339937d5de1cb6bc37d35a775e",
+    "website": null
+  },
+  {
+    "id": "PL-144",
+    "slug": "paper-chaos",
+    "title": "Paper Chaos",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Newton's-cradle momentum transfer vs double-pendulum chaos, energy conservation, paper-cutout style.",
+    "checks": [
+      "both toys visible, obvious paper-cutout look",
+      "one pulled ball transfers",
+      "middle three stay still",
+      "cradleHits on clicks",
+      "trailing double pendulum can flip",
+      "flips counted",
+      "KE+PE totals stay within 15% over 10 s free motion",
+      "60 fps, touch, 0 errors"
+    ],
+    "path": "prompts/PL-144-paper-chaos",
+    "sha256": "c68d13e9ea9982f00e3af9d2f62cd45d6837ee3fb30003dd9a9c56974caafbe2",
+    "website": null
+  },
+  {
+    "id": "PL-145",
+    "slug": "glass-tank",
+    "title": "Glass Tank",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "SPH/PBF fluid, tilt with world gravity, sealed tank walls, honest pour and spill counts.",
+    "checks": [
+      "1,200+ particles read as a connected liquid, caustics in first frame",
+      "tilt settles to a world-level surface, no wall tunneling",
+      "pour past ~80 deg",
+      "spilled matches particles that left",
+      "RESET returns them",
+      "paddle or finger makes a visible splash",
+      "50+ fps, touch tilt, 0 errors"
+    ],
+    "path": "prompts/PL-145-glass-tank",
+    "sha256": "03a3ca67f9c46f13ec4f4cc6235b9e83eddf122ef461404578f06461f6dd1268",
+    "website": null
+  },
+  {
+    "id": "PL-146",
+    "slug": "event-horizon",
+    "title": "Event Horizon",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Real-time gravitational lensing shader, accretion disk, starfield, orbit camera.",
+    "checks": [
+      "horizon, disk and 1,000+ stars readable, subject fills 50%+",
+      "stars and far disk warp into an Einstein ring or lensed arcs",
+      "orbit/zoom/setCameraOrbit stay correct",
+      "camera cannot enter the horizon",
+      "disk rotates with the slider",
+      "synth pulse each half-rotation",
+      "60 fps, 0 errors"
+    ],
+    "path": "prompts/PL-146-event-horizon",
+    "sha256": "58ada56e22c23d74a087baf314c5979e566eb55ae27daa4c4c515ce8f450df7a",
+    "website": null
   },
   {
     "id": "PL-151",
@@ -1831,6 +2734,133 @@
     ],
     "path": "prompts/PL-204-domino-cascade",
     "sha256": "6c1423aae989cd3fd5cf7d9037f9860af03b4deb317a18ae5863880a3ee452bb",
+    "website": null
+  },
+  {
+    "id": "GB-151",
+    "slug": "porcelain-mantis",
+    "title": "Porcelain Mantis",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Real 2-bone leg IK without foot sliding, multi-part hierarchical rigging + reversible radial exploded teardown, proximity-verified strike physics, studio PBR lighting & clearcoat materials, 45+ parts at 60 fps under ~1,500 lines.",
+    "checks": [
+      "hero first frame >=50% height, >=45 parts, 0 errors",
+      "all 4 IK feet planted on y=0 with zero sliding",
+      "strike snaps forelegs & catches count only on real contact",
+      "wings unfold cleanly & explode 100% reveals spinning gears then reassembles cleanly at 0%",
+      "50+ fps, OrbitControls + touch, 30 s attract with seed 360"
+    ],
+    "path": "prompts/GB-151-porcelain-mantis",
+    "sha256": "b09545841c4e9989fd98f1965ef664cdf0f2322724c18f96752d1bb30cf95ecd",
+    "website": null
+  },
+  {
+    "id": "GB-152",
+    "slug": "thunder-crush",
+    "title": "Thunder Crush",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Real ramp-launch projectile physics tied to speed, 4-wheel spring-damper suspension & wheel spin, contact-only multi-car mesh deformation + tumbling debris, stadium floodlight shadows & particle dust/sparks at 60 fps under ~1,500 lines.",
+    "checks": [
+      "hero first frame (truck + ramp + 8 intact cars, >=50% height, 0 errors)",
+      "speed changes landing (25 mph cars 1–2, 55 mph cars 4–5, 85 mph car 7–8/overshoot)",
+      "only struck cars crush & eject debris, carsCrushed matches visual",
+      "4 tires spin, stay flush on ramp/dirt, suspension compresses on landing",
+      "50+ fps, manual drive/presets/cam/touch, 30 s attract with seed 360"
+    ],
+    "path": "prompts/GB-152-thunder-crush",
+    "sha256": "94d50cc0bcf00fda8f2d0b5c1c8aa546e76674e05007b2004aed882ab25b0ea5",
+    "website": null
+  },
+  {
+    "id": "GB-156",
+    "slug": "tide-abbey",
+    "title": "Tide Abbey",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Landmark massing in cubes, cell-by-cell tide flooding, walkers reacting to real water. Hook window.__tideabbey, seed 156.",
+    "checks": [
+      "cone silhouette shrinks at 25/50/75% height",
+      "spire highest and centered",
+      "channels flood before banks",
+      "Crossed/Rescued equal observed events",
+      "spring tide floods causeway 8 ±0.5 s."
+    ],
+    "path": "prompts/GB-156-tide-abbey",
+    "sha256": "6f23b201bf9d6c2ccf19bab66b1607a737505116ae7f917f529d6e619c51cbc3",
+    "website": null
+  },
+  {
+    "id": "GB-157",
+    "slug": "monsoon-terraces",
+    "title": "Monsoon Terraces",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Water cascading terrace by terrace, visible fill levels, weather-driven pickers. Hook window.__terraces, seed 157.",
+    "checks": [
+      "12 terraces reach lip top-down in order",
+      "pond rises only after a spill",
+      "no water in ground",
+      "80% of pickers sheltered within 8 s",
+      "Baskets equals observed deliveries."
+    ],
+    "path": "prompts/GB-157-monsoon-terraces",
+    "sha256": "85fab94a69963f68ce3f7fe90da2aa767422401e4fc73379c64f57ef9389adb6",
+    "website": null
+  },
+  {
+    "id": "GB-158",
+    "slug": "highline-viaduct",
+    "title": "Highline Viaduct",
+    "level": "hard",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Train cars following a real curve on a 7-arch viaduct, signals driven by real track state, persistent rubble cleared cube by cube. Hook window.__highline, seed 158.",
+    "checks": [
+      "rays pass through all 7 arches",
+      "wheels within 0.15 of track",
+      "never passes red, red only while rubble on track",
+      "300+ rubble cubes at rest",
+      "Trips/Passengers equal observed events."
+    ],
+    "path": "prompts/GB-158-highline-viaduct",
+    "sha256": "98c80f31c928945c9d251c63ab3a375529de1773482f5f08b9a92e3f43b03c35",
+    "website": null
+  },
+  {
+    "id": "GB-168",
+    "slug": "storm-in-a-teacup",
+    "title": "Storm In A Teacup",
+    "level": "medium",
+    "kind": null,
+    "tech": [
+      "threejs"
+    ],
+    "tests": "Vortex actually carries the boat; spoon hits flip only on overlap; SUGAR and CAPSIZES match visible events; tea darkens with BREW; playable in about 60 s on iPhone and desktop. Intended for Google Labs Pillowfort plus the usual chat and agent models; same prompt text for every model.",
+    "checks": [
+      "cup fills the first frame and the boat never leaves the tea",
+      "no-input current spins the boat at least 30 deg/s and the spoon knocks it over on real contact",
+      "SUGAR rises only when the boat touches a cube still larger than 2 px, and untouched cubes shrink away in 8 s",
+      "BREW and tea color stay in sync",
+      "win/lose screens match the real score",
+      "touch and keyboard both work, 60 fps desktop, 0 console errors"
+    ],
+    "path": "prompts/GB-168-storm-in-a-teacup",
+    "sha256": "38d5f0ce919fb0cffb1b86fd3167a03515b691b7bc50ba6433b529cec6046e7f",
     "website": null
   }
 ]

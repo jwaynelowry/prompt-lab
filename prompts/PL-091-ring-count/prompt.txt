@@ -1,0 +1,52 @@
+PL-091 "RING COUNT: 300 Years of One Tree": build a cinematic time-lapse in a single HTML file using Three.js (CDN). One oak-like tree grows from a seed on a hill for 300 years in about 100 seconds, living through fires, droughts, a lightning strike and a village that appears and disappears around it. Then the payoff: a giant saw cuts the trunk and the cross-section shows the growth rings, and every event the viewer saw is written in the wood at the right ring. Fictional place.
+
+THE TIME-LAPSE (fixed seed 91, about 100 s total; then the slice; then replay)
+- A "YEAR 0" counter in the corner counts up to 300. One year is about 0.33 s. Seasons cycle each year: spring green leaves, summer deep green, autumn orange-red with falling leaves (instanced, at least 600 visible in autumn), winter bare branches and a thin snow layer on the ground.
+- The tree is a procedural branching structure (recursive branches or a space-colonisation style algorithm) whose trunk radius really grows each year by that year's ring width. Height and branch count grow over time: a sapling at year 10, a big crowned tree with at least 150 branch segments by year 300. Leaves are instanced clusters on branch tips.
+- Each year has a ring width that comes from that year's weather: wet years thick, drought years thin. A "Rainfall" mini bar chart (the last 40 years) scrolls along the bottom.
+- EVENTS (seeded, shown with a short caption banner "YEAR 87: DROUGHT" for 2.5 s, captions in a clean serif font):
+  - 3 droughts (each 4 to 8 years of very thin rings, the grass turns yellow-brown, the leaves thin out).
+  - 2 ground fires (orange flames sweep across the hill, the trunk gets a black scorched patch on one side; the fire scar must be on the side facing the camera at the time).
+  - 1 lightning strike (white flash, one large branch breaks and falls, the crown stays lopsided afterwards, the trunk keeps a vertical scar).
+  - A village: from about year 120 a few small low-poly houses appear on the hill over 20 years (at least 8 houses, smoke from chimneys, tiny people as capsules walking paths), a swing hangs from a low branch from year 140, a fence circles the tree; around year 230 the village slowly empties, roofs collapse, grass covers the ruins; only the swing rope remains on the branch until the end.
+- Camera: slow orbit around the hill, gently rising as the tree grows so the whole crown always fits in frame (crown never clipped by the screen edge), push-ins on each event.
+
+THE PAYOFF: THE SLICE (about 15 s)
+- At year 300 time stops, the light turns to soft golden evening. A huge circular saw blade (steel, spinning, with sparks of sawdust particles, at least 2000) cuts horizontally through the trunk at chest height. The top of the tree lifts away and fades.
+- The camera tilts down to look straight at the cut face, which fills at least 70 percent of the screen height: real growth rings drawn from the simulated data, one ring per year (300 rings), wide rings in wet years and narrow dark bands in the droughts, a black curved fire scar (a "catface" notch that later rings curl around) at each fire, the lightning scar as a dark radial crack.
+- Then labels appear one by one with thin leader lines pointing to the exact rings: "YEAR 87 DROUGHT", "YEAR 162 FIRE", "YEAR 140 SWING HUNG", "YEAR 230 VILLAGE LEFT" and so on, one for every event in the log. A final counter counts the rings from the centre outward as a highlight runs along them: "RINGS COUNTED: 300" must equal the age.
+
+STYLE: low-poly stylised with soft cel-like lighting and ambient occlusion feel; the cut face is the most detailed thing in the film (a canvas texture of at least 2048x2048 drawn from the ring data, warm wood colours, fine grain).
+
+SOUND (after tap): wind that changes with the season, birds in spring, crackle during fires, thunder at the strike, distant village voices as a soft murmur while the village exists, a saw whine at the slice, a soft chime as each label appears.
+
+HUD: "YEAR N", "Rings: N" (rings actually added so far), "Events: N". Buttons: Pause, Speed (1x/2x/4x), Skip to Slice, Replay. Drag orbits; the director resumes after 5 s.
+
+TEST HOOK: window.__sim = { seed, year, rings: [{year, width, drought, fire, scarAngle}], events: [{year, type}], trunkRadius, branchCount, sliceDone, fps }. ?test=1 runs at 20x, then checks: rings.length equals year; trunkRadius equals the sum of ring widths (within 1 percent); every event appears as a label at the ring whose index equals its year; prints PASS/FAIL to the console.
+
+RULES FOR EVERY BUILD
+- ONE self-contained index.html: inline CSS and JS, libraries only from a public CDN (three.js e.g. https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js via an import map), no other files, no build step, no external images, models, fonts or audio. Add <link rel="icon" href="data:,">.
+- Must open by double-click in desktop Chrome and on iPhone Safari with touch; full screen, clean resize, no scrollbars at 390x844 or 1280x720. Cap devicePixelRatio at 2, clamp frame time to 0.05 s, pause when the tab is hidden.
+- Zero console errors or warnings. Never log per frame.
+- Sound only via Web Audio generated in code, after the first tap ("Tap for sound" hint until then), only on the real event.
+- Public-safe: no real people, brands, logos or copyrighted characters.
+- Every counter changes only on the real event it names (never a timer that fakes it) and is mirrored in window.__sim.
+- Frozen frames readable: text at least 14 px, contrast at least 4.5:1.
+- Fixed seed; ?seed=N changes it.
+
+WORK LOOP (do this yourself before answering)
+1. Build the file. 2. If you can run code: open it at 1280x720 and 390x844, run ?test=1, read the console, screenshot, use every control. 3. Mark each checklist item PASS or FAIL with the measured number; PASS only when visibly true on screen; UNMEASURED if you could not measure. 4. Fix every FAIL and retest until all pass or you run out of turns. 5. Final answer: the complete index.html in ONE code block, once, then the checklist with PASS/FAIL. Nothing else.
+If you cannot run code (chat only): T2 trace the code against the checklist with zero code shown; T3 give one corrected complete index.html, once.
+
+CHECKLIST
+1. Screenshots at 5 s (sapling), 40 s, 90 s: the tree visibly grows and the whole crown is always inside the frame.
+2. Seasons are distinct in frozen frames: green, orange autumn with falling leaves, bare winter with snow.
+3. Each drought, fire and lightning event is visible on the hill when it happens, with a readable caption.
+4. The village appears, lives (smoke, walkers, swing) and fades into ruins; the swing rope stays to the end.
+5. The year counter ends at exactly 300 when the saw starts.
+6. The saw cut shows the cut face filling at least 70 percent of the screen height with clearly countable rings near the bark.
+7. Drought rings are visibly narrower and darker; fire scars are curled notches on the correct side; the lightning crack is present.
+8. Each event label points to the ring at its year (checked by the test hook) and the ring count reads 300.
+9. Branch count at least 150 by year 300; trunk radius matches the ring sum.
+10. Sound events match the real events; no sound before the first tap.
+11. About 60 fps desktop, 30 or more iPhone, zero console errors, ?test=1 all PASS.

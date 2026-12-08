@@ -1,0 +1,40 @@
+Build "CANYON RING RUN" (hook object: window.__flight): a playable low-poly bush plane flown through a procedural desert canyon course of glowing rings. You fly the plane; it is not a pre-scripted path and not a scene of floating islands.
+
+LOOK:
+- Style: colorful low-poly, flat shaded, golden-hour sun, chunky canyon walls, a river on the floor, and at least four readable buttes or mesas. No photo textures.
+- The plane is a high-wing bush plane: two wings, a spinning propeller, a tail, and landing gear, in a warm paint color with a contrasting stripe (original livery, no logos). A chase camera sits behind and slightly above it.
+- Twelve translucent gold rings are placed along a flyable path through the canyon, from seed 360. The next ring has a soft glow. The canyon and the plane fill the first frame; you can already see at least one ring ahead.
+
+FLYING:
+- Desktop: WASD or arrows to pitch and bank/yaw, Shift or a throttle slider to add power, Ctrl or Z to cut it. Touch: a left virtual stick to steer, a right throttle slider or vertical drag, always on screen.
+- The plane banks into turns, pitches with the nose, and the propeller spin rate follows throttle. Airspeed changes with power and pitch. A stall warble plays if airspeed gets too low, and the nose drops.
+- Flying through a ring increments ringsHit, the ring flashes and shrinks away, and a chime plays. Flying past it, or only near it, does not count. A RESET puts the plane back at the start and restores every ring (ringsHit returns to 0).
+- Hitting a canyon wall plays a bump, increments collisions, and knocks the plane off course. The plane must not tunnel through rock. setCameraOrbit sets the chase camera's azimuth, elevation and distance relative to the plane.
+
+SOUND: an engine hum whose pitch follows throttle, wind that rises with airspeed, a bright ding through a ring, a stall warble when too slow, and a dull bump on a wall hit.
+
+COUNTERS (stats()): ringsHit, airspeed, altitude, collisions, fps.
+
+CHECKS for ?test=1:
+1. A low-poly bush plane with two wings, a spinning propeller and a tail flies over a procedural canyon (river plus at least 4 buttes or walls) that is readable in the first frame.
+2. Keyboard and on-screen touch controls both bank and pitch the plane; airspeed changes with throttle; propeller spin rate follows throttle.
+3. Twelve rings sit along the canyon; flying through one increments ringsHit and the ring flashes or shrinks; flying past it without going through does not increment.
+4. Hitting a wall plays a bump, increments collisions, and knocks the plane off course (no tunneling through rock).
+5. 50+ fps, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: the plane flies through canyon walls; rings increment on a timer or when you are merely nearby; the propeller does not spin; no touch controls; a scripted loop or a floating-island scene instead of a player-flown canyon; camera stuck inside the fuselage; black or empty first frame.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.

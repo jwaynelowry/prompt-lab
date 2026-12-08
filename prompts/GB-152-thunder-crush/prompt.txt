@@ -1,0 +1,77 @@
+PL-152 — THUNDER CRUSH: Monster Truck Ramp Jump & Car-Demolition Physics
+Hook object: window.__truck
+
+Build an interactive 3D monster truck arena physics showcase where a lifted monster truck drives down a dirt lane, launches off a ramp, and crashes down onto a row of 8 demolition junker cars below, with launch speed directly controlling jump arc, landing spot, suspension compression, and car-crush destruction.
+
+LOOK
+- Style: gritty floodlit stadium diorama PBR (metallic burnt-orange `#D9531E` and matte-black `#1C1F24` truck body, deep-tread matte rubber tires, brushed chrome roll cage and V8 hood blower, sculpted reddish-brown clay dirt floor `#6E4730` with tire ruts) under a twilight arena sky (`#141A29`) lit by 4 tall stadium floodlight towers casting real directional shadows across the dirt and cars.
+- Arena: packed dirt floor with painted lane markers, concrete jersey barriers and hay bales along the sides, and tiered stadium stands around the perimeter with simple multi-colored crowd rows.
+- The Monster Truck ("IRON JAW #42", original fictional design):
+  - Lifted pickup chassis with roll cage, exposed V8 blower scoop, glowing headlights, brake lights, and twin exhaust stacks puffing dark smoke particles.
+  - 4 oversized chevron-tread tires (radius 1.15 units) connected via visible coil springs, shock absorbers, and solid axles that visibly compress, extend, and articulate on impact.
+- Ramp & Crush Row:
+  - 40-unit dirt approach runway leading into a 22° dirt-and-steel launch ramp (3.2 units high) with yellow/black chevron side stripes.
+  - Directly past the ramp lip: 8 distinct weathered junker sedans/wagons (varied faded paint: teal, rust red, mustard, sky blue, olive, cream, maroon, silver) parked side-by-side across the landing zone (spanning roughly 6 to 28 units past the ramp lip). Each car has a separate roof/pillars section, hood, trunk, windshield, and 4 wheels so it can visibly crush and shed parts.
+- First frame (t = 0): low 3/4 trackside hero angle showing the monster truck staged on the dirt runway with the launch ramp and full 8-car crush row clearly framed ahead (main scene filling at least 55% of the screen height), bright stadium lighting, zero black screen, zero loading wait.
+
+MOTION / PLAY
+- Real 4-wheel suspension & projectile physics:
+  - All 4 wheels spin in sync with linear ground speed and sit flush on the dirt or ramp surface (no floating, no sinking through the ramp).
+  - Each wheel has independent spring-damper suspension that visibly bottoms out on heavy landings and rebounds with realistic body pitch and roll.
+- Speed directly controls the jump & landing (no scripted teleporting):
+  - Include speed preset buttons **SLOW (25 mph)**, **MED (50 mph)**, **FAST (70 mph)**, **MAX (85 mph)** plus a continuous launch-speed slider (20–90 mph), a **LAUNCH** button (Space), and **RESET** (R) to restore all 8 cars and restage the truck.
+  - Also support live manual driving: `W/S` or Up/Down for throttle/brake, `A/D` or Left/Right for steering, plus on-screen touch buttons for mobile.
+  - Measurable speed outcomes:
+    - **25 mph**: short hop off the lip, nose-dives onto cars 1–2 with moderate roof crush, then crawls across the row.
+    - **50 mph**: clean arc landing solidly on cars 3–5 with heavy suspension compression, flattened roofs, and popping hoods/doors.
+    - **70 mph**: big stadium air slamming cars 6–7 with deep pancake deformation, tumbling car parts, sparks, and dirt plumes.
+    - **85 mph**: massive high-arc leap clipping car 8 or clearing the entire 8-car row onto the far dirt with a huge dust burst and hard bounce.
+- Real contact-driven car crushing & debris:
+  - A car ONLY deforms when the truck's tires or chassis actually strike it. Impact velocity determines crush depth (roof collapses 35%–75%, pillars tilt, body widens slightly), and hard hits pop off 3–6 tumbling physics debris pieces (hood, bumper, doors, glass shards) plus orange sparks and dirt dust puffs.
+  - Untouched cars remain completely intact.
+- Camera modes (`CAM` button or `C`): **Trackside Hero** (smoothly pans with the jump + subtle impact screen shake), **Chase Cam**, **Free Orbit** (OrbitControls with mouse drag + pinch/touch zoom), plus a **SLOW-MO** toggle (`M`) that triggers 0.35x slow-motion for 1.5 s around landing impact.
+- Deterministic 30 s attract mode (`AUTO`, on by default): runs 3 consecutive jumps with automatic car resets between runs so viewers immediately see speed changing the landing: 0–9 s at 25 mph (cars 1–2) → 9–19 s at 55 mph (cars 4–5, heavy crush) → 19–30 s at 85 mph (huge leap to car 8 / overshoot). Any manual drive, preset click, slider move, or drag pauses AUTO; double-clicking the canvas resumes AUTO.
+
+SOUND
+- All sound synthesized in code with Web Audio (no audio files):
+  - Deep V8 engine rumble (layered oscillators + lowpass filter) whose pitch and grit rise with RPM/speed, plus supercharger whine at high throttle.
+  - Gritty dirt-tire rumble while accelerating on the runway.
+  - Heavy metallic crunch, glass-shatter noise burst, and low sub-bass thud scaled to real landing impact force (soft tap at 25 mph vs massive smash at 70+ mph).
+  - Brief stadium crowd cheer swell after a big jump (clearing 4+ cars or crushing 2+ cars in one jump).
+
+COUNTERS
+- `stats()` returns `{ fps, speedMph, airTimeSec, jumpDistanceM, peakHeightM, carsCrushed, debrisCount, impactG }`.
+- Every counter reflects real simulation state: `jumpDistanceM` and `peakHeightM` measure actual launch-to-touchdown arc, `carsCrushed` counts only cars deformed by real truck contact (0–8), `debrisCount` counts actual spawned debris pieces, `impactG` measures real landing deceleration spike. No fake or timer-incremented counters.
+
+CHECKS for ?test=1
+When `?test=1` is in the URL, show a compact corner pass/fail checklist updating live for these 5 checks:
+1. Hero first frame: truck + ramp + 8 intact cars framed (>=50% height), floodlit arena, 0 console errors.
+2. Speed changes landing: 25 mph lands on cars 1–2; 55 mph lands on cars 4–5; 85 mph reaches car 7–8 or clears the row (`jumpDistanceM` increases monotonically with speed).
+3. Real car crush & debris: only struck cars flatten and eject debris; `carsCrushed` matches visibly crushed cars; untouched cars stay intact.
+4. Suspension & tires: all 4 giant tires spin with speed, stay flush on dirt/ramp (no floating/sinking >0.1 units), and compress on landing.
+5. Smooth & interactive: >=50 fps, manual drive/launch/reset + speed presets + camera modes + touch work, deterministic 30 s attract runs with seed 360.
+
+KEEP IT SHORT
+Keep the single HTML file clean, modular, and under ~1,500 lines so it completes cleanly in one pass.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named above}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID
+- Truck clipping straight through the ramp instead of launching upward along its 22° slope.
+- Truck passing through the demolition cars like ghosts, or crushing cars it never physically touched.
+- Different launch speeds producing the exact same jump distance or landing spot.
+- Static wheels that don't spin, or a rigid truck body with zero suspension compression on landing.
+- Cars disappearing instantly instead of visibly flattening and shedding debris.
+- Pitch-black arena lighting where the dirt, truck, and cars blur together, or HUD overlapping the jump arc.
+- Fake counters on a timer, missing import map, or runtime console errors.
+
+SELF-TEST LOOP
+Build the complete HTML file, then verify it against every item in CHECKS and FAILURE MODES TO AVOID (if you have browser/code tools, run the file, check for zero console errors, and inspect screenshots at t=0, mid-air jump, car-crush landing at 25/55/85 mph, and post-crush debris; fix any issue and retest until all 5 checks pass). If you are a chat-only model without code execution, audit your code carefully against every check before outputting one clean, final HTML file.

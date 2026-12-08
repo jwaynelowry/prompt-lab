@@ -1,0 +1,77 @@
+PL-097 "PISA 3.97°: Living 360° Voxel Campanile, Spiral Cutaway & Topple Lab": build an interactive 360° voxel diorama and physics sandbox of the Leaning Tower of Pisa in ONE self-contained index.html using Three.js (CDN). All geometry in the scene must be crisp 3D cubic voxels rendered efficiently via InstancedMesh (no imported models, no smooth non-voxel cylinders or spheres, no external textures).
+
+360° VOXEL ARCHITECTURE & SUBSOIL ISLAND (at least 25,000 instanced cubes, 1 voxel = 0.35 m)
+- Floating 360° cutaway block of Piazza dei Miracoli (38 m x 38 m x 9 m thick) that looks finished from EVERY angle, top, and underside:
+  - Top surface: lush checkered emerald lawn voxels, white stone walkway ring, sunken marble stepped basin around the tower base, cypress trees, and 14 tiny animated voxel visitors (at least 3 holding out both arms in the classic forced-perspective pose, plus others walking paths).
+  - Exposed 4-sided geological cross-section beneath the grass: dark topsoil, yellow sandy silt, water-table seam, and a thick lens of soft grey clay under the SOUTH side visibly compressed deeper than the north side, plus tiny grey lead counterweight ingots stacked on the north foundation ring.
+- Authentic 8-level Romanesque voxel tower (~56 m tall, ~15.5 m base diameter, hollow twin-wall cylinder):
+  1. Ground story: thick marble blind arcade with 15 engaged columns, round arches, diamond lozenge inlays, and dark arched doorway.
+  2. Stories 2 to 7: six distinct open colonnade galleries, each ring featuring at least 20 freestanding slender voxel columns, round voxel arches above them, a recessed inner stone wall with window openings, and a walkable gallery floor.
+  3. Story 8 (Belfry): narrower top chamber with arched openings, balustrade, and 7 bronze voxel bells suspended inside that physically swing and ring.
+  4. Real historical "banana curve": stories 1–3 lean south at the base tilt angle, while stories 4–8 and the belfry subtly kink ~1.2° back toward vertical (medieval mid-construction correction) so the centerline is slightly curved, not a lazy uniform shear.
+  5. Carrara marble palette: at least 5 subtle stone shades (warm white, cream travertine, pale grey banding, weathered mortar, dark bronze) with per-face directional shading and soft shadow map so individual voxels read crisply in a frozen frame.
+
+CREATIVE INTERACTIVE SYSTEMS (what separates strong models from weak ones)
+1. 360° X-Ray Cutaway Slider (`Cutaway: 0% to 50%`):
+   - Smoothly slices open a 180° vertical front wedge of the outer & inner tower walls in real time (hiding voxels inside the slice plane without rebuilding from scratch at < 15 fps).
+   - Reveals the continuous **spiral voxel staircase** winding all the way from Story 1 to the Belfry between the inner and outer walls, with at least 6 tiny voxel climbers stepping upward along the real helical path!
+   - Also reveals a **brass plumb-bob cord** hanging dead-vertical (`x, z` of belfry hook carried straight down along world `-Y`) to a target grid on the ground floor, visibly showing the horizontal overhang in meters.
+2. Live Tilt, Real Center-of-Mass & Catastrophic Topple (`Tilt: 0.0° to 11.0°`, default `3.97°`):
+   - Dragging the Tilt slider leans the tower smoothly around its south foundation pivot and compresses the south clay layer.
+   - Compute the tower's real 3D Center of Mass (`CoM`) from the world positions of its structural sections and project a glowing vertical marker onto the base footprint ring (green when inside safe core, amber near edge, red outside base radius).
+   - **Honest Topple Collapse**: the moment the projected `CoM` crosses outside the south foundation support radius (around `8.5°–9.2°`), the tower MUST lose static equilibrium on its own: masonry cracks apart into gallery rings + at least 600 dynamic falling/tumbling voxel debris chunks under `9.81 m/s^2` gravity that bounce and scatter across the lawn with a rising voxel dust cloud! Clicking **`1173–1372 Build Timelapse`** clears the rubble and reconstructs the tower floor-by-floor from bottom to belfry in 6 seconds, pausing briefly after Story 3 as the soil sinks.
+3. Galileo Belfry Drop (`Drop Experiment` button + `Air / Vacuum` toggle):
+   - From the overhanging south belfry ledge (clear of the lower galleries thanks to the lean!), a tiny voxel scholar drops a dark iron cannonball cluster and a white voxel feather at the exact same frame.
+   - In **`Air` mode**: iron falls at `g = 9.81 m/s^2`, while the feather sways side-to-side under air drag and lands noticeably later (`t_feather - t_ball >= 1.2 s`).
+   - In **`Vacuum` mode**: a translucent cyan voxel bell-jar column encloses the drop lane and BOTH objects fall side-by-side and strike the ground at the exact same time (`|t_feather - t_ball| <= 0.03 s`), read out live on a dual stopwatch (`Ball: 3.24 s | Feather: 3.24 s`).
+4. 360° Camera & Golden-to-Night Lighting:
+   - Full 360° OrbitControls (mouse drag/wheel + iPhone one-finger orbit & two-finger pinch/pan) PLUS an **`Auto 360° Tour`** toggle that smoothly orbits a full 360° circle around the tower, rises past the colonnade arches, peeks into the cutaway spiral stairs, and frames the subsoil & belfry with zero hard cuts.
+   - **`Sun / Night` slider**: transitions from bright Tuscan afternoon to warm Golden Hour (long tilted tower shadow stretching across the lawn) to Starry Night where warm amber voxel lanterns glow inside all 6 open colonnade galleries and stairwell windows.
+
+SOUND (procedural Web Audio, unlocked on first tap/click)
+- Deep resonant bronze bell tolls when `Ring Bells` is clicked or on tour beat, stone rumble + crunching block impacts during topple, whoosh + dual thud on Galileo drop, subtle chisel ticks during the Build Timelapse.
+
+FAILURE MODES TO AVOID (each = automatic FAIL)
+- Using smooth `CylinderGeometry` / `SphereGeometry` meshes instead of actual cubic voxels (`BoxGeometry` instances).
+- Drawing a fake solid cylinder with painted dark squares instead of real open 3D colonnade arches and recessed gallery walkways you can see light through as you orbit 360°.
+- Cutaway slider shows an empty hollow tube with no spiral staircase or climbers inside.
+- Counters/readouts (`Overhang m`, `Tilt °`, `Ball/Feather time`, `Active Voxels`) faked with constants instead of computed from real world positions.
+- Frame rate collapsing below 30 fps because thousands of individual `Mesh` objects were created instead of batched `InstancedMesh` updates.
+
+HUD & HONEST TEST HOOK
+- Clean, compact glass control bar (>= 14 px text, >= 4.5:1 contrast, never covering > 22% of mobile screen):
+  - Readouts: `Tilt: 3.97°`, `South Overhang: X.XX m`, `CoM Margin: +X.XX m (SAFE / CRITICAL / TOPPLING)`, `Voxels: N`, `Drop: Ball X.XXs | Feather X.XXs`.
+  - Controls: `Tilt` slider (`0°–11°`), `Cutaway` slider (`0%–50%`), `Drop (Air / Vacuum)`, `Ring Bells`, `Build Timelapse`, `Time of Day`, `Auto 360° Tour`, `Reset 3.97°`.
+- Expose `window.__sim` with live real-world state:
+  `{ tiltDeg, overhangMeters, comMarginMeters, cutawayPct, totalVoxels, drawCalls, state ("standing"|"toppling"|"collapsed"|"building"), drop: {mode, active, ballY, featherY, ballTime, featherTime}, cameraAzimuthDeg, fps, setTilt(deg), setCutaway(pct), triggerDrop(mode), triggerRebuild() }`.
+- `?test=1` runs an honest automated check suite (<= 14 s) measuring REAL world transforms/matrices (no circular self-checks) and logs `PASS` / `FAIL` with measured numbers to `console.info` + `window.__testResults`:
+  1. `Voxel Count & Batching`: `totalVoxels >= 25000` rendered in `<= 25` WebGL draw calls (`renderer.info.render.calls`), `0` non-box geometry primitives in tower/island.
+  2. `360° Silhouette & Banana Curve`: tower height `>= 50 m` in scene scale, 8 distinct stories, base tilt within `0.15°` of `3.97°`, upper belfry tilt angle is `0.6°–2.0°` less tilted than Story 1, and `overhangMeters` matches `belfryCenterSouth - baseCenterSouth` within `0.05 m`.
+  3. `Cutaway & Spiral Stair`: setting `setCutaway(45)` hides at least `25%` of outer wall instances and exposes `>= 180` spiral stair voxels whose world `(x, y, z)` form a rising helix (`y` strictly increases with cumulative angle around the core) plus `>= 6` moving climber positions.
+  4. `Galileo Air vs Vacuum`: automated accelerated drop verifies `t_feather - t_ball >= 1.2 s` in `air` mode AND `|t_feather - t_ball| <= 0.03 s` in `vacuum` mode, measured from real `ballY / featherY` crossing ground level.
+  5. `Topple & Rebuild`: `setTilt(10.2)` drives `comMarginMeters < 0`, transitions `state` to `"toppling"`, and moves `>= 400` debris instances downward under gravity to lawn level; `triggerRebuild()` restores `state === "standing"` at `3.97°`.
+  6. `360° Orbit & Stability`: sweeping camera azimuth `0° -> 360°` produces `0` console errors, `0` NaN matrices, and `fps >= 45` desktop / `>= 30` mobile viewport.
+
+RULES FOR EVERY BUILD
+- ONE self-contained `index.html`: inline CSS and JS, Three.js + OrbitControls from a public CDN only (e.g. `https://cdn.jsdelivr.net/npm/three@0.160.0/` via `<script type="importmap">`), no external assets, fonts, textures, or audio files. Add `<link rel="icon" href="data:,">`.
+- Opens directly in desktop Chrome (`1280x720`) and iPhone Safari (`390x844`) with full touch support, clean resize, `devicePixelRatio` capped at 2, frame `dt` clamped to `0.05 s`, paused when tab hidden.
+- Zero console errors or warnings. Public-safe: no brand logos or real people's likenesses.
+
+WORK LOOP (do this yourself before answering)
+1. Build `index.html`.
+2. If you can run code: open at `1280x720` and `390x844`, run `?test=1`, read console output, take screenshots from at least 3 azimuth angles around the 360° diorama, with `Cutaway = 45%`, at Night lighting, and mid-topple, and verify every detail visually.
+3. Fix every FAIL or visual shortcut and retest until all checks pass.
+4. Final answer: the complete `index.html` in ONE code block, followed by the 10-item checklist with PASS/FAIL and measured numbers.
+If you are chat-only (cannot run code): T2 trace your code against all 10 checklist items with zero code shown, then T3 output one corrected complete `index.html` in a single code block.
+
+CHECKLIST
+1. Crisp 360° voxel diorama (`>= 25,000` cubes in `<= 25` draw calls) sits on a 4-sided geological subsoil block showing compressed south clay and north lead counterweights.
+2. Tower has 8 distinct Romanesque levels with real open see-through colonnade arches (Stories 2–7), 7 swinging bronze belfry bells, and the historical banana curve around `3.97°`.
+3. Orbiting a full 360° (manual drag/pinch and `Auto 360° Tour`) shows complete detail on every side with zero flat/unfinished backsides and zero hard camera cuts.
+4. `Cutaway` slider slices open the masonry to reveal a continuous helical 294-step-style voxel staircase, moving voxel climbers, and a vertical brass plumb-bob showing real overhang.
+5. `South Overhang` and `CoM Margin` readouts dynamically match real 3D geometry positions as `Tilt` moves from `0°` to `11°`.
+6. Pushing `Tilt` past the critical Center-of-Mass boundary triggers a physical multi-chunk voxel collapse onto the lawn with dust; `Build Timelapse` reconstructs it floor-by-floor.
+7. Galileo drop from the south belfry lands feather >= 1.2 s after cannonball in `Air` mode and within `0.03 s` simultaneously inside the translucent `Vacuum` tube.
+8. `Time of Day` shifts smoothly from bright Tuscan sun (with a long leaning tower shadow) to Night mode with warm glowing voxel lanterns inside all 6 galleries.
+9. Touch orbit/pinch and compact HUD work cleanly at `390x844` on iPhone without scrolling or overlapping the tower center.
+10. Steady ~60 fps desktop (>= 30 fps mobile), procedural Web Audio bells/rumble/drop match real events, zero console errors, `?test=1` prints all PASS.

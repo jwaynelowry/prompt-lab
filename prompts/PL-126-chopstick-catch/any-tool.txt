@@ -1,0 +1,47 @@
+BUILD REQUEST - PL-126 Chopstick Catch - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-126-chopstick-catch.html.
+
+===== BEGIN SPEC =====
+Build ONE complete, self-contained HTML file (inline CSS/JS, libraries only from the CDN below) that I can open straight in a browser or on an iPhone. Output only the HTML, starting with <!DOCTYPE html>.
+
+SCENE: CHOPSTICK CATCH — a giant stainless-steel rocket ship falls back from orbit, does the belly-flop, flips upright at the last second, and is caught mid-air by the two "chopstick" arms of a launch tower on the Texas coast at sunset.
+
+THE SHIP (must read as a huge steel rocket, not a grey tube):
+- Tall shiny stainless-steel cylinder (MeshStandardMaterial metalness ~0.9, roughness ~0.3) with faint horizontal ring seams. Black heat-shield tiles on ONE side only (instanced hex tiles or a hex texture drawn on a canvas). 2 small forward flaps near the nose, 2 big aft flaps near the bottom, a pointed ogive nose. 6 engine bells at the base.
+- No logos, no company names, no flags, no lettering anywhere.
+
+THE TOWER: tall dark steel lattice tower on a concrete pad with 2 long horizontal catch arms ("chopsticks") on a carriage that can slide up and down and swing open/closed. Small catch pins on the ship that rest on the arms. Flat coastal land, a beach, the Gulf of Mexico, a few low buildings and tank farm, sunset sky (orange horizon to deep blue), light haze.
+
+THE CATCH SEQUENCE (autoplays, loops every 45 s, readable in any frozen frame):
+1. 0–8 s RE-ENTRY: the ship streaks in high and far away, belly first, glowing orange-pink plasma around the tile side (additive particles + glow), a bright trail across the sky.
+2. 8–20 s BELLY-FLOP: the ship falls horizontally toward the tower, flaps twitching to steer (visible flap movement).
+3. 20–24 s FLIP: engines light (blue-white cores + orange plume particles, point light on the ground), the ship swings from horizontal to vertical in about 2 s with a real overshoot and settle.
+4. 24–32 s LANDING BURN: slows to a hover beside the tower, slides sideways between the open arms.
+5. 32 s CATCH: the arms swing closed, the pins land on the arms, the carriage drops 2 m and springs back (a small jolt), engines cut, a big steam/dust cloud rolls across the pad.
+6. On-screen text top-center changes per phase: RE-ENTRY → BELLY-FLOP → FLIP → LANDING BURN → CAUGHT! plus a live altitude (m) and speed (m/s) readout that comes from the actual ship position, not fake numbers.
+
+CAMERA: OrbitControls (works with touch), targeting the tower, slow auto-rotate. Keys 1/2/3: 1 = wide coast view, 2 = close-up on the arms, 3 = chase cam following the ship. A "REPLAY" button restarts the sequence.
+
+SOUND (required, live Web Audio only, no audio files): wind and surf before re-entry; a rushing roar during re-entry (filtered noise); a deep thunderous engine roar from the flip until engine cut (brown noise through a low-pass + a 40 Hz sine); a metal CLANK when the arms catch (short bright noise + resonant sine); a crowd cheer after CAUGHT! (layered noise bursts). Show a "🔊 TAP FOR SOUND" chip; the first tap or keypress creates ONE AudioContext and starts sound. Master gain 0.6 through a DynamicsCompressor.
+
+TECH: Three.js r160 via importmap exactly:
+  "three" → https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+  "three/addons/" → https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/
+Shadows on. Instanced particles. No other CDNs, no image files, no eval. Smooth on a phone.
+
+Capture hooks, assigned at top level when the script first runs (not inside a click handler):
+window.__catch = { captureMode:false, replay(){}, enableAudio(){}, setPhase(name){}, setCameraOrbit(a, r=90, h=30){}, pilotStep(dt){}, stats(){ return {t:0, phase:'reentry', altitude:0, speed:0, caught:false, audio:false, ready:true}; } };
+
+SELF-TEST (if you can run code, do it; if not, review your code against this list): before you finish, check every item and fix anything that fails, then check again. Do not claim a check passed unless you actually checked it.
+[ ] Ship reads as a steel rocket with tiles on one side, flaps and no logos.
+[ ] Sequence runs re-entry → belly-flop → flip → burn → catch with the phase text matching what's on screen.
+[ ] Arms close on the ship and the ship stays held (no falling through, no floating gap).
+[ ] Altitude reaches 0-ish at the catch and comes from the real position.
+[ ] Sound plays after a tap; no console errors.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

@@ -1,0 +1,45 @@
+BUILD REQUEST - PL-136 Bonsai Year - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-136-bonsai-year.html.
+
+===== BEGIN SPEC =====
+Build "BONSAI YEAR": a single self-contained HTML file using Three.js that shows a small bonsai tree in a glazed blue ceramic pot on a wooden table, living through one whole year in 48 seconds on a loop: spring, summer, autumn, winter (12 seconds each).
+
+LOOK:
+- Stylized low-poly with soft, warm lighting and real shadows. The tree is generated procedurally: a twisted trunk and branches (recursive branching, at least 4 levels) with leaf clusters as instanced meshes (at least 1,500 leaves).
+- Spring: pink blossoms open on the branches, then petals drift down.
+- Summer: dense green leaves, a small butterfly flutters around the tree, warm golden light.
+- Autumn: leaves shift through yellow, orange and red, then fall one by one, tumbling, and pile up on the table and moss (fallen leaves stay where they land until winter ends).
+- Winter: bare branches, falling snowflakes (at least 600) that settle as a white layer on top of branches and the pot rim, cool blue light.
+- A small season label (SPRING / SUMMER / AUTUMN / WINTER) and a progress ring in a corner, never covering the tree.
+- The tree plus pot fill at least 60% of the screen height. Slow auto-orbit; drag or swipe to orbit, pinch or wheel to zoom. Tap the tree to shake it and drop whatever is on it (petals, leaves or snow).
+
+SOUND: soft wind that changes with each season, birdsong chirps in spring and summer, rustling when leaves fall, a gentle wind chime at each season change, and a muffled hush in winter.
+
+COUNTERS (stats()): season, leavesOnTree, leavesFallen (increments only when a leaf lands), snowflakesSettled.
+
+CHECKS for ?test=1:
+1. Four seasons are clearly different in frozen frames at 6 s, 18 s, 30 s and 42 s.
+2. Fallen leaves land and stay on the table and moss (not falling through it) until winter ends.
+3. Snow visibly builds up on branches and the pot rim.
+4. leavesOnTree + leavesFallen stays equal to the total leaf count during autumn.
+5. 60 fps on desktop, smooth on iPhone, 0 console errors.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose window.__APP.enableAudio() that does the same.
+- Expose window.__APP with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or a no-op for 2D), advance(seconds) that steps the simulation exactly that much for still captures, and stats() returning {fps, ...the counters named below}.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

@@ -1,0 +1,53 @@
+BUILD REQUEST - PL-130 Pharos - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-130-pharos.html.
+
+===== BEGIN SPEC =====
+PL-130 — Pharos: Lighthouse of Alexandria, Mirror Beam & Earthquake Lab (Ancient Egypt) — Hard
+WHAT THIS TESTS: Tiered lost-wonder reconstruction, cube-particle beam steering that changes agent behavior, and quake collapse with persistent rubble.
+
+Build a detailed, interactive 360° voxel landmark diorama in Three.js. Make it beautiful, dramatic and genuinely explorable, not a static postcard. The signature event must look great in a single screenshot.
+
+ARCHITECTURE AND ISLAND
+Build an interpretive reconstruction of the Lighthouse of Alexandria on its island at the mouth of a busy ancient harbor. Label it clearly: no building survives, and this follows written descriptions and coin images loosely. Height target 100 units in three distinct tiers: a tall square lower tier (50 units) with small windows, an octagonal middle tier (30), and a round upper tier (15) carrying the fire chamber and a bronze finial, never a statue. Pale limestone #EDE6D6 with warm sandstone trim #D2B48C. A cutaway shows an internal spiral ramp inside the square tier. Around it: a long mole causeway to a voxel city edge, two harbors, docks, cranes, a reef of dark rocks offshore, and >=8 cubic sailing ships. Sea #2A6F97 with cube waves. Finish the island and seabed underside.
+
+THREE INTERACTIVE MECHANISMS
+1. Fuel Ramp: haulers carry fuel bundles up the internal ramp (visible in cutaway). The fire's height and brightness grow only as bundles are delivered to the top and fade as fuel burns. Count deliveries only when a bundle reaches the fire chamber.
+2. Mirror Beam: at Night, a polished mirror beside the fire rotates and throws a visible beam made of sparse glowing cubes along a ray across the sea. Ships at sea drift aimlessly until the beam sweeps over them; then their lantern turns on and they steer around the reef to the harbor gate. A ship that is never swept keeps wandering. The HUD counts a safe arrival only when a ship crosses the harbor gate. Beam reach scales with fire brightness. Label the mirror as legend-based and interpretive.
+3. SIGNATURE EVENT — Earthquake Lab: a magnitude slider (1–10, labeled simplified) and "Quake" button. The ground and sea shake; above a threshold the round tier cracks and falls, then the octagonal tier, then part of the square tier, breaking into >=800 rigid cubes that tumble, splash into the harbor with spray, and come to rest on the seabed and shore where they stay. Low magnitudes only shake loose a few cubes. "Rebuild" reassembles tier by tier from the bottom up and restores every original instance within 0.01 units. Label: sources describe earthquake damage over centuries; this sequence is interpretive.
+
+LANDMARK CHECKLIST AND INDEPENDENT TESTS
+Measure three cross-sections at tier mid-heights from instance positions: square, octagonal, round (distinguish by the radius spread). Beam direction matches mirror rotation within 3°. Record which ships were swept by the beam; only swept ships may count as arrivals, and arrivals equal observed harbor-gate crossings. Ship paths never touch reef cells. After a magnitude-9 quake, count >=800 debris cubes at rest with finite positions on seabed or ground, none floating or vanished. Rebuild restore error <=0.01 on >=200 sampled instances. Include these alongside 360° completeness, night readability, touch controls, batching, finite transforms, audio and console checks.
+
+FAILURE MODES (any of these is a FAIL)
+Plainly: the tower as one plain cylinder or one plain box; a cone mesh or sprite for the beam; ships that steer home without being lit; debris that disappears, freezes in mid-air or sinks through the seabed; a statue of a person on top; claims stated as history without an interpretive label.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls and post-processing from three/addons/ are allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures, particles and effects are equal-edge BoxGeometry instances; no smooth spheres, cones, planes or textures standing in for shapes. Different coherent cube grid sizes are allowed. Batch with InstancedMesh: target 20,000–70,000 cubes and <=80 main-camera draw calls measured from renderer.info.render.calls, excluding shadow passes. HTML labels allowed. Dimensions are design targets, not surveys. Label uncertain reconstructions, legends and simplified physics as interpretive; invent no history and no statistics. No real people's likenesses, no statues of people or deities, no logos or brand text.
+
+FINISH AND CONTROLS
+Finish terrain sides and underside so no view shows hollow shells or missing back faces. Mouse orbit/wheel zoom; iPhone touch one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Smooth Auto 360 Tour, Reset, Pause, Mute and Reduced Motion; any manual input stops the tour. Lighting cycle Day / Golden / Night plus an auto cycle: every surface stays readable at night (no near-black silhouettes), warm lamps glow, real shadows move with the sun. Animate >=12 grounded cubic figures whose feet stay on walkable surfaces. Collapsible controls: >=44px targets, >=14px text, keyboard shortcuts, contrast >=4.5:1. At 390x844 the collapsed HUD covers <=25% of the screen and never covers the landmark center.
+
+SOUND (REQUIRED, PROCEDURAL WEB AUDIO)
+Recordings must capture the scene's own sound, so a silent build fails. Show a visible "🔊 TAP FOR SOUND" chip until audio is running. Create exactly ONE AudioContext, on the first tap, click or key press, never at page load. Route every sound through one master GainNode set to 0.6, into a DynamicsCompressorNode, into the destination. Synthesize everything with oscillators, filtered noise and envelopes; no audio files. Sounds fire from real on-screen events, never from a blind timer: crackling fire noise scaled to flame size; a stone grind while the mirror turns; wave wash; a ship bell on each safe arrival; footstep scuffs on the ramp; a deep quake rumble scaled to magnitude, cracking stone, and a splash per large debris impact. Mute sets master gain to 0; the chip hides once the context is running. window.__pharos.enableAudio() does exactly what the first tap does (creates or resumes the same single context) so a recorder can switch sound on.
+
+CAPTURE HOOKS
+Define window.__pharos at module top level, ready by the first rendered frame:
+- setCameraOrbit(azimuthDeg, elevationDeg, radius): places the camera on the orbit around the landmark center and stops the tour.
+- advance(seconds): steps the simulation in fixed 1/60 s steps, then renders once, so stills match real time even when headless capture runs slow.
+- stats(): returns {fps, drawCalls, instances, seed, phase, counters, audioState}.
+- enableAudio(): as above.
+- snapshot(): read-only landmark state. All buttons are also callable as named functions on window.__pharos.controls.
+Seed 360 by default, ?seed=N overrides. Same seed plus the same advance() calls must give identical instance matrices.
+
+HONEST TESTING AND SELF-TEST PANEL
+Clamp dt to 0.05 s, DPR <=2, pause when the tab is hidden, resize cleanly. Every HUD counter is tied to a visible event and must be readable in a frozen frame: count only what the viewer can see happen, never button presses or commanded targets. ?test=1 drives the checklist with advance(), samples instance matrices multiplied by mesh.matrixWorld across frames (including hidden, removed and failed instances), never compares counters with their own logs, and shows an on-screen PASS panel: one line per check with check name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Check finite matrices, reset determinism, audio context state and zero console errors. Screenshots, not booleans, prove the landmark is recognizable.
+
+WORK LOOP AND OUTPUT
+Build, open ?test=1, read the panel and console, fix every FAIL, retest; repeat until every line PASSes with 0 console errors. Capture 1280x720 and 390x844 at azimuths 0, 120 and 240, mid signature event, and night; inspect touch layout. Aim for 60 fps desktop and 30 fps on a real phone; report hardware and measured timings. Desktop phone emulation proves layout only. Mark anything not run UNMEASURED; never invent numbers. Chat-only models without tools: first give a zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

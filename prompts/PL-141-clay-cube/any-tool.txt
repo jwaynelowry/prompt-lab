@@ -1,0 +1,50 @@
+BUILD REQUEST - PL-141 Clay Cube - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-141-clay-cube.html.
+
+===== BEGIN SPEC =====
+Build "CLAY CUBE" (hook object: window.__cube): a 3x3x3 puzzle cube made of soft clay cubies on a stop-motion table, with scramble, mouse and touch layer turns, and an auto-solve that replays the inverse moves.
+
+LOOK:
+- Style: claymation / stop-motion. Slightly rounded clay cubies with subtle fingerprints and uneven edges, sitting on scuffed craft-table wood under a warm key light and a cool rim, with a soft contact shadow. The cube fills at least 60% of the screen height in the first frame.
+- Six face colors, solid and readable: white opposite yellow, red opposite orange, blue opposite green. Each cubie is a real little cube that keeps its colored faces as it moves. No textures from any branded puzzle.
+
+MOTION:
+- Dragging across a face (mouse or touch) turns that layer 90 degrees as a group of 9 cubies, animated over about 0.25 s (ease-in-out), then snaps. Turns are legal cube moves, never a color shuffle. A second drag is ignored until the current turn finishes.
+- SCRAMBLE plays at least 20 random quarter-turns from seed 360 (the same sequence every load), each one animated, not teleported.
+- SOLVE does not pop colors back. It replays the inverse of every scramble move and every player move, in reverse order, with the same animation, and stops when every face is a single color. A small bounce or sparkle plays only when it is truly solved.
+- Orbit: drag off the cube (or a two-finger swipe) to orbit the camera; pinch or wheel to zoom. On iPhone, a thin "ORBIT / TURN" toggle is fine if it makes drag unambiguous.
+
+SOUND: a soft clay-plastic click on every finished turn, a rapid series of clicks during scramble, and a bright five-note chime only when the cube is actually solved.
+
+COUNTERS (stats()): moves (finished quarter-turns, including scramble and solve), isSolved (true only when all six faces are uniform), scrambleSteps, solveSteps, fps.
+
+CHECKS for ?test=1:
+1. The cube is 3x3x3 with six solid colors; centers stay on their opposite pairs (white-yellow, red-orange, blue-green).
+2. Dragging a layer animates a 90-degree turn of all 9 cubies together; no cubie swaps or changes color mid-turn.
+3. SCRAMBLE plays at least 20 animated legal turns from seed 360 (same scramble every reload).
+4. SOLVE replays the inverse sequence (scramble plus any player moves) and ends with every face one color; isSolved becomes true only then, never by resetting colors.
+5. 60 fps during turns, touch turns work on iPhone, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: faces swap or recolor after a turn; layers teleport instead of rotating; scramble is a random color shuffle instead of legal turns; SOLVE cheats by resetting colors instead of replaying inverse moves; cubies separate, overlap, or leave gaps; black or empty first frame.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

@@ -1,0 +1,53 @@
+BUILD REQUEST - PL-133 Skyhold - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-133-skyhold.html.
+
+===== BEGIN SPEC =====
+PL-133 — Skyhold: Floating Citadel of Waterfalls & the Gravity Stones (original fantasy) — Hard
+WHAT THIS TESTS: Floating-island massing with deep undersides, falling-water particle lifecycles, chain-link tension snapping and reversible island fall and recovery.
+
+Build a detailed, interactive 360° voxel landmark diorama in Three.js. Make it beautiful, dramatic and genuinely explorable, not a static postcard. The signature event must look great in a single screenshot.
+
+ARCHITECTURE AND ISLAND
+Build an original floating sky citadel (no existing franchise names, symbols or designs). A main island about 70 units across hangs above a cloud sea, with a deep rocky underside shaped like an inverted cone at least 0.6 times its diameter tall, with hanging roots and glowing cyan gravity crystals (#4FE3FF) in its core. On top: a white-and-slate citadel (#E9E4DA, #4A5568) of towers, spires, arches, gardens and a central keep. Five smaller islets orbit at different heights, each linked to the main island by a hanging chain bridge of cube links and each with its own glowing gravity stone. Waterfalls pour off at least four edges, fall through open air, break into mist and disappear into the cloud sea below (#F2F5FA clouds with soft blue shadow). Add docks with tethered airships (cubic gas envelopes and gondolas), birds, banners without symbols and walking figures. Finish every underside: no hollow or flat-bottom islands.
+
+THREE INTERACTIVE MECHANISMS
+1. Waterfalls & Mist: each falling stream is a continuous flow of cube particles that accelerate down, spread, fade into mist and are recycled. Particles fall at least 30 units below the edge before fading. Turning the citadel sluices off stops a stream from its source down, and the last water visibly finishes falling.
+2. Airship Docking: >=3 airships approach along lanes, slow, throw tether lines, and lock to dock posts; cargo cubes are craned off. Count a docking only when the tether visibly connects. Airships never pass through rock or bridges.
+3. SIGNATURE EVENT — Gravity Stone Overload: tap any islet's gravity stone. It flickers brighter and pulses, then fails: the islet tilts, drifts away and sinks; its chain bridge stretches, and when a link spacing passes 1.5 times its rest length, links snap apart and dangle from the main island. The islet's waterfall bends sideways as it falls, and the islet sinks through the cloud sea with a burst of cloud cubes. "Recharge" lifts it back up, re-links the bridge in order and restores every instance within 0.01 units. "Lift the Citadel" raises the whole main island up through a cloud layer while all bridges stay attached.
+
+LANDMARK CHECKLIST AND INDEPENDENT TESTS
+Measure each island's underside depth from instance positions: main island >=0.6 times diameter. Track >=200 water particles: each falls >=30 units below its edge before fading; none pass through rock. Bridge test: links stay connected below 1.5 times rest spacing and snap only above it; dangling links remain attached to the main island. A failed islet descends below the cloud top (y <= -40 relative to the main island base). Docking count equals observed tether connections. Recharge and Lift restore >=200 sampled instances within 0.01. Include these alongside 360° completeness, night readability, touch controls, batching, finite transforms, audio and console checks.
+
+FAILURE MODES (any of these is a FAIL)
+Plainly: islands as flat discs or slabs with no underside; waterfalls as static blue planes or stretched boxes; bridges that stretch forever without snapping, or snap instantly; an islet clipping through the main island; airships drifting through rock; any franchise names, emblems or look-alike designs.
+
+BUILD CONTRACT
+Deliver ONE self-contained index.html: inline CSS and JS, data-URI favicon. The ONLY external code is Three.js r160 through this exact pinned import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}. OrbitControls and post-processing from three/addons/ are allowed. No other CDN, no external models, images, fonts or audio files. All visible world geometry, water, figures, particles and effects are equal-edge BoxGeometry instances; no smooth spheres, cones, planes or textures standing in for shapes. Different coherent cube grid sizes are allowed. Batch with InstancedMesh: target 20,000–70,000 cubes and <=80 main-camera draw calls measured from renderer.info.render.calls, excluding shadow passes. HTML labels allowed. Dimensions are design targets, not surveys. Label uncertain reconstructions, legends and simplified physics as interpretive; invent no history and no statistics. No real people's likenesses, no statues of people or deities, no logos or brand text.
+
+FINISH AND CONTROLS
+Finish terrain sides and underside so no view shows hollow shells or missing back faces. Mouse orbit/wheel zoom; iPhone touch one-finger orbit and two-finger pinch with touch-action:none so the page never scrolls or zooms. Smooth Auto 360 Tour, Reset, Pause, Mute and Reduced Motion; any manual input stops the tour. Lighting cycle Day / Golden / Night plus an auto cycle: every surface stays readable at night (no near-black silhouettes), warm lamps glow, real shadows move with the sun. Animate >=12 grounded cubic figures whose feet stay on walkable surfaces. Collapsible controls: >=44px targets, >=14px text, keyboard shortcuts, contrast >=4.5:1. At 390x844 the collapsed HUD covers <=25% of the screen and never covers the landmark center.
+
+SOUND (REQUIRED, PROCEDURAL WEB AUDIO)
+Recordings must capture the scene's own sound, so a silent build fails. Show a visible "🔊 TAP FOR SOUND" chip until audio is running. Create exactly ONE AudioContext, on the first tap, click or key press, never at page load. Route every sound through one master GainNode set to 0.6, into a DynamicsCompressorNode, into the destination. Synthesize everything with oscillators, filtered noise and envelopes; no audio files. Sounds fire from real on-screen events, never from a blind timer: a soft wind drone that rises with altitude; waterfall rush whose volume follows distance to the nearest stream; a crystal hum whose pitch rises as a stone overloads; metallic clanks as each chain link snaps; a whoosh as an islet breaks through cloud; propeller buzz for moving airships and a bell on each docking. Mute sets master gain to 0; the chip hides once the context is running. window.__skyhold.enableAudio() does exactly what the first tap does (creates or resumes the same single context) so a recorder can switch sound on.
+
+CAPTURE HOOKS
+Define window.__skyhold at module top level, ready by the first rendered frame:
+- setCameraOrbit(azimuthDeg, elevationDeg, radius): places the camera on the orbit around the landmark center and stops the tour.
+- advance(seconds): steps the simulation in fixed 1/60 s steps, then renders once, so stills match real time even when headless capture runs slow.
+- stats(): returns {fps, drawCalls, instances, seed, phase, counters, audioState}.
+- enableAudio(): as above.
+- snapshot(): read-only landmark state. All buttons are also callable as named functions on window.__skyhold.controls.
+Seed 360 by default, ?seed=N overrides. Same seed plus the same advance() calls must give identical instance matrices.
+
+HONEST TESTING AND SELF-TEST PANEL
+Clamp dt to 0.05 s, DPR <=2, pause when the tab is hidden, resize cleanly. Every HUD counter is tied to a visible event and must be readable in a frozen frame: count only what the viewer can see happen, never button presses or commanded targets. ?test=1 drives the checklist with advance(), samples instance matrices multiplied by mesh.matrixWorld across frames (including hidden, removed and failed instances), never compares counters with their own logs, and shows an on-screen PASS panel: one line per check with check name, measured value, threshold and PASS/FAIL. Also log to console.info and window.__testResults. Check finite matrices, reset determinism, audio context state and zero console errors. Screenshots, not booleans, prove the landmark is recognizable.
+
+WORK LOOP AND OUTPUT
+Build, open ?test=1, read the panel and console, fix every FAIL, retest; repeat until every line PASSes with 0 console errors. Capture 1280x720 and 390x844 at azimuths 0, 120 and 240, mid signature event, and night; inspect touch layout. Aim for 60 fps desktop and 30 fps on a real phone; report hardware and measured timings. Desktop phone emulation proves layout only. Mark anything not run UNMEASURED; never invent numbers. Chat-only models without tools: first give a zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

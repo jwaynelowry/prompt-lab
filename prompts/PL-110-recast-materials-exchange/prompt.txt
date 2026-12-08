@@ -1,0 +1,34 @@
+PL-110 — Recast Materials Exchange: Circular B2B Catalog & Impact Compare — Hard
+WHAT THIS TESTS: Earthy industrial brutalist catalog design, multi-material compare logic, and modeled impact arithmetic with visible assumptions.
+
+Build ONE self-contained website for a fictional circular-manufacturing materials marketplace named "Recast Materials Exchange." Audience: product engineers and procurement leads sourcing remanufactured feedstocks. This is a DESIGN-FIRST brutalist industrial catalog with a real compare/impact tool—not an analytics SaaS, not a Shopify clone, not a purple gradient startup page.
+
+ART DIRECTION
+Light industrial: warm concrete (#E7E2D8), charcoal (#1F1B16), oxide red (#9F1239), oxidized green (#3F6212). Heavy grotesk headlines, condensed labels, monospace for SKUs. Type scale: display 42–56px, H2 24–30px, body 16px, SKU 12–13px mono. Layout feels stamped and stamped-again: thick rules, oversized page numbers, stencil-like section marks, asymmetric catalog grids. Hero pairs a blunt value prop with a rich self-drawn SVG of crushed feedstock, billet, and recycled board textures—tactile, not clip-art. No glassmorphism, no floating bento, no stock photos.
+
+SECTIONS (5–7, anchored nav + mobile menu)
+1) Nav with RECAST wordmark, anchors, "Compare feedstocks" CTA; mobile menu with focus trap + Escape.
+2) Hero + "Demo catalog — synthetic suppliers" banner.
+3) How exchange works — 3 step blocks with SVG pictograms (intake, grade, rematch).
+4) Catalog grid — ≥6 material cards with SKU, form (flake/pellet/sheet), and key property; search/filter by form; empty state copy when no match.
+5) Spec Compare & Impact Bench — interactive tool (below).
+6) Grading FAQ accordion (keyboard accessible).
+7) Request allotment — demo form; submit "Demo—nothing sent"; no network, passwords, or payments.
+
+SPEC COMPARE & IMPACT BENCH
+User can select exactly two or three materials via checkboxes/toggles on cards (max 3; attempting a 4th shows inline error and does not add). Compare table shows density, tensile (demo numbers), recycled content %, and unit price from a fixed dataset. Impact model (labeled assumptions): for each selected material, CO2e_kg = mass_kg × (1 − recycled_content) × factor_kgCO2e_per_kg, using factor 2.4 for polymers and 1.1 for metals from the card's material class. A mass range input (1–1000 kg) recomputes all rows live. Show ΔCO2e between selections and a tiny SVG bar chart. Reset clears selection and mass to 100 kg. Never show NaN; disabled compare CTA until ≥2 selected. All figures "Modeled demo — not an LCA certificate."
+
+MOTION & A11Y
+Reduced motion respected. Focus rings on light UI. Contrast ≥4.5:1. Targets ≥44px. Semantic table for compare. Landmarks.
+
+RESPONSIVE
+No overflow at 1280×800, 768×1024, 390×844. Compare table scrolls horizontally on phone without page-wide overflow; cards stack.
+
+BUILD CONTRACT
+ONE index.html: inline CSS/JS; CDN ok; no build; data-URI favicon; SVG/canvas only; Chrome + iPhone Safari. Synthetic suppliers only; no real mill/brand claims.
+
+HONEST TESTING
+Build, screenshot, select 2–3 materials, verify CO2e math from mass/content/factor, try 4th selection error, filters, fix, retest. Independent DOM/arithmetic. Zero console errors. UNMEASURED if unrun. Chat-only: T2 audit, T3 one file. Same prompt every model.
+
+OUTPUT
+ONE complete HTML code block, then PASS/FAIL/UNMEASURED scoring checks. No snippets.

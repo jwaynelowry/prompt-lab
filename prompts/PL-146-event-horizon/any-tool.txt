@@ -1,0 +1,50 @@
+BUILD REQUEST - PL-146 Event Horizon - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-146-event-horizon.html.
+
+===== BEGIN SPEC =====
+Build "EVENT HORIZON" (hook object: window.__horizon): a synthwave black hole with a real-time gravitational-lensing shader, a glowing accretion disk, a dense starfield, and an orbit camera.
+
+LOOK:
+- Style: neon synthwave cosmos. Deep violet space, a magenta-to-cyan accretion disk, and thousands of sharp stars with a faint perspective grid fading far away. Not a city skyline, not a flat textured circle.
+- The event-horizon silhouette is a true black disk with a bright photon ring. The disk wraps in front of and behind the hole. Background stars (and the far side of the disk) near the hole warp into an Einstein ring / lensed arcs — a real lensing shader around the hole, not a full-screen fisheye and not a painted-on swirl.
+- At least 1,000 procedural stars, from seed 360. The hole and disk fill at least 60% of the screen height in the first frame, already lensing.
+
+MOTION:
+- The accretion disk rotates. A speed slider changes the rotation rate; a faint synth pulse ticks once each half-rotation of the disk.
+- Drag or swipe to orbit the camera around the hole; the shadow, disk and lensing stay correct from the new angle. Pinch or wheel to zoom. setCameraOrbit(azimuthDeg, elevationDeg, distance) must match. The camera must not clip inside the horizon (clamp a minimum distance) so the scene never disappears.
+- A "LENSING" toggle lets a test shot show the warped vs unwarped starfield, default on.
+
+SOUND: a deep looping sub-drone, a soft synth pulse on each half-rotation of the disk, a rising whoosh as you zoom in, and a click when toggling lensing.
+
+COUNTERS (stats()): stars, diskSpeed, lensingOn, orbitAngle, fps.
+
+CHECKS for ?test=1:
+1. A black event-horizon disk, a bright accretion disk and a starfield of 1,000+ stars are all readable in the first frame; the subject fills at least 50% of the screen height.
+2. Stars and the far side of the disk near the hole are visibly warped into an Einstein ring or lensed arcs, not just a flat ring around a black circle.
+3. Drag or swipe orbits the camera; lensing and the disk stay correct from the new angle; pinch or wheel zooms; setCameraOrbit works; the camera cannot enter the horizon.
+4. The accretion disk rotates; the speed slider changes that rate; a faint synth pulse ticks each half-rotation.
+5. 60 fps on desktop, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: a black screen, or only a black circle on a star quad with no warping; a flat unlit ring that never goes behind the hole; lensing that is a full-screen bulge or fisheye instead of a warp around the hole; the camera clipping inside the horizon so the scene disappears; stars painted as a locked background image that does not move correctly with the orbit camera.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

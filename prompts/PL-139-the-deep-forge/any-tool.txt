@@ -1,0 +1,55 @@
+BUILD REQUEST - PL-139 The Deep Forge - please build this now
+
+I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
+- This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
+- The spec is everything between the BEGIN SPEC and END SPEC lines. Follow all of it exactly.
+- If your tool can create files, also save the finished file as PL-139-the-deep-forge.html.
+
+===== BEGIN SPEC =====
+Build "THE DEEP FORGE" (hook object: window.__forge): a detailed 360 voxel diorama of an underground goblin mining city inside a huge glowing cavern, where a sleeping stone giant wakes up.
+
+THE LOCATION (detailed):
+- A cavern cut away on all four sides showing rock layers and veins of glowing ore (blue crystal, gold, red gems).
+- Mine tunnels at three levels linked by wooden scaffolds, ladders and rope lifts. A minecart rail loop with at least 4 carts. A lava river with a stone bridge, a giant forge with bellows, an anvil and molten metal pouring into molds. Mushroom houses with glowing caps, a market of crates, and an underground waterfall into a blue pool.
+- Lighting: lava orange, crystal blue and mushroom green glow, bright enough to see every goblin clearly.
+
+THE GOBLINS (at least 100 original voxel goblins: green and grey skin, big ears, small helmets, different tool colors):
+- Miners swing picks at ore veins (each hit chips off cubes that fall into carts), cart riders push full carts along the rails to the forge, forge workers pump bellows and pour metal, lift operators pull rope lifts up and down, and a few goblins sit and eat at the market.
+- Ore really moves: chipped ore cubes go into carts, carts dump at the forge, and finished bars stack up in a pile.
+
+THE EVENT (starts at 25 s, and on the "WAKE" button):
+- The cavern shakes, dust falls, and a huge stone giant that was hiding as part of the back wall (moss-covered grey cube body, glowing cyan crystal eyes and chest core) peels out of the rock and stands up.
+- Goblins drop their tools and flee up the ladders and lifts to the top tunnel (ladders hold only a few goblins at a time, so queues form).
+- The giant stomps (each step shakes the camera and throws up dust), swats a scaffold so it breaks into falling planks, and knocks a minecart off its rail.
+- Brave goblins on the forge balcony pour a bucket of molten metal on its feet; it slows, the core flickers, and it sits back down into the wall and goes still. Damage stays until "REPAIR" is pressed, when goblins come back down and rebuild the scaffold plank by plank.
+
+SOUND: pick clinks that match each swing, minecart rumbles on the rails, forge bellows and hissing metal, dripping water, goblin chatter, a deep stone grinding as the giant wakes, heavy stomps, wood snapping.
+
+COUNTERS (stats()): oreMined (increments per chipped ore cube that lands in a cart), barsForged, goblinsSafe, stomps.
+
+CHECKS for ?test=1:
+1. 100+ goblins with walk cycles and real jobs; picks hit the ore and chip cubes off.
+2. oreMined and barsForged match real cart loads and real bars on the pile.
+3. During the escape, ladders form queues, and nobody passes through the rock or other goblins.
+4. The giant's stomps shake the camera, and the broken scaffold falls apart and is rebuilt plank by plank on REPAIR.
+5. 50+ fps during the giant scene, draw calls <= 40, 30,000+ voxels.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets, no downloaded models or textures. Three.js only, with exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- Everything is built from cubes: the world uses InstancedMesh voxels (at least 30,000 cubes total) in at most 40 draw calls. Characters and monsters are also made of cubes, with simple jointed parts (head, body, arms, legs) that swing in a visible walk cycle. No character is a single static box.
+- 360 diorama: the whole location sits on a floating cut-away block with visible soil and rock layers on all four sides, so it looks good from every angle. Slow auto-orbit at start; drag or swipe to orbit, pinch or wheel to zoom, double-tap a character to follow it, double-tap empty space to return.
+- It must look great in the very FIRST frame: bright enough to read (no muddy dark scene; at night use strong moonlight plus warm lights), the location fills at least 60% of the screen height, and characters are big enough to see their arms and legs move.
+- Characters never walk through walls, water or each other (no more than 10% overlap), never float, and never stand still for more than 6 s unless the task says so.
+- SOUND (required): all sound made in code with Web Audio (no files). Show a small "🔊 TAP FOR SOUND" chip; on first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, drawCalls, voxels, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every counter on screen counts a real event you can see happen. No fake numbers.
+- Labels and HUD never cover the action and are readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters or creatures. All designs original.
+
+FAILURE MODES TO AVOID: dark or empty first frame; characters as single boxes or sliding without leg motion; people walking through walls or each other; a monster that clips through buildings instead of knocking them apart; counters that tick on a timer instead of real events; frame rate collapsing during the big event.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors", "draw calls <= 40" and "30,000+ voxels". If you can run code, open the file, read the console and screenshots, fix anything failing, and repeat until every line says PASS. If you cannot run code, first list each check and how your code meets it, then give the single final corrected file.
+===== END SPEC =====
+
+Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.

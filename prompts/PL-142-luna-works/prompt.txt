@@ -1,0 +1,40 @@
+Build "LUNA WORKS" (hook object: window.__luna): a first-person cel-shaded block outpost on the Moon, with procedural cratered terrain in chunks, place and break, and a visible day/night cycle. This is an original moon yard, not a grassy island and not a copy of any branded block game (no familiar grass-dirt-wood pack, no branded names or logos).
+
+LOOK:
+- Style: cel-shaded / toon, hard ink outlines, two or three color ramps, no photoreal textures. Grey-tan regolith, dark basalt crater rims, a small prefab habitat with a glowing window, a landing-pad chequer of original tiles, and Earth hanging in a black sky. The sun is a hard white disc that throws long, sharp shadows.
+- Finite world, about 128 x 128 blocks, generated in chunks (for example 16 x 16) from seed 360, with at least three distinct craters visible from spawn. Only a handful of block types (regolith, basalt, habitat panel, glass, lamp). Height is limited; do not stream an infinite world.
+- First frame: standing outside the habitat, Earth and at least one crater clearly readable, terrain filling the view. No black or empty screen.
+
+PLAY:
+- Walk with WASD or a virtual left stick; look with mouse or by dragging the right half of the screen; jump is visibly floaty (low gravity). You stay on the terrain: no falling through, no flying while walking.
+- On-screen PLACE and BREAK buttons (and left/right mouse on desktop). Breaking a block leaves a brief dust puff and a hole; placing puts a block on the aimed face. blocksPlaced and blocksBroken must match what you see.
+- A full day/night cycle of about 60 seconds (and a time slider). Day: harsh sun, long shadows. Night: the scene stays readable from Earthshine plus habitat and lamp light, not a black frame. Frozen frames at day and night must look clearly different.
+- setCameraOrbit(azimuthDeg, elevationDeg, distance) switches to a short-lived orbit camera around the player for stills, then can be left there for tests.
+
+SOUND: crunchy dust footsteps, a clack when placing, a dry hiss plus puff when breaking, a thin wind, and a soft radio-static hum near the habitat. A low chord plays when the sun rises.
+
+COUNTERS (stats()): blocksPlaced, blocksBroken, timeOfDay (0..1), chunks, fps.
+
+CHECKS for ?test=1:
+1. First-person view over procedural cratered terrain with at least 3 distinct craters from spawn; the world is chunked; no branded textures or names.
+2. Place and break change the world; blocksPlaced and blocksBroken match the visible adds and holes; broken blocks puff dust.
+3. Day and night are clearly different in frozen frames (for example timeOfDay 0.25 vs 0.75): sun position and shadow length change; night is lit by Earthshine and habitat lights, not a black screen.
+4. Walking stays on the terrain (no falling through); jump is visibly floaty; touch look and move work on iPhone.
+5. 50+ fps, 0 console errors.
+
+KEEP IT SHORT: keep the finished file under ~1,500 lines (a soft target) so it can be written in one pass. Prefer simple, correct code over extra features.
+
+BUILD RULES (all required):
+- Deliver ONE self-contained HTML file: inline CSS and JS, no build step, no local assets. Libraries only from a CDN. If you use Three.js, use exactly this import map: {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+- It must open straight from disk in desktop Chrome and on an iPhone (Safari), fill the full screen, handle resize and touch, and stay smooth (target 60 fps).
+- It must look stunning in the very FIRST frame: no black screen, no loading wait, no tiny subject. The main subject fills at least 50% of the screen height.
+- SOUND (required): all sound is made in code with Web Audio (no audio files). Show a small "🔊 TAP FOR SOUND" chip; on the first tap create ONE AudioContext, route everything through a master gain of 0.6 into a DynamicsCompressor, and hide the chip. Also expose enableAudio() on the hook object named at the top.
+- Expose the hook object named at the top with: setCameraOrbit(azimuthDeg, elevationDeg, distance) (or an equivalent camera setter), advance(seconds) that steps the simulation exactly that much for still captures, enableAudio(), and stats() returning {fps, ...the counters named below}. Use a fixed random seed of 360 so every run is the same.
+- Every on-screen counter must count a real event you can see happen. No fake numbers.
+- No text overlapping the subject; any label must be readable in a paused frame.
+- No brand logos, no real people, no copyrighted characters, brand names or logos.
+
+FAILURE MODES TO AVOID: black or empty first frame; falling through the ground; place or break does not change the world; day and night look the same; grassy island terrain or any branded block-game look or name; walking that flies without a jump; too many chunks, so the frame rate collapses.
+
+SELF-TEST LOOP:
+Add a ?test=1 mode that shows a PASS/FAIL checklist panel for every check listed below plus "0 console errors". If you can run the file, test it against the checklist (console and screenshots) and fix until every line says PASS. If you are chat-only, mentally check every line before answering and output only the final complete file.
