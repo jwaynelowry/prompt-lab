@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/canyon-ring-run](https://wikiwayne.com/prompts/canyon-ring-run) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,8 +16,6 @@ Flight dynamics over procedural canyons, honest ring hit-tests, wall collisions,
 - airspeed and prop follow throttle
 - through-ring increments and flashes
 - near-miss does not
-- wall bump increments collisions, no tunneling
-- 50+ fps, 0 errors
 
 ## Files
 

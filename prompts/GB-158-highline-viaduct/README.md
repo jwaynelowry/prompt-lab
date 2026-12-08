@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** machines  
+**On the website:** [https://wikiwayne.com/prompts/highline-viaduct](https://wikiwayne.com/prompts/highline-viaduct) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Train cars following a real curve on a 7-arch viaduct, signals driven by real track state, persistent rubble cleared cube by cube. Hook window.__highline, seed 158.
+Train cars following a real curve on a 7-arch viaduct, signals driven by real track state, persistent rubble cleared cube by cube., seed 158.
 
 ## Checks
 

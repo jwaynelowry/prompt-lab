@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** landscapes  
+**On the website:** [https://wikiwayne.com/prompts/geyser-cycle](https://wikiwayne.com/prompts/geyser-cycle) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/paper-chaos](https://wikiwayne.com/prompts/paper-chaos) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,9 +16,6 @@ Newton's-cradle momentum transfer vs double-pendulum chaos, energy conservation,
 - middle three stay still
 - cradleHits on clicks
 - trailing double pendulum can flip
-- flips counted
-- KE+PE totals stay within 15% over 10 s free motion
-- 60 fps, touch, 0 errors
 
 ## Files
 

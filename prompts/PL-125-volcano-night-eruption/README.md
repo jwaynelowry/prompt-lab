@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** landscapes  
+**On the website:** [https://wikiwayne.com/prompts/volcano-night-eruption](https://wikiwayne.com/prompts/volcano-night-eruption) (preview, model runs, playable builds)  
 
 ## What it tests
 

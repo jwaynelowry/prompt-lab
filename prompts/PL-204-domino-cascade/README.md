@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/domino-cascade](https://wikiwayne.com/prompts/domino-cascade) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -2,6 +2,8 @@
 
 **Level:** Very Hard  
 **Tech:** Three.js  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/smash-shack](https://wikiwayne.com/prompts/smash-shack) (preview, model runs, playable builds)  
 
 ## What it tests
 

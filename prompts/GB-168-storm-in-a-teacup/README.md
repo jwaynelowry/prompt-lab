@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** fluids  
+**On the website:** [https://wikiwayne.com/prompts/storm-in-a-teacup](https://wikiwayne.com/prompts/storm-in-a-teacup) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Vortex actually carries the boat; spoon hits flip only on overlap; SUGAR and CAP
 - SUGAR rises only when the boat touches a cube still larger than 2 px, and untouched cubes shrink away in 8 s
 - BREW and tea color stay in sync
 - win/lose screens match the real score
-- touch and keyboard both work, 60 fps desktop, 0 console errors
 
 ## Files
 

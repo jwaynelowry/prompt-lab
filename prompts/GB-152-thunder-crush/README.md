@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/thunder-crush](https://wikiwayne.com/prompts/thunder-crush) (preview, model runs, playable builds)  
 
 ## What it tests
 

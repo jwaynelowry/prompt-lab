@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** machines  
+**On the website:** [https://wikiwayne.com/prompts/ravine-run](https://wikiwayne.com/prompts/ravine-run) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Realistic first-person front-seat steel roller coaster ride, station → lift �
 - no fake speed.
 - Camera locked to seat, banks with track, free look recenters.
 - HUD speed matches measured arc distance
-- ride 75–110 s returns to station.
 
 ## Files
 

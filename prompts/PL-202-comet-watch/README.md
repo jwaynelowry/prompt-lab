@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** space  
+**On the website:** [https://wikiwayne.com/prompts/comet-watch](https://wikiwayne.com/prompts/comet-watch) (preview, model runs, playable builds)  
 
 ## What it tests
 

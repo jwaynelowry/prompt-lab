@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Canvas 2D  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/slingshot-salvage](https://wikiwayne.com/prompts/slingshot-salvage) (preview, model runs, playable builds)  
 
 ## What it tests
 

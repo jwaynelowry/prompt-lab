@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/tide-abbey](https://wikiwayne.com/prompts/tide-abbey) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Landmark massing in cubes, cell-by-cell tide flooding, walkers reacting to real water. Hook window.__tideabbey, seed 156.
+Landmark massing in cubes, cell-by-cell tide flooding, walkers reacting to real water., seed 156.
 
 ## Checks
 

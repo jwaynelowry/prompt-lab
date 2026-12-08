@@ -1,7 +1,9 @@
 # PL-110 · Recast Materials Exchange
 
 **Level:** Hard  
-**Tech:** SVG  
+**Tech:** HTML/CSS, SVG  
+**Kind:** ui  
+**On the website:** [https://wikiwayne.com/prompts/recast-materials-exchange](https://wikiwayne.com/prompts/recast-materials-exchange) (preview, model runs, playable builds)  
 
 ## What it tests
 

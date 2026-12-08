@@ -1,7 +1,9 @@
 # PL-108 · Keelwright Actuators
 
 **Level:** Hard  
-**Tech:** SVG  
+**Tech:** HTML/CSS, SVG  
+**Kind:** ui  
+**On the website:** [https://wikiwayne.com/prompts/keelwright-actuators](https://wikiwayne.com/prompts/keelwright-actuators) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,8 +16,6 @@ Exploded-view geometry, part callouts, keyboard selection, fixed demo spec table
 - Family specs match table
 - Demo form
 - responsive
-- reduced-motion
-- zero console errors
 
 ## Files
 

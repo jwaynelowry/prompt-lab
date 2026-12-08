@@ -28,7 +28,7 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 |---|---|---|---|
 | PL-063 | [Glass Weather](prompts/PL-063-glass-weather/) | HTML/CSS, SVG | A frosted-glass weather dashboard: hand-drawn animated SVG icons, exact data, a unit toggle and a responsive layout. |
 | PL-064 | [Bouncing Bubbles](prompts/PL-064-bouncing-bubbles/) | Canvas 2D | Bubbles colliding with the edges and each other, tap to add more, and a live counter that matches what is on screen. |
-| PL-119 | [Tornado in a Jar](prompts/PL-119-tornado-in-a-jar/) | WebGL | 2D/WebGL glass jar, 3000+ glitter particles swirl into tornado on tap/hold, 4 themes, Web Audio. |
+| PL-119 | [Tornado in a Jar](prompts/PL-119-tornado-in-a-jar/) | Canvas 2D, WebGL | 2D/WebGL glass jar, 3000+ glitter particles swirl into tornado on tap/hold, 4 themes, Web Audio. |
 | PL-170 | [Dune Sunset](prompts/PL-170-dune-sunset/) | SVG | Five desert dune layers that slide at exact parallax ratios under a smooth sky blend, drawn only in SVG. |
 | PL-171 | [Pocket Orrery](prompts/PL-171-pocket-orrery/) | Canvas 2D | Six planets circling at constant speeds taken from real orbit ratios, with counters tied to line-ups. |
 | PL-172 | [Night Windows](prompts/PL-172-night-windows/) | Canvas 2D | City windows that switch off one at a time, with counters that match every visible change. |
@@ -52,10 +52,10 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 | PL-073 | [Football Field](prompts/PL-073-football-field/) | Three.js | A 3D football field with 22 players built from simple shapes and a looping 8-second play: snap, throw, catch and tackle, with no clicks needed. |
 | PL-074 | [Electric Roadster](prompts/PL-074-electric-roadster/) | Three.js | A showroom shot of an original red electric roadster: glossy paint, glass, spoked wheels, lights, floor reflection and an orbiting camera. |
 | PL-084 | [Floating Islands Biplane](prompts/PL-084-floating-islands-biplane/) | Three.js | A charming flight over floating islands and waterfalls: path planning with clearance, many small animated parts and camera switching. |
-| PL-093 | [Pixel Loom](prompts/PL-093-pixel-loom/) | Three.js | A mystery picture appears one thread at a time from the bottom up; you keep watching to guess it, and the helper robot fixes snapped threads on the way. |
+| PL-093 | [Pixel Loom](prompts/PL-093-pixel-loom/) | Canvas 2D | A mystery picture appears one thread at a time from the bottom up; you keep watching to guess it, and the helper robot fixes snapped threads on the way. |
 | PL-095 | [Slingshot Salvage](prompts/PL-095-slingshot-salvage/) | Canvas 2D | Playable vector arcade, tether-and-fling rocks (no gun). |
 | PL-118 | [Midnight Koi Pond](prompts/PL-118-midnight-koi-pond/) | Three.js | Top-down night koi pond, 12 bendy koi, 5 drifting lanterns, ripples + caustics, lily pads, tap-to-feed, fireflies, Web Audio. |
-| PL-120 | [Neon Sign Smash Shop](prompts/PL-120-neon-sign-smash-shop/) | WebGL | Typed word -> neon tube sign on brick wall, flicker power-on, wet ground reflection, brick smash shatters letters, rebuild, Web Audio. |
+| PL-120 | [Neon Sign Smash Shop](prompts/PL-120-neon-sign-smash-shop/) | Three.js | Typed word -> neon tube sign on brick wall, flicker power-on, wet ground reflection, brick smash shatters letters, rebuild, Web Audio. |
 | PL-134 | [Geode](prompts/PL-134-geode/) | Three.js | Three.js stone cracks and opens, 300+ faceted transmission crystals grow inside, new color each loop. |
 | PL-135 | [Rain On The Glass](prompts/PL-135-rain-on-the-glass/) | Three.js | Shader rain window, 150+ refracting drops (flipped view of bokeh city), trails and merges, wipe-able fog, lightning + delayed thunder. |
 | PL-136 | [Bonsai Year](prompts/PL-136-bonsai-year/) | Three.js | Three.js procedural bonsai, 1,500+ instanced leaves, blossoms, autumn leaf fall that piles up, 600+ snowflakes that settle, tap to shake. |
@@ -102,7 +102,7 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 | PL-090 | [Vault 12](prompts/PL-090-vault-12/) | Three.js | A live 'Wheels aligned N/12' that can go backwards against a real 90 s alarm clock: will it crack in time?. |
 | PL-091 | [Ring Count](prompts/PL-091-ring-count/) | Three.js | Watch a tree live through droughts, fires, lightning and a whole village, then a saw slices the trunk and every event you saw is written in the rings. |
 | PL-092 | [Icebreaker](prompts/PL-092-icebreaker/) | Three.js | A tiny red ship rams through 1500 cracking ice floes racing a setting sun to rescue 6 stranded crew; the crane shot reveals the whole carved channel. |
-| PL-094 | [Century Metro](prompts/PL-094-century-metro/) | Three.js | 100 years in 100 seconds: a fictional city's subway map draws itself with live trains and a riders counter, until the Ring line closes through 8 interchanges. |
+| PL-094 | [Century Metro](prompts/PL-094-century-metro/) | SVG | 100 years in 100 seconds: a fictional city's subway map draws itself with live trains and a riders counter, until the Ring line closes through 8 interchanges. |
 | PL-097 | [Pisa 3.97°](prompts/PL-097-pisa-3-97/) | Three.js | Procedural 3D cylindrical Romanesque colonnade arches in pure voxels + subtle banana-curve lean, real-time 180° cutaway slice without fps drop, helical stair pathfinding, Air vs Vacuum drop timing accuracy, Center-of-Mass tipping & 600+ rigid/particle voxel collapse, 360° camera tour + iPhone touch. |
 | PL-098 | [Eiffel Tower](prompts/PL-098-eiffel-tower/) | Three.js | An iron-lattice tower diorama made of cubes: open arches, moving lifts, reversible assembly and a wind response that depends on height. |
 | PL-099 | [Giza](prompts/PL-099-giza/) | Three.js | A desert plateau diorama made of cubes: a solid pyramid with real inner voids, a sphinx, stone hauling forces and reversible excavation. |
@@ -113,14 +113,14 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 | PL-104 | [Sydney Opera House](prompts/PL-104-sydney-opera-house/) | Three.js | A harbor diorama made of cubes: overlapping hollow sail roofs, reversible rib construction and music triggered by where boats are. |
 | PL-105 | [Ravine Run](prompts/PL-105-ravine-run/) | Three.js | Realistic first-person front-seat steel roller coaster ride, station → lift → drop → ravine → airtime → tunnel → helix → brakes → same station. |
 | PL-107 | [Folio Harbor Studio](prompts/PL-107-folio-harbor-studio/) | HTML/CSS, SVG | An editorial studio website with a runway calculator: type hierarchy, responsive art direction, an accessible accordion and consistent arithmetic. |
-| PL-108 | [Keelwright Actuators](prompts/PL-108-keelwright-actuators/) | SVG | Exploded-view geometry, part callouts, keyboard selection, fixed demo spec table consistency. |
-| PL-109 | [Isobath Field Lab](prompts/PL-109-isobath-field-lab/) | SVG | Depth probe UX, temperature formula consistency, zone filters/empty state, chart a11y. |
-| PL-110 | [Recast Materials Exchange](prompts/PL-110-recast-materials-exchange/) | SVG | 2–3 material selection cap, live impact arithmetic, filters/empty state, compare table UX. |
-| PL-111 | [Phaseglass Instruments](prompts/PL-111-phaseglass-instruments/) | SVG | Sample/channel switching, wavelength intensity vs documented curves, kit price table match. |
+| PL-108 | [Keelwright Actuators](prompts/PL-108-keelwright-actuators/) | HTML/CSS, SVG | Exploded-view geometry, part callouts, keyboard selection, fixed demo spec table consistency. |
+| PL-109 | [Isobath Field Lab](prompts/PL-109-isobath-field-lab/) | HTML/CSS, SVG | Depth probe UX, temperature formula consistency, zone filters/empty state, chart a11y. |
+| PL-110 | [Recast Materials Exchange](prompts/PL-110-recast-materials-exchange/) | HTML/CSS, SVG | 2–3 material selection cap, live impact arithmetic, filters/empty state, compare table UX. |
+| PL-111 | [Phaseglass Instruments](prompts/PL-111-phaseglass-instruments/) | HTML/CSS, SVG | Sample/channel switching, wavelength intensity vs documented curves, kit price table match. |
 | PL-112 | [Ember Isle Rescue](prompts/PL-112-ember-isle-rescue/) | Three.js | A floating-island fire brigade: trucks path-find on roads, fires spread and go out, water arcs, smoke, many lights and an orbit camera. |
 | PL-113 | [Brushwork](prompts/PL-113-brushwork/) | Canvas 2D | Upload any photo and watch it repainted coarse to fine: layered curved strokes that follow edges, thousands of animated strokes and a measured match score. |
 | PL-117 | [Silly String Madness v2](prompts/PL-117-silly-string-madness-v2/) | Three.js | First-person carnival shooter spraying silly string at friendly clowns and giant original plushies until they pop into confetti. |
-| PL-121 | [Clockwork Tower Cutaway](prompts/PL-121-clockwork-tower-cutaway/) | WebGL | Cutaway clock tower, 30+ meshing gears with correct ratios, escapement, hands driven by train, hourly automata strike bell, speed slider, window.__clock + ?test=1. |
+| PL-121 | [Clockwork Tower Cutaway](prompts/PL-121-clockwork-tower-cutaway/) | Three.js | Cutaway clock tower, 30+ meshing gears with correct ratios, escapement, hands driven by train, hourly automata strike bell, speed slider, window.__clock + ?test=1. |
 | PL-122 | [Supercell](prompts/PL-122-supercell/) | Three.js | Three.js tilt-shift farm town, tornado funnel, debris + staged building destruction, lightning/thunder delay, rain/hail, cinematic camera, EF picker, window.__storm + ?test=1. |
 | PL-123 | [Liftoff](prompts/PL-123-liftoff/) | Three.js | Original voxel rocket + tower, golden-hour coast, countdown, smoke column 2,000+ cubes, arc over ocean. |
 | PL-125 | [Volcano Night Eruption](prompts/PL-125-volcano-night-eruption/) | Three.js | Voxel island volcano, 600+ lava bombs with gravity, 2,000+ ash cubes, lightning inside cloud, 3 lava rivers burning jungle, steam at sea. |
@@ -132,9 +132,9 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 | PL-131 | [Stonehenge](prompts/PL-131-stonehenge/) | Three.js | Interactive 360° Neolithic Britain historic voxel diorama; chalk-plain island with 110-unit ditch and bank, 30-upright sarsen circle with continuous lintel ring, five-trilithon horseshoe, bluestones, Heel Stone and northeast Avenue. |
 | PL-132 | [Atlantis](prompts/PL-132-atlantis/) | Three.js | Interactive 360° fiction/legend voxel diorama (public-domain Plato); concentric ring city with three water rings and two land rings, straight canal through tunnelled bridge gates, bronze/tin/red-gold walls, central temple-palace, roofed docks and springs. |
 | PL-133 | [Skyhold](prompts/PL-133-skyhold/) | Three.js | Interactive 360° original fantasy voxel diorama; floating sky citadel (70-unit main island with deep inverted-cone underside and cyan gravity crystals), five orbiting islets on chain bridges, edge waterfalls into a cloud sea, docking airships. |
-| PL-137 | [Kraken Harbor](prompts/PL-137-kraken-harbor/) | Three.js | Golden-hour fishing harbor, 60+ working villagers, original 8-tentacle sea monster attacks, cannons, 300+ pier debris, REBUILD. Hook window.__kraken. |
-| PL-138 | [Dragonfall Keep](prompts/PL-138-dragonfall-keep/) | Three.js | Snowy cliff castle at dusk, 80+ guards/archers/villagers, original dragon, 1,500+ fire particles, wood-only fire spread, bucket brigade. Hook window.__keep. |
-| PL-139 | [The Deep Forge](prompts/PL-139-the-deep-forge/) | Three.js | Underground goblin mining city, 100+ goblins, real ore flow (chip, cart, forge, bars), stone giant wakes from the wall, ladder queues, REPAIR. Hook window.__forge. |
+| PL-137 | [Kraken Harbor](prompts/PL-137-kraken-harbor/) | Three.js | Golden-hour fishing harbor, 60+ working villagers, original 8-tentacle sea monster attacks, cannons, 300+ pier debris, REBUILD. |
+| PL-138 | [Dragonfall Keep](prompts/PL-138-dragonfall-keep/) | Three.js | Snowy cliff castle at dusk, 80+ guards/archers/villagers, original dragon, 1,500+ fire particles, wood-only fire spread, bucket brigade. |
+| PL-139 | [The Deep Forge](prompts/PL-139-the-deep-forge/) | Three.js | Underground goblin mining city, 100+ goblins, real ore flow (chip, cart, forge, bars), stone giant wakes from the wall, ladder queues, REPAIR. |
 | PL-141 | [Clay Cube](prompts/PL-141-clay-cube/) | Three.js | Legal animated layer turns, touch dragging, inverse-move auto-solve, color-stable cubies. |
 | PL-142 | [Luna Works](prompts/PL-142-luna-works/) | Three.js | Chunked procedural terrain, first-person place/break, day/night lighting, touch look and move. |
 | PL-143 | [Canyon Ring Run](prompts/PL-143-canyon-ring-run/) | Three.js | Flight dynamics over procedural canyons, honest ring hit-tests, wall collisions, keyboard and touch. |
@@ -162,9 +162,9 @@ Easy: 13 · Medium: 34 · Hard: 82 · Very Hard: 14
 | PL-204 | [Domino Cascade](prompts/PL-204-domino-cascade/) | Three.js | Ordered propagation without physics cost, section topology integrity, full cycle cascade->finale->reset. |
 | GB-151 | [Porcelain Mantis](prompts/GB-151-porcelain-mantis/) | Three.js | Real 2-bone leg IK without foot sliding, multi-part hierarchical rigging + reversible radial exploded teardown, proximity-verified strike physics, studio PBR lighting & clearcoat materials, 45+ parts at 60 fps under ~1,500 lines. |
 | GB-152 | [Thunder Crush](prompts/GB-152-thunder-crush/) | Three.js | Real ramp-launch projectile physics tied to speed, 4-wheel spring-damper suspension & wheel spin, contact-only multi-car mesh deformation + tumbling debris, stadium floodlight shadows & particle dust/sparks at 60 fps under ~1,500 lines. |
-| GB-156 | [Tide Abbey](prompts/GB-156-tide-abbey/) | Three.js | Landmark massing in cubes, cell-by-cell tide flooding, walkers reacting to real water. Hook window.__tideabbey, seed 156. |
-| GB-157 | [Monsoon Terraces](prompts/GB-157-monsoon-terraces/) | Three.js | Water cascading terrace by terrace, visible fill levels, weather-driven pickers. Hook window.__terraces, seed 157. |
-| GB-158 | [Highline Viaduct](prompts/GB-158-highline-viaduct/) | Three.js | Train cars following a real curve on a 7-arch viaduct, signals driven by real track state, persistent rubble cleared cube by cube. Hook window.__highline, seed 158. |
+| GB-156 | [Tide Abbey](prompts/GB-156-tide-abbey/) | Three.js | Landmark massing in cubes, cell-by-cell tide flooding, walkers reacting to real water., seed 156. |
+| GB-157 | [Monsoon Terraces](prompts/GB-157-monsoon-terraces/) | Three.js | Water cascading terrace by terrace, visible fill levels, weather-driven pickers., seed 157. |
+| GB-158 | [Highline Viaduct](prompts/GB-158-highline-viaduct/) | Three.js | Train cars following a real curve on a 7-arch viaduct, signals driven by real track state, persistent rubble cleared cube by cube., seed 158. |
 
 ### Very Hard
 

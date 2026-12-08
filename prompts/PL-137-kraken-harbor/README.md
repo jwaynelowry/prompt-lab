@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/kraken-harbor](https://wikiwayne.com/prompts/kraken-harbor) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Golden-hour fishing harbor, 60+ working villagers, original 8-tentacle sea monster attacks, cannons, 300+ pier debris, REBUILD. Hook window.__kraken.
+Golden-hour fishing harbor, 60+ working villagers, original 8-tentacle sea monster attacks, cannons, 300+ pier debris, REBUILD.
 
 ## Checks
 

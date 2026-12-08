@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** space  
+**On the website:** [https://wikiwayne.com/prompts/brass-orrery](https://wikiwayne.com/prompts/brass-orrery) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Real relative orbits, click-to-focus camera, time-scale control, PBR brass mater
 - tap focuses with a name label, SHOW ALL returns
 - Saturn ring does not cut the globe
 - Moon orbits Earth
-- 60 fps, 0 errors
 
 ## Files
 

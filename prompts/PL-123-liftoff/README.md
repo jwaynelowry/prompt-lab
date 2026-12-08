@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** space  
+**On the website:** [https://wikiwayne.com/prompts/liftoff](https://wikiwayne.com/prompts/liftoff) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -1,7 +1,9 @@
 # PL-094 · Century Metro
 
 **Level:** Hard  
-**Tech:** Three.js  
+**Tech:** SVG  
+**Kind:** charts  
+**On the website:** [https://wikiwayne.com/prompts/century-metro](https://wikiwayne.com/prompts/century-metro) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,10 +16,6 @@
 - Trains follow real paths and stop
 - Riders rises only on stops
 - flood closes then reopens 4 stations
-- Ring closes through 8+ interchanges with glow, 200+ ticket confetti, real-number title
-- Scrub to any year equals playing to it
-- 60 fps
-- ?test=1 PASS
 
 ## Files
 

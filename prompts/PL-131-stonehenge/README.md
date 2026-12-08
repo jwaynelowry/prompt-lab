@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/stonehenge](https://wikiwayne.com/prompts/stonehenge) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,8 +16,6 @@ Interactive 360° Neolithic Britain historic voxel diorama; chalk-plain island w
 - Sledge stalls with too few haulers
 - raised stones stand in pits, not mid-air.
 - Summer solstice sun lines up with the Avenue within 2°
-- other dates are off-axis.
-- Then/Now restores every stone within 0.01 units.
 
 ## Files
 

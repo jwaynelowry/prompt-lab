@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/dragonfall-keep](https://wikiwayne.com/prompts/dragonfall-keep) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Snowy cliff castle at dusk, 80+ guards/archers/villagers, original dragon, 1,500+ fire particles, wood-only fire spread, bucket brigade. Hook window.__keep.
+Snowy cliff castle at dusk, 80+ guards/archers/villagers, original dragon, 1,500+ fire particles, wood-only fire spread, bucket brigade.
 
 ## Checks
 

@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** generative  
+**On the website:** [https://wikiwayne.com/prompts/lichtenberg-grove](https://wikiwayne.com/prompts/lichtenberg-grove) (preview, model runs, playable builds)  
 
 ## What it tests
 

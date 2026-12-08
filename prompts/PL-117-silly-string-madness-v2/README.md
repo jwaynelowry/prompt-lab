@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/silly-string-madness-v2](https://wikiwayne.com/prompts/silly-string-madness-v2) (preview, model runs, playable builds)  
 
 ## What it tests
 

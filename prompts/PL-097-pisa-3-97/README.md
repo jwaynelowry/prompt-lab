@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/pisa-3-97](https://wikiwayne.com/prompts/pisa-3-97) (preview, model runs, playable builds)  
 
 ## What it tests
 

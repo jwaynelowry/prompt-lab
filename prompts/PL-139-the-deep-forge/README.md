@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/the-deep-forge](https://wikiwayne.com/prompts/the-deep-forge) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Underground goblin mining city, 100+ goblins, real ore flow (chip, cart, forge, bars), stone giant wakes from the wall, ladder queues, REPAIR. Hook window.__forge.
+Underground goblin mining city, 100+ goblins, real ore flow (chip, cart, forge, bars), stone giant wakes from the wall, ladder queues, REPAIR.
 
 ## Checks
 

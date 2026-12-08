@@ -2,10 +2,12 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** landscapes  
+**On the website:** [https://wikiwayne.com/prompts/monsoon-terraces](https://wikiwayne.com/prompts/monsoon-terraces) (preview, model runs, playable builds)  
 
 ## What it tests
 
-Water cascading terrace by terrace, visible fill levels, weather-driven pickers. Hook window.__terraces, seed 157.
+Water cascading terrace by terrace, visible fill levels, weather-driven pickers., seed 157.
 
 ## Checks
 

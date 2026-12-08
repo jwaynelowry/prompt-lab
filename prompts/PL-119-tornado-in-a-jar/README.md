@@ -1,7 +1,9 @@
 # PL-119 · Tornado in a Jar
 
 **Level:** Easy  
-**Tech:** WebGL  
+**Tech:** Canvas 2D, WebGL  
+**Kind:** fluids  
+**On the website:** [https://wikiwayne.com/prompts/tornado-in-a-jar](https://wikiwayne.com/prompts/tornado-in-a-jar) (preview, model runs, playable builds)  
 
 ## What it tests
 

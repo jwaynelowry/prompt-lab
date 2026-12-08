@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/pendulum-wave](https://wikiwayne.com/prompts/pendulum-wave) (preview, model runs, playable builds)  
 
 ## What it tests
 

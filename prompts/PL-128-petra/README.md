@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/petra](https://wikiwayne.com/prompts/petra) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Interactive 360° Jordan landmark voxel diorama; rose-red sandstone canyon with 
 - dam toggle keeps the Siq dry.
 - Visitors reach ledges before the front
 - floods leave damp sand that dries.
-- Lanterns light one by one behind the walker and the count matches the path.
 
 ## Files
 

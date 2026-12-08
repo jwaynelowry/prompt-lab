@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** generative  
+**On the website:** [https://wikiwayne.com/prompts/geode](https://wikiwayne.com/prompts/geode) (preview, model runs, playable builds)  
 
 ## What it tests
 

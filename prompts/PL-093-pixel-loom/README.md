@@ -1,7 +1,9 @@
 # PL-093 · Pixel Loom
 
 **Level:** Medium  
-**Tech:** Three.js  
+**Tech:** Canvas 2D  
+**Kind:** generative  
+**On the website:** [https://wikiwayne.com/prompts/pixel-loom](https://wikiwayne.com/prompts/pixel-loom) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,10 +16,6 @@ A mystery picture appears one thread at a time from the bottom up; you keep watc
 - plain-weave over-under visible
 - 3 snaps each mended by the robot, knots stay visible, counter matches
 - Final grid matches target cell by cell
-- title card numbers real
-- Next picture weaves a different scene
-- 60 fps on iPhone
-- ?test=1 PASS
 
 ## Files
 

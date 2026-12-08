@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/angkor-wat](https://wikiwayne.com/prompts/angkor-wat) (preview, model runs, playable builds)  
 
 ## What it tests
 

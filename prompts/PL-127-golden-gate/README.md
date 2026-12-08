@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/golden-gate](https://wikiwayne.com/prompts/golden-gate) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Interactive 360° USA landmark voxel diorama; San Francisco Bay-inspired strait 
 - Cable bundle thickens per visible wheel pass
 - timeline restores within 0.01 units.
 - Load dip peaks under the truck and decays
-- foghorn only plays while fog covers the buoy.
 
 ## Files
 

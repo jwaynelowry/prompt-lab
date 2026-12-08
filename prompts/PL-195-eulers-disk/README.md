@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/eulers-disk](https://wikiwayne.com/prompts/eulers-disk) (preview, model runs, playable builds)  
 
 ## What it tests
 

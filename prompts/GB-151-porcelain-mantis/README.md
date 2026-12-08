@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** creatures  
+**On the website:** [https://wikiwayne.com/prompts/porcelain-mantis](https://wikiwayne.com/prompts/porcelain-mantis) (preview, model runs, playable builds)  
 
 ## What it tests
 

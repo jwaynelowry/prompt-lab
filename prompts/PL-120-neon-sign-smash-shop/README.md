@@ -1,7 +1,9 @@
 # PL-120 · Neon Sign Smash Shop
 
 **Level:** Medium  
-**Tech:** WebGL  
+**Tech:** Three.js  
+**Kind:** rooms  
+**On the website:** [https://wikiwayne.com/prompts/neon-sign-smash-shop](https://wikiwayne.com/prompts/neon-sign-smash-shop) (preview, model runs, playable builds)  
 
 ## What it tests
 

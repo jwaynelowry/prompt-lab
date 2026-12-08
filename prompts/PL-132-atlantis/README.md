@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** cities  
+**On the website:** [https://wikiwayne.com/prompts/atlantis](https://wikiwayne.com/prompts/atlantis) (preview, model runs, playable builds)  
 
 ## What it tests
 

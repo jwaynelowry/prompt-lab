@@ -1,7 +1,9 @@
 # PL-111 · Phaseglass Instruments
 
 **Level:** Hard  
-**Tech:** SVG  
+**Tech:** HTML/CSS, SVG  
+**Kind:** ui  
+**On the website:** [https://wikiwayne.com/prompts/phaseglass-instruments](https://wikiwayne.com/prompts/phaseglass-instruments) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Sample/channel switching, wavelength intensity vs documented curves, kit price t
 - Kit table match
 - Demo capture/form
 - a11y
-- zero console errors
 
 ## Files
 

@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** space  
+**On the website:** [https://wikiwayne.com/prompts/chopstick-catch](https://wikiwayne.com/prompts/chopstick-catch) (preview, model runs, playable builds)  
 
 ## What it tests
 

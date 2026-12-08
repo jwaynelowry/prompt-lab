@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** landscapes  
+**On the website:** [https://wikiwayne.com/prompts/ring-count](https://wikiwayne.com/prompts/ring-count) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,10 +16,6 @@ Watch a tree live through droughts, fires, lightning and a whole village, then a
 - Each event visible on the hill with caption
 - village rises and falls, swing rope stays
 - Year ends at exactly 300
-- cut face fills 70%+ of screen height with countable rings
-- Drought rings thin and dark, fire catface notches, lightning crack
-- labels point to the right ring (test hook)
-- 60 fps, 0 errors, ?test=1 PASS
 
 ## Files
 

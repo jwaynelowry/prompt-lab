@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** generative  
+**On the website:** [https://wikiwayne.com/prompts/penrose-ascent](https://wikiwayne.com/prompts/penrose-ascent) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** fluids  
+**On the website:** [https://wikiwayne.com/prompts/soap-film-spectrum](https://wikiwayne.com/prompts/soap-film-spectrum) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/clay-cube](https://wikiwayne.com/prompts/clay-cube) (preview, model runs, playable builds)  
 
 ## What it tests
 

@@ -1,7 +1,9 @@
 # PL-121 · Clockwork Tower Cutaway
 
 **Level:** Hard  
-**Tech:** WebGL  
+**Tech:** Three.js  
+**Kind:** machines  
+**On the website:** [https://wikiwayne.com/prompts/clockwork-tower-cutaway](https://wikiwayne.com/prompts/clockwork-tower-cutaway) (preview, model runs, playable builds)  
 
 ## What it tests
 

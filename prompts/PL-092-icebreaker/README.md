@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** physics  
+**On the website:** [https://wikiwayne.com/prompts/icebreaker](https://wikiwayne.com/prompts/icebreaker) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,12 +16,6 @@ A tiny red ship rams through 1500 cracking ice floes racing a setting sun to res
 - At least 3 back-up-and-ram cycles in seed 92
 - Speed and Distance match motion
 - Sun sinks with gold-pink-blue shift
-- Daylight left is real time
-- Seed 92 rescue (6 crew, crane over channel, aurora)
-- seed 93 stops short with real distance
-- No floe overlap >10% or inside hull
-- 60 fps
-- ?test=1 PASS
 
 ## Files
 

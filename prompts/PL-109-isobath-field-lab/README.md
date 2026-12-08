@@ -1,7 +1,9 @@
 # PL-109 · Isobath Field Lab
 
 **Level:** Hard  
-**Tech:** SVG  
+**Tech:** HTML/CSS, SVG  
+**Kind:** ui  
+**On the website:** [https://wikiwayne.com/prompts/isobath-field-lab](https://wikiwayne.com/prompts/isobath-field-lab) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,7 +16,6 @@ Depth probe UX, temperature formula consistency, zone filters/empty state, chart
 - Specimen filters + empty state
 - Mobile transect
 - demo form
-- zero console errors
 
 ## Files
 

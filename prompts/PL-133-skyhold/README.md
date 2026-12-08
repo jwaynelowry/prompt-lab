@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** landscapes  
+**On the website:** [https://wikiwayne.com/prompts/skyhold](https://wikiwayne.com/prompts/skyhold) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,8 +16,6 @@ Interactive 360° original fantasy voxel diorama; floating sky citadel (70-unit 
 - Overloaded islet tilts and sinks
 - bridge links snap only past 1.5× rest spacing.
 - Airships dock only when tethers visibly connect
-- nothing clips rock.
-- Recharge and Lift the Citadel restore within 0.01 units with bridges attached.
 
 ## Files
 

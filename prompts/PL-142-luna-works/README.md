@@ -2,6 +2,8 @@
 
 **Level:** Hard  
 **Tech:** Three.js  
+**Kind:** games  
+**On the website:** [https://wikiwayne.com/prompts/luna-works](https://wikiwayne.com/prompts/luna-works) (preview, model runs, playable builds)  
 
 ## What it tests
 
@@ -14,8 +16,6 @@ Chunked procedural terrain, first-person place/break, day/night lighting, touch 
 - day vs night distinct, night still readable
 - no falling through
 - jump is floaty
-- touch works
-- 50+ fps, 0 errors
 
 ## Files
 

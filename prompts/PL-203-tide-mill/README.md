@@ -2,6 +2,8 @@
 
 **Level:** Medium  
 **Tech:** Three.js  
+**Kind:** machines  
+**On the website:** [https://wikiwayne.com/prompts/tide-mill](https://wikiwayne.com/prompts/tide-mill) (preview, model runs, playable builds)  
 
 ## What it tests
 
