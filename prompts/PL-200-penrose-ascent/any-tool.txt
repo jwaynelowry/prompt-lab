@@ -1,4 +1,4 @@
-BUILD REQUEST - PL-200 PENROSE ASCENT - please build this now
+BUILD REQUEST - PL-200 Penrose Ascent - please build this now
 
 I'm sending you this as my request: please build the one-file HTML app described below. Start now and do the whole build in your answer to this message.
 - This is a build job, not a document to summarize, review or discuss. Don't ask me anything first: if a detail is unclear, pick the most sensible option and keep going.
