@@ -61,4 +61,4 @@ WORK LOOP AND OUTPUT:
 Add a ?test=1 mode that shows an on-screen checklist panel, one line per check above plus "0 console errors", each with the measured value, the threshold, and PASS/FAIL/UNMEASURED. Also log the same to console.info and window.__testResults. Never invent numbers. If you can run the file: build, open ?test=1, read the panel and console, fix every FAIL, retest, and repeat until every line PASSes with 0 console errors. Drive the sim with advance() and the hook; do not grade a counter by comparing it with its own log. If you cannot run code (chat-only): first write a short zero-code checklist audit of your plan, then ONE complete corrected file, and mark every result UNMEASURED. Output ONE complete HTML file (or one complete HTML code block) plus the checklist with PASS/FAIL/UNMEASURED. No snippets, no placeholders, no "rest of code here".
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

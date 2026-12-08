@@ -51,4 +51,4 @@ CHECKLIST
 10. 60 fps, zero console errors, ?test=1 PASS.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

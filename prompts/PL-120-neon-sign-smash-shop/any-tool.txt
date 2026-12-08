@@ -23,4 +23,4 @@ Build "Neon Sign Smash Shop" as ONE self-contained HTML file (inline CSS/JS, can
 If you can run code: type "OPEN LATE", screenshot it, smash 2 letters, screenshot again, and fix anything broken (missing glow, wrong reflection, pieces falling through the ground). Output ONLY the final complete HTML file in one code block, then a PASS/FAIL list (anything untested marked UNMEASURED).
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

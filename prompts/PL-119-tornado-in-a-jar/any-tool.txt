@@ -22,4 +22,4 @@ Build "Tornado in a Jar" as ONE self-contained HTML file (inline CSS/JS, canvas 
 If you can run code: open it, test each button and a long hold, take a screenshot mid-tornado, and fix anything broken. Output ONLY the final complete HTML file in one code block, then a short PASS/FAIL list (mark anything you couldn't test as UNMEASURED).
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

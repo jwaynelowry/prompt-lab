@@ -39,4 +39,4 @@ Expose window.__clock with each gear's tooth count, angle and neighbors, the clo
 If you can run code: run ?test=1, screenshot at 1x and at 3600x, and fix and retest until everything passes. Never weaken a test, and mark anything you couldn't run as UNMEASURED. If you are chat-only: list each check with how your code meets it, then give one corrected file. Output ONLY the final complete HTML file in one code block, then the PASS/FAIL table.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

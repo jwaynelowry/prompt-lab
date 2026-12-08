@@ -66,4 +66,4 @@ window.__volcano = {
 window.__lego = window.__volcano; window.__scene = window.__volcano;
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

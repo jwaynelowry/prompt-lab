@@ -65,4 +65,4 @@ WORK LOOP AND OUTPUT
 If you can run code, use it: build, open it in a real browser, run ?test=1, read the console, and take screenshots at 1280x720 and 844x390 (iPhone landscape) of a clown half-covered, a giant plushie fully wrapped right before the pop, the confetti burst, and a string-covered arena. Look at them: the string must look like real silly string (thin, colorful, drooping and draped), and the clowns must look goofy and friendly. Fix and retest until every check passes. Never weaken a test to pass it. Mark anything you could not run as UNMEASURED and never invent numbers. If you are chat-only: first list each checklist item with how your code meets it, then give one corrected complete file. Final output: ONE complete HTML file (written to disk if you have file tools, otherwise in one code block), then the PASS/FAIL/UNMEASURED table with every measured number. No snippets.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

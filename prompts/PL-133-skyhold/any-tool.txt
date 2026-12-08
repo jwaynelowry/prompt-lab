@@ -50,4 +50,4 @@ WORK LOOP AND OUTPUT
 Build, open ?test=1, read the panel and console, fix every FAIL, retest; repeat until every line PASSes with 0 console errors. Capture 1280x720 and 390x844 at azimuths 0, 120 and 240, mid signature event, and night; inspect touch layout. Aim for 60 fps desktop and 30 fps on a real phone; report hardware and measured timings. Desktop phone emulation proves layout only. Mark anything not run UNMEASURED; never invent numbers. Chat-only models without tools: first give a zero-code checklist audit of your plan, then ONE corrected complete file, with every result marked UNMEASURED. Same prompt for every model. Output ONE complete HTML code block plus the landmark checklist and common checks with measured PASS/FAIL/UNMEASURED. No snippets.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

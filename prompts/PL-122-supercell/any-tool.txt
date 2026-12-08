@@ -40,4 +40,4 @@ Expose window.__storm with the tornado's position and radius, each building's st
 If you can run code: run ?test=1, take screenshots of the touchdown, the town being hit, the debris swirl and the calm sunset at 1280x720 and 844x390, and fix and retest until everything passes. Never weaken a test, and mark anything you couldn't run as UNMEASURED. If you are chat-only: list each check with how your code meets it, then give one corrected file. Output ONLY the final complete HTML file in one code block, then the PASS/FAIL table.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

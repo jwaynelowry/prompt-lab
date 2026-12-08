@@ -70,4 +70,4 @@ WORK LOOP AND OUTPUT
 You are an agent with a terminal and a browser, so use them. Build in stages (room → movement → bat and one material → fracture → all materials → other three weapons → feel and sound → mobile → polish) and run ?test=1 after each stage. Take screenshots at 1280x720 and 844x390 (iPhone landscape) of: the full room before, mid-swing with each weapon, the CRT TV breaking, the mirror cracked, the hammer slam shockwave, and the wrecked room. Look at them, and fix and retest until every check passes. Never weaken a test to pass it. Mark anything you could not run as UNMEASURED and never invent numbers. If you are chat-only: first list each checklist item with how your code meets it, then give one corrected complete file. Final output: ONE complete index.html code block, then the PASS/FAIL/UNMEASURED table with every measured number. No snippets.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

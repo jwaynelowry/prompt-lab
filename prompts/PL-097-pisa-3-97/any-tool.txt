@@ -85,4 +85,4 @@ CHECKLIST
 10. Steady ~60 fps desktop (>= 30 fps mobile), procedural Web Audio bells/rumble/drop match real events, zero console errors, `?test=1` prints all PASS.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

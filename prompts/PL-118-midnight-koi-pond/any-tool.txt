@@ -22,4 +22,4 @@ Build "Midnight Koi Pond" as ONE self-contained HTML file (inline CSS/JS; if you
 If you can run code: open it, tap 5 times, take a screenshot, and fix anything that is broken (fish stuck, out of bounds, no ripple, choppy). Then report PASS/FAIL for each bullet; mark anything you couldn't test as UNMEASURED. Output ONLY the final complete HTML file in one code block, then the short PASS/FAIL list.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.

@@ -53,4 +53,4 @@ WORK LOOP AND OUTPUT
 Build, test, fix, retest with real tools. Capture screenshots at station, lift, drop, tunnel, banked turn and return, at both 1280×720 and 390×844. Screenshots prove look and layout only, not physics. Target 60 fps desktop and 30 fps on a real mobile device; report the hardware and timings. Desktop phone emulation proves layout only. Mark anything not run as UNMEASURED; never invent results. Chat-only fallback: T2 zero-code checklist audit, then T3 one corrected complete file. Output ONE complete HTML code block plus the measured checklist (PASS/FAIL/UNMEASURED). No snippets.
 ===== END SPEC =====
 
-Now build it. Reply with ONE complete HTML file in ONE code block, then the 5 checks marked PASS, FAIL or UNMEASURED.
+Now build it. Reply with ONE complete HTML file in ONE code block.
